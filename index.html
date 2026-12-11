@@ -6,6 +6,8 @@
   <title>TubeTQM Log — ระบบบันทึกการผลิตและสรุป TQM Dashboard ยางใน</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -41,7 +43,7 @@
     }
   </style>
   <link rel="icon" type="image/png" href="./icon.png" />
-<link rel="apple-touch-icon" sizes="180x180" href="./icon.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icon.png" />
 </head>
 <body class="bg-slate-100 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
 
@@ -62,11 +64,11 @@
               TubeTQM Log
             </h1>
             <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-sky-400/20 text-sky-300 border border-sky-400/40">
-              แดชบอร์ด TQM • ตรวจ 3 รอบ
+              แดชบอร์ด TQM • นำเข้าไฟล์สรุปอัตโนมัติ
             </span>
           </div>
           <p class="text-xs text-slate-400">
-            ระบบบันทึกการผลิตและของเสียยางในรายขนาด (1 แถวต่อ 1 ขนาด) • ตรวจ 3 รอบ (16:00 / 19:00 / 08:00) • ดูได้ทั้งเดือน
+            ระบบบันทึกการผลิตและของเสียยางในรายขนาด • รองรับอัปโหลด Excel/CSV มาสรุป TQM อัตโนมัติ • ตรวจ 3 รอบ (16:00 / 19:00 / 08:00)
           </p>
         </div>
       </div>
@@ -119,8 +121,8 @@
         <svg class="w-4 h-4 text-blue-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
         </svg>
-        <span>
-          โหลดข้อมูลตัวอย่างวันที่ <strong>1–10 ธ.ค. 2569</strong> (รวม 63,481 เส้น, เสีย 888 เส้น / 1.40%) พร้อมใช้งานแล้ว เลือกดูและเพิ่มข้อมูลได้ <strong>ทั้งเดือน (1–31 ธ.ค.)</strong> และบันทึกทยอย 3 รอบได้ทันที
+        <span id="top-status-summary">
+          โหลดข้อมูลตัวอย่างวันที่ <strong>1–10 ธ.ค. 2569</strong> พร้อมใช้งานแล้ว สามารถอัปโหลดไฟล์ Excel/CSV ในหน้า <strong>สรุป TQM Dashboard</strong> เพื่อให้ระบบอ่านและสรุปให้ทันที
         </span>
       </div>
       <button
@@ -183,8 +185,6 @@
               id="entry-date"
               type="date"
               value="2026-12-11"
-              min="2026-12-01"
-              max="2026-12-31"
               onchange="onEntryMetaChange()"
               class="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500"
             />
@@ -230,20 +230,7 @@
               id="entry-size"
               onchange="onEntryMetaChange()"
               class="w-full rounded-xl border-2 border-blue-200 bg-blue-50/60 focus:bg-white px-3.5 py-2.5 text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
-            >
-              <option value="2.50-17 New">2.50-17 New (มอเตอร์ไซค์)</option>
-              <option value="2.75/3.00-17">2.75/3.00-17 (มอเตอร์ไซค์)</option>
-              <option value="2.50-17">2.50-17 (มอเตอร์ไซค์)</option>
-              <option value="2.25-17">2.25-17 (มอเตอร์ไซค์)</option>
-              <option value="3.00-14">3.00-14 (มอเตอร์ไซค์)</option>
-              <option value="2.25/2.50-14">2.25/2.50-14 (มอเตอร์ไซค์)</option>
-              <option value="2.75-14">2.75-14 (มอเตอร์ไซค์)</option>
-              <option value="24x1.75">24x1.75 (จักรยาน)</option>
-              <option value="26x1 3/8">26x1 3/8 (จักรยาน)</option>
-              <option value="16x1.75">16x1.75 (จักรยาน)</option>
-              <option value="26x1.95/2.125">26x1.95/2.125 (จักรยาน)</option>
-              <option value="20x1.75">20x1.75 (จักรยาน)</option>
-            </select>
+            ></select>
           </div>
 
           <div class="lg:col-span-8 grid grid-cols-2 sm:grid-cols-5 gap-2.5 tabular-nums" id="entry-realtime-strip"></div>
@@ -324,9 +311,71 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- 2. หน้าสรุป TQM DASHBOARD (กรองทั้งเดือน + กราฟ + คลิกโต้ตอบ)        -->
+    <!-- 2. หน้าสรุป TQM DASHBOARD (อัปโหลดไฟล์สรุป + กรองทั้งเดือน + กราฟ) -->
     <!-- ===================================================================== -->
     <section id="view-report" class="space-y-6 hidden">
+
+      <!-- กล่องอัปโหลดไฟล์รายงาน (.xlsx / .xls / .csv) เพื่อสรุปอัตโนมัติ -->
+      <div class="bg-gradient-to-r from-blue-50 via-indigo-50/60 to-sky-50 rounded-2xl shadow-sm border border-blue-200 p-4 sm:p-5">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-blue-600 text-white">
+                นำเข้าไฟล์สรุปอัตโนมัติ
+              </span>
+              <h2 class="text-sm sm:text-base font-bold text-slate-900">
+                อัปโหลดไฟล์บันทึกการผลิต/ของเสีย (Excel .xlsx / .xls หรือ .csv)
+              </h2>
+            </div>
+            <p class="text-xs text-slate-600">
+              รองรับไฟล์ที่มีโซน <strong>มอเตอร์ไซค์</strong> และ <strong>จักรยาน</strong> พร้อมคอลัมน์ <strong>ซ่อม / ทิ้ง</strong> และ <strong>ยอดผลิต</strong> ระบบจะอ่านวันที่/กะจากหัวตารางอัตโนมัติ ข้ามแถวรวม และสรุป TQM ให้ทันที
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+            <div class="flex items-center gap-1.5">
+              <label for="upload-fallback-date" class="text-xs font-semibold text-slate-700">วันที่สำรอง:</label>
+              <input
+                id="upload-fallback-date"
+                type="date"
+                value="2026-12-04"
+                class="rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              />
+            </div>
+
+            <div class="flex items-center gap-1.5">
+              <label for="upload-fallback-shift" class="text-xs font-semibold text-slate-700">กะสำรอง:</label>
+              <select
+                id="upload-fallback-shift"
+                class="rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              >
+                <option value="กะ A">กะ A</option>
+                <option value="กะ B" selected>กะ B</option>
+              </select>
+            </div>
+
+            <label
+              for="tqm-file-input"
+              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold shadow-sm transition cursor-pointer"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path>
+              </svg>
+              <span>เลือกไฟล์และสรุปเลย</span>
+            </label>
+            <input
+              id="tqm-file-input"
+              type="file"
+              accept=".xlsx,.xls,.csv"
+              onchange="handleUploadedTQMFile(this)"
+              class="hidden"
+            />
+          </div>
+        </div>
+
+        <div id="upload-import-status" class="mt-3 hidden text-xs bg-white/90 border border-blue-200 rounded-xl px-3.5 py-2.5 text-slate-800 flex flex-wrap items-center justify-between gap-2"></div>
+      </div>
+
       <!-- แถบตัวกรองแบบเต็มเดือนและยืดหยุ่น -->
       <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 space-y-4">
         <div class="flex flex-col xl:flex-row xl:items-end justify-between gap-4">
@@ -452,21 +501,21 @@
               onclick="applyPeriodPreset('d1_10')"
               class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition cursor-pointer"
             >
-              วันที่ 1–10 ธ.ค.
+              วันที่ 1–10
             </button>
             <button
               type="button"
               onclick="applyPeriodPreset('d11_20')"
               class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition cursor-pointer"
             >
-              วันที่ 11–20 ธ.ค.
+              วันที่ 11–20
             </button>
             <button
               type="button"
               onclick="applyPeriodPreset('d21_31')"
               class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition cursor-pointer"
             >
-              วันที่ 21–31 ธ.ค.
+              วันที่ 21–31
             </button>
           </div>
 
@@ -723,7 +772,7 @@
   </main>
 
   <footer class="bg-white border-t border-slate-200 py-3.5 px-4 text-center text-xs text-slate-500">
-    TubeTQM Log • ระบบต้นแบบบันทึกการผลิตและสรุป TQM Dashboard ยางใน (ข้อมูลบันทึกในเบราว์เซอร์ localStorage)
+    TubeTQM Log • ระบบบันทึกการผลิตและสรุป TQM Dashboard ยางใน (รองรับนำเข้าไฟล์ Excel/CSV และบันทึกใน localStorage)
   </footer>
 
   <script>
@@ -1115,10 +1164,316 @@
       return SIZE_CATALOG[category] || [];
     }
 
-    function inferCategoryFromSize(sizeName) {
+    function inferCategoryFromSize(sizeName, sectionHint = "") {
+      if (sectionHint === "bike") return "ยางในจักรยาน";
+      if (sectionHint === "moto") return "ยางในมอเตอร์ไซค์";
+      const clean = String(sizeName || "").toLowerCase();
       if (SIZE_CATALOG["ยางในมอเตอร์ไซค์"].includes(sizeName)) return "ยางในมอเตอร์ไซค์";
       if (SIZE_CATALOG["ยางในจักรยาน"].includes(sizeName)) return "ยางในจักรยาน";
+      if (clean.includes("x") || clean.includes("1 3/8")) return "ยางในจักรยาน";
       return "ยางในมอเตอร์ไซค์";
+    }
+
+    function parseNumCell(val) {
+      if (val === null || val === undefined) return 0;
+      const s = String(val).trim();
+      if (!s || s === "-" || s.startsWith("#")) return 0;
+      const cleaned = s.replace(/,/g, "");
+      const n = parseFloat(cleaned);
+      return Number.isFinite(n) && n > 0 ? Math.round(n) : 0;
+    }
+
+    function matchDefectName(rawHeader) {
+      const h = String(rawHeader || "").replace(/\s+/g, "").trim();
+      if (!h) return null;
+      if (h.includes("อื่นๆ") || h.includes("อื่น")) return OTHER_DEFECT;
+      for (const defName of STANDARD_DEFECTS) {
+        const cleanDef = defName.replace(/\s+/g, "");
+        if (h === cleanDef || h.includes(cleanDef)) return defName;
+      }
+      return null;
+    }
+
+    function extractDateAndShiftFromGrid(rows, fallbackDate, fallbackShift) {
+      let detectedDate = fallbackDate;
+      let detectedShift = fallbackShift;
+
+      const flatText = rows
+        .slice(0, 12)
+        .map((r) => (Array.isArray(r) ? r.join(" ") : ""))
+        .join(" ");
+
+      const dateMatch = flatText.match(/(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})/);
+      if (dateMatch) {
+        const day = String(parseInt(dateMatch[1], 10)).padStart(2, "0");
+        const month = String(parseInt(dateMatch[2], 10)).padStart(2, "0");
+        let year = parseInt(dateMatch[3], 10);
+        if (year > 2400) year -= 543;
+        detectedDate = `${year}-${month}-${day}`;
+      }
+
+      if (/กะ\s*A|กะทำงาน\s*A/i.test(flatText)) {
+        detectedShift = "กะ A";
+      } else if (/กะ\s*B|กะทำงาน\s*B/i.test(flatText)) {
+        detectedShift = "กะ B";
+      }
+
+      return { detectedDate, detectedShift };
+    }
+
+    function parseMatrixToEntries(rows, fallbackDate, fallbackShift) {
+      if (!Array.isArray(rows) || rows.length < 3) return [];
+
+      const { detectedDate, detectedShift } = extractDateAndShiftFromGrid(rows, fallbackDate, fallbackShift);
+
+      let headerRowIdx = -1;
+      let subHeaderRowIdx = -1;
+      let prodColIdx = -1;
+      let sizeColIdx = 2;
+
+      for (let r = 0; r < Math.min(rows.length, 15); r++) {
+        const row = rows[r] || [];
+        const joined = row.map((c) => String(c || "").trim()).join(" ");
+        if (joined.includes("ขนาดยาง") || (joined.includes("เครื่องจักร") && joined.includes("ยอดผลิต"))) {
+          headerRowIdx = r;
+          row.forEach((cell, idx) => {
+            const txt = String(cell || "").trim();
+            if (txt.includes("ขนาดยาง")) sizeColIdx = idx;
+            if (txt.includes("ยอดผลิต")) prodColIdx = idx;
+          });
+          if (r + 1 < rows.length) {
+            const nextJoined = (rows[r + 1] || []).map((c) => String(c || "").trim()).join(" ");
+            if (nextJoined.includes("ซ่อม") || nextJoined.includes("ทิ้ง")) {
+              subHeaderRowIdx = r + 1;
+            }
+          }
+          break;
+        }
+      }
+
+      if (headerRowIdx === -1) return [];
+
+      const defectColumns = [];
+      const mainRow = rows[headerRowIdx] || [];
+      const subRow = subHeaderRowIdx >= 0 ? (rows[subHeaderRowIdx] || []) : [];
+
+      let currentDefect = null;
+      const maxCols = Math.max(mainRow.length, subRow.length);
+
+      for (let c = sizeColIdx + 1; c < maxCols; c++) {
+        const mainTxt = String(mainRow[c] || "").trim();
+        const subTxt = String(subRow[c] || "").trim();
+
+        if (mainTxt.includes("ยอดผลิต")) {
+          prodColIdx = c;
+          continue;
+        }
+        if (mainTxt.includes("รวมของเสีย") || mainTxt.includes("% เสีย") || mainTxt.includes("%เสีย")) {
+          continue;
+        }
+
+        const matched = matchDefectName(mainTxt);
+        if (matched) {
+          currentDefect = matched;
+        }
+
+        if (currentDefect) {
+          let kind = null;
+          if (subTxt.includes("ซ่อม") || mainTxt.includes("ซ่อม")) kind = "repair";
+          else if (subTxt.includes("ทิ้ง") || mainTxt.includes("ทิ้ง")) kind = "scrap";
+          else if (!subTxt) {
+            const sameDefCols = defectColumns.filter((d) => d.defect === currentDefect);
+            kind = sameDefCols.length === 0 ? "repair" : "scrap";
+          }
+
+          if (kind) {
+            defectColumns.push({ colIdx: c, defect: currentDefect, kind });
+          }
+        }
+      }
+
+      const startDataRow = subHeaderRowIdx >= 0 ? subHeaderRowIdx + 1 : headerRowIdx + 1;
+      const aggregatedBySize = new Map();
+      let currentSection = "moto";
+
+      for (let r = startDataRow; r < rows.length; r++) {
+        const row = rows[r] || [];
+        const joinedRow = row.map((c) => String(c || "").trim()).join(" ");
+
+        if (!joinedRow.trim()) continue;
+        if (joinedRow.includes("รวมยอดมอเตอร์ไซค์") || joinedRow.includes("รวมจักรยาน") || joinedRow.startsWith("รวม")) {
+          if (joinedRow.includes("รวมยอดมอเตอร์ไซค์")) currentSection = "bike";
+          continue;
+        }
+        if (joinedRow.includes("แบบบันทึกของเสีย") || joinedRow.includes("ขนาดยาง")) {
+          if (joinedRow.includes("จักรยาน") || joinedRow.includes("BW")) currentSection = "bike";
+          continue;
+        }
+
+        const rawSize = String(row[sizeColIdx] || "").trim();
+        if (!rawSize) continue;
+
+        const firstCol = String(row[0] || "").trim().toUpperCase();
+        if (firstCol.startsWith("BW") || firstCol.includes("จักรยาน")) {
+          currentSection = "bike";
+        } else if (firstCol.startsWith("BE") || firstCol.startsWith("DW")) {
+          if (!aggregatedBySize.has(rawSize) && currentSection === "bike" && rawSize.includes("-")) {
+            currentSection = "moto";
+          }
+        }
+
+        const prodQty = prodColIdx >= 0 ? parseNumCell(row[prodColIdx]) : 0;
+        const rowDefects = {};
+        let rowTotalNG = 0;
+
+        for (const dc of defectColumns) {
+          const val = parseNumCell(row[dc.colIdx]);
+          if (val > 0) {
+            if (!rowDefects[dc.defect]) rowDefects[dc.defect] = { repair: 0, scrap: 0 };
+            rowDefects[dc.defect][dc.kind] += val;
+            rowTotalNG += val;
+          }
+        }
+
+        if (prodQty === 0 && rowTotalNG === 0) continue;
+
+        if (!aggregatedBySize.has(rawSize)) {
+          aggregatedBySize.set(rawSize, {
+            id: `${detectedDate}__${detectedShift}__${rawSize}`,
+            date: detectedDate,
+            shift: detectedShift,
+            category: inferCategoryFromSize(rawSize, currentSection),
+            size: rawSize,
+            produced: 0,
+            status: "final",
+            lastRound: "08:00",
+            roundTotals: {
+              "16:00": { repair: 0, scrap: 0 },
+              "19:00": { repair: 0, scrap: 0 },
+              "08:00": { repair: 0, scrap: 0 }
+            },
+            otherNote: "",
+            defects: {}
+          });
+        }
+
+        const target = aggregatedBySize.get(rawSize);
+        target.produced += prodQty;
+
+        for (const [dName, dCounts] of Object.entries(rowDefects)) {
+          if (!target.defects[dName]) target.defects[dName] = { repair: 0, scrap: 0 };
+          target.defects[dName].repair += dCounts.repair;
+          target.defects[dName].scrap += dCounts.scrap;
+          target.roundTotals["08:00"].repair += dCounts.repair;
+          target.roundTotals["08:00"].scrap += dCounts.scrap;
+        }
+      }
+
+      return Array.from(aggregatedBySize.values());
+    }
+
+    function handleUploadedTQMFile(inputEl) {
+      const file = inputEl.files && inputEl.files[0];
+      if (!file) return;
+
+      const fallbackDate = document.getElementById("upload-fallback-date")?.value || "2026-12-04";
+      const fallbackShift = document.getElementById("upload-fallback-shift")?.value || "กะ B";
+      const fileNameLower = file.name.toLowerCase();
+
+      const applyImportedList = (importedList, detectedMeta) => {
+        if (!importedList || importedList.length === 0) {
+          showToast("ไม่พบข้อมูลแถวการผลิต/ของเสียที่อ่านได้ในไฟล์ กรุณาตรวจสอบโครงสร้างตาราง", "error");
+          inputEl.value = "";
+          return;
+        }
+
+        let addedOrUpdated = 0;
+        for (const item of importedList) {
+          const idx = entries.findIndex((e) => e.id === item.id);
+          if (idx >= 0) {
+            entries[idx] = item;
+          } else {
+            entries.push(item);
+          }
+          addedOrUpdated++;
+        }
+
+        persistEntries();
+        populateHistorySizeFilter();
+
+        if (detectedMeta && detectedMeta.detectedDate) {
+          const ym = detectedMeta.detectedDate.slice(0, 7);
+          document.getElementById("report-month").value = ym;
+          document.getElementById("report-start-date").value = detectedMeta.detectedDate;
+          document.getElementById("report-end-date").value = detectedMeta.detectedDate;
+        }
+
+        renderTQMReport();
+        renderHistoryList();
+
+        const statusBox = document.getElementById("upload-import-status");
+        statusBox.classList.remove("hidden");
+        statusBox.innerHTML = `
+          <div>
+            นำเข้าไฟล์ <strong>${escapeHtml(file.name)}</strong> สำเร็จ <strong>${addedOrUpdated}</strong> ขนาด • วันที่ <strong>${formatThaiDate(detectedMeta.detectedDate)}</strong> • <strong>${escapeHtml(detectedMeta.detectedShift)}</strong>
+          </div>
+          <button
+            type="button"
+            onclick="applyPeriodPreset('full_month')"
+            class="px-2.5 py-1 rounded-lg bg-blue-100 hover:bg-blue-200 text-blue-900 font-bold cursor-pointer"
+          >
+            ดูรวมทั้งเดือน
+          </button>
+        `;
+
+        showToast(`สรุปข้อมูลจากไฟล์ "${file.name}" (${addedOrUpdated} ขนาด) เรียบร้อยแล้ว`, "success");
+        inputEl.value = "";
+      };
+
+      if (fileNameLower.endsWith(".csv")) {
+        if (typeof Papa === "undefined") {
+          showToast("ไม่พบไลบรารีอ่านไฟล์ CSV", "error");
+          inputEl.value = "";
+          return;
+        }
+        Papa.parse(file, {
+          complete: (results) => {
+            const rows = results.data || [];
+            const meta = extractDateAndShiftFromGrid(rows, fallbackDate, fallbackShift);
+            const list = parseMatrixToEntries(rows, fallbackDate, fallbackShift);
+            applyImportedList(list, meta);
+          },
+          error: () => {
+            showToast("อ่านไฟล์ CSV ไม่สำเร็จ", "error");
+            inputEl.value = "";
+          }
+        });
+      } else {
+        if (typeof XLSX === "undefined") {
+          showToast("ไม่พบไลบรารีอ่านไฟล์ Excel", "error");
+          inputEl.value = "";
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          try {
+            const data = new Uint8Array(e.target.result);
+            const workbook = XLSX.read(data, { type: "array" });
+            const firstSheetName = workbook.SheetNames[0];
+            const worksheet = workbook.Sheets[firstSheetName];
+            const rows = XLSX.utils.sheet_to_json(worksheet, { header: 1, defval: "" });
+            const meta = extractDateAndShiftFromGrid(rows, fallbackDate, fallbackShift);
+            const list = parseMatrixToEntries(rows, fallbackDate, fallbackShift);
+            applyImportedList(list, meta);
+          } catch (err) {
+            console.error(err);
+            showToast("อ่านไฟล์ Excel ไม่สำเร็จ กรุณาตรวจสอบไฟล์อีกครั้ง", "error");
+          } finally {
+            inputEl.value = "";
+          }
+        };
+        reader.readAsArrayBuffer(file);
+      }
     }
 
     function populateSizeSelect(keepCurrent = true) {
@@ -2062,7 +2417,10 @@
       const selectEl = document.getElementById("history-size");
       if (!selectEl) return;
       const current = selectEl.value;
-      const allSizes = [...SIZE_CATALOG["ยางในมอเตอร์ไซค์"], ...SIZE_CATALOG["ยางในจักรยาน"]];
+      const catalogSizes = [...SIZE_CATALOG["ยางในมอเตอร์ไซค์"], ...SIZE_CATALOG["ยางในจักรยาน"]];
+      const extraSizes = Array.from(new Set(entries.map((e) => e.size).filter((s) => s && !catalogSizes.includes(s))));
+      const allSizes = [...catalogSizes, ...extraSizes];
+
       selectEl.innerHTML =
         `<option value="ทุกขนาด">ทุกขนาด</option>` +
         allSizes.map((sz) => `<option value="${escapeHtml(sz)}">${escapeHtml(sz)}</option>`).join("");
