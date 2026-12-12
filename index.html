@@ -1043,6 +1043,20 @@
       defects: {}
     };
 
+    function isReportTabVisible() {
+      const reportView = document.getElementById("view-report");
+      return Boolean(reportView && !reportView.classList.contains("hidden"));
+    }
+
+    function resizeAllCharts() {
+      Object.values(chartInstances).forEach((ch) => {
+        if (ch && typeof ch.resize === "function") {
+          ch.resize();
+          ch.update("none");
+        }
+      });
+    }
+
     function updateSlideIndicatorUI(index) {
       currentChartSlide = ((index % TOTAL_CHART_SLIDES) + TOTAL_CHART_SLIDES) % TOTAL_CHART_SLIDES;
       const badge = document.getElementById("chart-slide-indicator");
@@ -1067,7 +1081,7 @@
       } else {
         track.classList.add("transition-transform", "duration-500", "ease-out");
       }
-      track.style.transform = `translateX(-${index * 100}%)`;
+      track.style.transform = `translate3d(-${index * 100}%, 0, 0)`;
       if (!animate) {
         void track.offsetWidth;
         track.classList.add("transition-transform", "duration-500", "ease-out");
@@ -1080,9 +1094,7 @@
         autoSlideTimerId = null;
       }
       autoSlideTimerId = setInterval(() => {
-        if (document.hidden) return;
-        const reportView = document.getElementById("view-report");
-        if (!reportView || reportView.classList.contains("hidden")) return;
+        if (document.hidden || !isReportTabVisible()) return;
         const nextSlide = (currentChartSlide + 1) % TOTAL_CHART_SLIDES;
         goToChartSlide(nextSlide, true, false);
       }, intervalMs);
@@ -1096,10 +1108,8 @@
         startAutoSlide(AUTO_SLIDE_INTERVAL_MS);
       }
       setTimeout(() => {
-        Object.values(chartInstances).forEach((ch) => {
-          if (ch && typeof ch.resize === "function") ch.resize();
-        });
-      }, 220);
+        resizeAllCharts();
+      }, smooth ? 520 : 80);
     }
 
     function stepChartSlide(delta) {
@@ -1109,6 +1119,12 @@
 
     function initCarouselSwipe() {
       const carousel = document.getElementById("tqm-chart-carousel");
+      const track = document.getElementById("tqm-chart-track");
+      if (track) {
+        track.addEventListener("transitionend", () => {
+          resizeAllCharts();
+        });
+      }
       if (!carousel) return;
       carousel.addEventListener("pointerdown", (e) => {
         swipeStartX = e.clientX;
@@ -1228,7 +1244,7 @@
     }
 
     function resolveOperatorByShiftAndMachine(shiftLabel, machineCode) {
-      const cleanMach = String(machineCode || "").trim().toUpperCase().replace(/\s+/g, "");
+      const cleanMach = String(machineCode || "").trim().toUpperCase().replace(/[\s\-_]+/g, "");
       const cleanShift = String(shiftLabel || "").includes("B") ? "กะ B" : "กะ A";
       const match = CURING_OPERATORS.find(
         (op) => op.shift === cleanShift && op.machines.includes(cleanMach)
@@ -2500,6 +2516,7 @@
 
     function renderTQMCharts(report) {
       if (typeof Chart === "undefined") return;
+      if (!isReportTabVisible()) return;
 
       const banner = document.getElementById("cross-filter-banner");
       const bannerLabel = document.getElementById("cross-filter-label");
@@ -3274,6 +3291,9 @@
 
     window.addEventListener("resize", () => {
       applySlideTransform(currentChartSlide, false);
+      if (isReportTabVisible()) {
+        resizeAllCharts();
+      }
     });
 
     window.addEventListener("DOMContentLoaded", () => {
