@@ -64,11 +64,11 @@
               TubeTQM Log
             </h1>
             <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-sky-400/20 text-sky-300 border border-sky-400/40">
-              แดชบอร์ด TQM • แยก % เสียรายพนักงานอบ
+              แดชบอร์ด TQM • ซิงก์ทุก 30 วิ
             </span>
           </div>
           <p class="text-xs text-slate-400">
-            ระบบบันทึกการผลิตและของเสียยางใน • รองรับอัปโหลด Excel (ทุกชีต)/CSV มาสรุป TQM และรายพนักงานอัตโนมัติ • ตรวจ 3 รอบ (16:00 / 19:00 / 08:00)
+            ระบบบันทึกการผลิตและของเสียยางใน • เชื่อมต่อออนไลน์เปิดดูได้ทั้งคอมและไอแพด • ตรวจ 3 รอบ (16:00 / 19:00 / 08:00)
           </p>
         </div>
       </div>
@@ -114,18 +114,23 @@
     </div>
   </header>
 
-  <!-- แถบสถานะข้อมูลและปุ่มรีเซ็ตเป็น 0 -->
+  <!-- แถบสถานะข้อมูลและปุ่มซิงก์ / รีเซ็ต -->
   <div class="bg-sky-50 border-b border-sky-200">
     <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs text-sky-950">
       <div class="flex items-center gap-2">
-        <svg class="w-4 h-4 text-blue-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-        </svg>
+        <span id="cloud-sync-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0"></span>
         <span id="top-status-summary">
-          อัปโหลดไฟล์ Excel (ทุกชีต)/CSV ในหน้า <strong>สรุป TQM Dashboard</strong> เพื่อสรุป % เสียรายพนักงานอบ (8 คน) รายขนาดเบอร์ยาง และพาเรโตให้อัตโนมัติ
+          กำลังเชื่อมต่อ Google Sheet อัตโนมัติทุก 30 วินาที...
         </span>
       </div>
       <div class="flex flex-wrap items-center gap-2 shrink-0 self-start sm:self-auto">
+        <button
+          type="button"
+          onclick="syncFromCloud(true)"
+          class="px-3 py-1 rounded-lg bg-blue-100 hover:bg-blue-200 text-blue-900 font-bold transition cursor-pointer"
+        >
+          ซิงก์ข้อมูลออนไลน์ทันที
+        </button>
         <button
           type="button"
           onclick="resetAllToZeroAndReload()"
@@ -547,29 +552,101 @@
       <!-- การ์ด KPI หลัก 4 ช่อง -->
       <div id="tqm-kpi-cards" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 tabular-nums"></div>
 
-      <!-- DASHBOARD แยก % เสียรายพนักงานอบประจำเครื่อง -->
-      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden space-y-5 p-4 sm:p-5">
+      <!-- กลุ่มกราฟหลัก 3 ตัวอยู่ใกล้กันในแถวเดียว -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-100">
+          <div>
+            <h2 class="text-sm sm:text-base font-bold text-slate-900">
+              กราฟวิเคราะห์ TQM ภาพรวม (คลิกแท่งกราฟเพื่อกรองเจาะลึกรายพนักงานหรือรายขนาดได้ทันที)
+            </h2>
+            <p class="text-xs text-slate-500">
+              เปรียบเทียบ % เสียรายพนักงานอบประจำเครื่อง • % เสียรายขนาดเบอร์ยาง (เทียบเป้า &lt; 1.50%) • พาเรโต 80/20 ของปัญหาของเสีย
+            </p>
+          </div>
+          <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">
+            3 กราฟหลักเรียงชิดกัน
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <div class="bg-slate-50/70 rounded-xl border border-slate-200/90 p-3.5 flex flex-col">
+            <div class="flex items-start justify-between gap-2 mb-2.5">
+              <div>
+                <h3 class="text-xs sm:text-sm font-bold text-slate-800">
+                  แยก % ของเสียรายพนักงานอบประจำเครื่อง (เทียบเป้า &lt; 1.50%)
+                </h3>
+                <p class="text-[11px] text-slate-500">
+                  เรียงจากสูงไปต่ำ • คลิกแท่งเพื่อกรองพนักงานอบ
+                </p>
+              </div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 shrink-0">
+                พนักงานอบ
+              </span>
+            </div>
+            <div class="relative h-64 w-full">
+              <canvas id="chart-operator-rate"></canvas>
+            </div>
+          </div>
+
+          <div class="bg-slate-50/70 rounded-xl border border-slate-200/90 p-3.5 flex flex-col">
+            <div class="flex items-start justify-between gap-2 mb-2.5">
+              <div>
+                <h3 class="text-xs sm:text-sm font-bold text-slate-800">
+                  % ของเสียแยกตามขนาดเบอร์ยาง (เทียบเป้า &lt; 1.50%)
+                </h3>
+                <p class="text-[11px] text-slate-500">
+                  เรียงจากสูงไปต่ำ • คลิกแท่งเพื่อกรองขนาดยาง
+                </p>
+              </div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-100 text-blue-800 shrink-0">
+                ขนาดเบอร์ยาง
+              </span>
+            </div>
+            <div class="relative h-64 w-full">
+              <canvas id="chart-size-rate"></canvas>
+            </div>
+          </div>
+
+          <div class="bg-slate-50/70 rounded-xl border border-slate-200/90 p-3.5 flex flex-col">
+            <div class="flex items-start justify-between gap-2 mb-2.5">
+              <div>
+                <h3 class="text-xs sm:text-sm font-bold text-slate-800">
+                  กราฟพาเรโต (Pareto Chart 80/20 ของปัญหาของเสีย)
+                </h3>
+                <p class="text-[11px] text-slate-500" id="pareto-subtitle">
+                  เรียงยอดรวมของเสียจากมากไปน้อย พร้อมเส้น % สะสม
+                </p>
+              </div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 shrink-0">
+                พาเรโต 80/20
+              </span>
+            </div>
+            <div class="relative h-64 w-full">
+              <canvas id="chart-pareto"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ตารางสรุปรายพนักงานอบประจำเครื่อง -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden space-y-4 p-4 sm:p-5">
         <div class="flex flex-wrap items-start justify-between gap-3 pb-3 border-b border-slate-100">
           <div>
             <div class="flex items-center gap-2 flex-wrap">
               <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-indigo-600 text-white">
-                Dashboard พนักงานอบ
+                ตารางพนักงานอบ
               </span>
               <h2 class="text-sm sm:text-base font-bold text-slate-900">
-                แยก % ของเสียรายพนักงานอบประจำเครื่อง (เทียบเป้า &lt; 1.50%)
+                รายละเอียด % ของเสียและ Top 3 อาการเสียรายพนักงานอบประจำเครื่อง
               </h2>
             </div>
             <p class="text-xs text-slate-500 mt-1">
-              คลิกที่แท่งกราฟหรือแถวชื่อพนักงานเพื่อเจาะลึกอาการเสียและแนวโน้มรายวันของคนนั้นทันที • เรียงจาก % เสียสูงไปต่ำ
+              คลิกที่แถวชื่อพนักงานเพื่อเจาะลึกอาการเสียและแนวโน้มรายวันของคนนั้นทันที • เรียงจาก % เสียสูงไปต่ำ
             </p>
           </div>
           <span id="operator-count-badge" class="text-xs font-semibold px-3 py-1 rounded-full bg-slate-100 text-slate-700 tabular-nums">
             0 พนักงาน
           </span>
-        </div>
-
-        <div class="relative h-64 w-full">
-          <canvas id="chart-operator-rate"></canvas>
         </div>
 
         <div class="overflow-x-auto custom-scrollbar">
@@ -591,47 +668,6 @@
             <tbody id="tqm-operator-tbody" class="divide-y divide-slate-200 text-sm tabular-nums"></tbody>
             <tfoot id="tqm-operator-tfoot" class="bg-slate-100 border-t-2 border-slate-300 text-sm font-bold tabular-nums"></tfoot>
           </table>
-        </div>
-      </div>
-
-      <!-- กราฟ % เสียรายขนาด + พาเรโต 80/20 -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 flex flex-col">
-          <div class="flex items-start justify-between gap-2 mb-3">
-            <div>
-              <h2 class="text-sm sm:text-base font-bold text-slate-800">
-                % ของเสียแยกตามขนาดเบอร์ยาง (เทียบเป้า &lt; 1.50%)
-              </h2>
-              <p class="text-xs text-slate-500">
-                เรียงจาก % เสียสูงไปต่ำ • คลิกที่แท่งกราฟเพื่อกรองเจาะลึกเฉพาะขนาดนั้นทันที
-              </p>
-            </div>
-            <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-200 shrink-0">
-              คลิกแท่งเพื่อกรอง
-            </span>
-          </div>
-          <div class="relative h-72 w-full">
-            <canvas id="chart-size-rate"></canvas>
-          </div>
-        </div>
-
-        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 flex flex-col">
-          <div class="flex items-start justify-between gap-2 mb-3">
-            <div>
-              <h2 class="text-sm sm:text-base font-bold text-slate-800">
-                กราฟพาเรโต (Pareto Chart 80/20 ของปัญหาของเสีย)
-              </h2>
-              <p class="text-xs text-slate-500" id="pareto-subtitle">
-                เรียงลำดับยอดรวมของเสียจากมากไปน้อย พร้อมเส้น % สะสม
-              </p>
-            </div>
-            <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-rose-50 text-rose-700 border border-rose-200 shrink-0">
-              พาเรโต 80/20
-            </span>
-          </div>
-          <div class="relative h-72 w-full">
-            <canvas id="chart-pareto"></canvas>
-          </div>
         </div>
       </div>
 
@@ -838,10 +874,14 @@
   </main>
 
   <footer class="bg-white border-t border-slate-200 py-3.5 px-4 text-center text-xs text-slate-500">
-    TubeTQM Log • ระบบบันทึกการผลิตและสรุป TQM Dashboard ยางใน (แยก % เสียรายพนักงานอบประจำเครื่อง และรองรับนำเข้าไฟล์ Excel ทุกชีต/CSV)
+    TubeTQM Log • ระบบบันทึกการผลิตและสรุป TQM Dashboard ยางใน (ซิงก์ข้อมูลทุก 30 วินาทีผ่าน Google Apps Script)
   </footer>
 
   <script>
+    // Web App URL ของ Google Apps Script ที่ผูกกับ Google Sheet
+    const CLOUD_API_URL = "https://script.google.com/macros/s/AKfycbzfdQ7JVUlwNhnacmpsJsxiW2MNuHjKky29MrTQ3ceKYWsV8_CdGLKT08381RVniD1g/exec";
+    const AUTO_SYNC_INTERVAL_MS = 30000; // ซิงก์อัตโนมัติทุก 30 วินาที
+
     const STANDARD_DEFECTS = [
       "บางข้างจุ๊บ",
       "ติดเศษ",
@@ -908,6 +948,8 @@
     let selectedRound = "16:00";
     let selectedDrilldownSize = "";
     let selectedDrilldownOperator = "";
+    let autoSyncTimerId = null;
+    let isSyncingNow = false;
     let chartInstances = {
       operatorRate: null,
       sizeRate: null,
@@ -930,6 +972,107 @@
       otherNote: "",
       defects: {}
     };
+
+    function normalizeEntryList(rawList) {
+      if (!Array.isArray(rawList)) return [];
+      return rawList.map((e) => ({
+        ...e,
+        status: e.status || (Number(e.produced) > 0 ? "final" : "draft"),
+        lastRound: e.lastRound || (Number(e.produced) > 0 ? "08:00" : "16:00"),
+        operatorId: e.operatorId || "",
+        operatorName: e.operatorName || "ไม่ระบุพนักงานอบ",
+        machineRange: e.machineRange || "-",
+        roundTotals: e.roundTotals || {
+          "16:00": { repair: 0, scrap: 0 },
+          "19:00": { repair: 0, scrap: 0 },
+          "08:00": { repair: 0, scrap: 0 }
+        }
+      }));
+    }
+
+    function updateCloudIndicator(stateText, isOnline) {
+      const dot = document.getElementById("cloud-sync-dot");
+      const summary = document.getElementById("top-status-summary");
+      if (dot) {
+        dot.className = isOnline
+          ? "w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0"
+          : "w-2.5 h-2.5 rounded-full bg-amber-500 shrink-0";
+      }
+      if (summary) {
+        summary.innerHTML = stateText;
+      }
+    }
+
+    async function pushEntryToCloud(action, payload) {
+      if (!CLOUD_API_URL) return;
+      try {
+        await fetch(CLOUD_API_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action, payload })
+        });
+        setTimeout(() => {
+          syncFromCloud(false);
+        }, 900);
+      } catch (err) {
+        console.error("ส่งข้อมูลขึ้นคลาวด์ไม่สำเร็จ:", err);
+      }
+    }
+
+    async function syncFromCloud(showFeedback = false) {
+      if (!CLOUD_API_URL) {
+        updateCloudIndicator("ไม่พบลิงก์ Google Apps Script", false);
+        return;
+      }
+      if (isSyncingNow) return;
+      isSyncingNow = true;
+
+      try {
+        const res = await fetch(`${CLOUD_API_URL}?t=${Date.now()}`, { cache: "no-store" });
+        const data = await res.json();
+        const remoteItems = Array.isArray(data) ? data : data.entries || [];
+        entries = normalizeEntryList(remoteItems);
+        persistEntries();
+        populateOperatorSelects();
+        populateHistorySizeFilter();
+        renderTQMReport();
+        renderHistoryList();
+        const nowStr = new Date().toLocaleTimeString("th-TH", {
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit"
+        });
+        updateCloudIndicator(
+          `เชื่อมต่อ Google Sheet ออนไลน์แล้ว • ซิงก์อัตโนมัติทุก 30 วิ (ล่าสุด ${nowStr} น.) • ตรงกันทุกเครื่อง`,
+          true
+        );
+        if (showFeedback) showToast("ซิงก์ข้อมูลจาก Google Sheet เรียบร้อยแล้ว", "success");
+      } catch (err) {
+        console.error("ซิงก์ข้อมูลจากคลาวด์ไม่สำเร็จ:", err);
+        updateCloudIndicator(
+          "กำลังรอการตอบกลับจาก Google Sheet — ใช้ข้อมูลสำรองในเครื่องชั่วคราว (ลองใหม่ทุก 30 วิ)",
+          false
+        );
+        if (showFeedback) showToast("ซิงก์ข้อมูลไม่สำเร็จ กรุณาตรวจสอบสิทธิ์ Web App (Anyone)", "error");
+      } finally {
+        isSyncingNow = false;
+      }
+    }
+
+    function startAutoSync(intervalMs = AUTO_SYNC_INTERVAL_MS) {
+      if (autoSyncTimerId) clearInterval(autoSyncTimerId);
+      if (!CLOUD_API_URL) return;
+
+      autoSyncTimerId = setInterval(() => {
+        if (document.hidden) return;
+        const entryView = document.getElementById("view-entry");
+        const isOnEntryTab = entryView && !entryView.classList.contains("hidden");
+        const activeTag = document.activeElement ? document.activeElement.tagName : "";
+        if (isOnEntryTab && (activeTag === "INPUT" || activeTag === "SELECT")) return;
+        syncFromCloud(false);
+      }, intervalMs);
+    }
 
     function resolveOperatorByShiftAndMachine(shiftLabel, machineCode) {
       const cleanMach = String(machineCode || "").trim().toUpperCase().replace(/\s+/g, "");
@@ -964,19 +1107,7 @@
         if (raw) {
           const parsed = JSON.parse(raw);
           if (Array.isArray(parsed)) {
-            entries = parsed.map((e) => ({
-              ...e,
-              status: e.status || (Number(e.produced) > 0 ? "final" : "draft"),
-              lastRound: e.lastRound || (Number(e.produced) > 0 ? "08:00" : "16:00"),
-              operatorId: e.operatorId || "",
-              operatorName: e.operatorName || "ไม่ระบุพนักงานอบ",
-              machineRange: e.machineRange || "-",
-              roundTotals: e.roundTotals || {
-                "16:00": { repair: 0, scrap: 0 },
-                "19:00": { repair: 0, scrap: 0 },
-                "08:00": { repair: 0, scrap: 0 }
-              }
-            }));
+            entries = normalizeEntryList(parsed);
             return;
           }
         }
@@ -994,28 +1125,18 @@
       }
     }
 
-    function resetAllToZeroAndReload() {
+    async function resetAllToZeroAndReload() {
       try {
         entries = [];
         localStorage.setItem(STORAGE_KEY, JSON.stringify([]));
-        selectedDrilldownSize = "";
-        selectedDrilldownOperator = "";
-        formDraft = {
-          produced: 0,
-          status: "draft",
-          lastRound: selectedRound,
-          operatorId: "",
-          operatorName: "",
-          machineRange: "",
-          machineCode: "",
-          roundTotals: {
-            "16:00": { repair: 0, scrap: 0 },
-            "19:00": { repair: 0, scrap: 0 },
-            "08:00": { repair: 0, scrap: 0 }
-          },
-          otherNote: "",
-          defects: {}
-        };
+        if (CLOUD_API_URL) {
+          await fetch(CLOUD_API_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({ action: "clear_all", payload: {} })
+          });
+        }
       } catch (err) {
         console.error("รีเซ็ตข้อมูลไม่สำเร็จ:", err);
       }
@@ -1271,7 +1392,7 @@
       const fallbackShift = document.getElementById("upload-fallback-shift")?.value || "กะ B";
       const fileNameLower = file.name.toLowerCase();
 
-      const applyImportedBatch = (allImportedItems, sheetCountProcessed, minDate, maxDate) => {
+      const applyImportedBatch = async (allImportedItems, sheetCountProcessed, minDate, maxDate) => {
         if (!allImportedItems || allImportedItems.length === 0) {
           showToast("ไม่พบข้อมูลแถวการผลิต/ของเสียที่อ่านได้ในไฟล์ กรุณาตรวจสอบโครงสร้างตาราง", "error");
           inputEl.value = "";
@@ -1297,18 +1418,21 @@
           }
         }
 
-        let updatedCount = 0;
-        for (const item of mergedById.values()) {
+        const batchToSave = Array.from(mergedById.values());
+        for (const item of batchToSave) {
           const idx = entries.findIndex((e) => e.id === item.id);
           if (idx >= 0) {
             entries[idx] = item;
           } else {
             entries.push(item);
           }
-          updatedCount++;
         }
 
         persistEntries();
+        if (CLOUD_API_URL) {
+          await pushEntryToCloud("upsert_batch", batchToSave);
+        }
+
         populateOperatorSelects();
         populateHistorySizeFilter();
 
@@ -1331,7 +1455,7 @@
             : "-";
         statusBox.innerHTML = `
           <div>
-            นำเข้าไฟล์ <strong>${escapeHtml(file.name)}</strong> ครบ <strong>${sheetCountProcessed}</strong> ชีต • สรุปได้ <strong>${updatedCount}</strong> รายการ (แยกพนักงานอบ + ขนาด) • ช่วงวันที่ <strong>${dateRangeText}</strong>
+            นำเข้าไฟล์ <strong>${escapeHtml(file.name)}</strong> ครบ <strong>${sheetCountProcessed}</strong> ชีต • สรุปได้ <strong>${batchToSave.length}</strong> รายการ • ช่วงวันที่ <strong>${dateRangeText}</strong>
           </div>
           <button
             type="button"
@@ -1342,7 +1466,7 @@
           </button>
         `;
 
-        showToast(`นำเข้าครบ ${sheetCountProcessed} ชีต (${updatedCount} รายการ) จาก "${file.name}" เรียบร้อยแล้ว`, "success");
+        showToast(`นำเข้าครบ ${sheetCountProcessed} ชีต (${batchToSave.length} รายการ) จาก "${file.name}" เรียบร้อยแล้ว`, "success");
         inputEl.value = "";
       };
 
@@ -1674,7 +1798,7 @@
       renderEntryForm();
     }
 
-    function saveProductionEntry(mode = "final") {
+    async function saveProductionEntry(mode = "final") {
       try {
         const dateVal = document.getElementById("entry-date").value;
         const shiftVal = document.getElementById("entry-shift").value;
@@ -1739,6 +1863,10 @@
         }
 
         persistEntries();
+        if (CLOUD_API_URL) {
+          await pushEntryToCloud("upsert", entryObj);
+        }
+
         populateOperatorSelects();
         populateHistorySizeFilter();
         renderEntryForm();
@@ -2281,7 +2409,7 @@
             legend: { position: "top", labels: { boxWidth: 12, font: { size: 11 } } }
           },
           scales: {
-            x: { ticks: { font: { size: 10 }, maxRotation: 25, minRotation: 0 } },
+            x: { ticks: { font: { size: 10 }, maxRotation: 35, minRotation: 0 } },
             y: { beginAtZero: true, ticks: { callback: (v) => v + "%" } }
           }
         }
@@ -2489,6 +2617,8 @@
         </div>
       `;
 
+      renderTQMCharts(report);
+
       document.getElementById("operator-count-badge").textContent = `${report.operatorRows.length} พนักงาน`;
       let opSumProd = 0, opSumOk = 0, opSumRep = 0, opSumScr = 0, opSumNg = 0;
 
@@ -2558,8 +2688,6 @@
           <td class="py-3 px-4 text-xs text-slate-500 font-normal">คลิกแถวเพื่อเจาะลึกรายบุคคล</td>
         </tr>
       `;
-
-      renderTQMCharts(report);
 
       document.getElementById("tqm-size-count-badge").textContent = `${report.sizeRows.length} ขนาด`;
 
@@ -2840,9 +2968,12 @@
       panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
 
-    function deleteHistoryEntry(entryId) {
+    async function deleteHistoryEntry(entryId) {
       entries = entries.filter((e) => e.id !== entryId);
       persistEntries();
+      if (CLOUD_API_URL) {
+        await pushEntryToCloud("delete", { id: entryId });
+      }
       const panel = document.getElementById("history-detail-panel");
       if (panel && panel.innerHTML.includes(entryId)) {
         panel.classList.add("hidden");
@@ -2993,6 +3124,8 @@
       onEntryMetaChange();
       renderTQMReport();
       renderHistoryList();
+      syncFromCloud(false);
+      startAutoSync(AUTO_SYNC_INTERVAL_MS);
     });
   </script>
 </body>
