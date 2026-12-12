@@ -41,6 +41,13 @@
     .custom-scrollbar::-webkit-scrollbar-thumb:hover {
       background: #94a3b8;
     }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
   </style>
   <link rel="icon" type="image/png" href="./icon.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="./icon.png" />
@@ -552,35 +559,87 @@
       <!-- การ์ด KPI หลัก 4 ช่อง -->
       <div id="tqm-kpi-cards" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 tabular-nums"></div>
 
-      <!-- กลุ่มกราฟหลัก 3 ตัวอยู่ใกล้กันในแถวเดียว -->
+      <!-- กรอบกราฟสไลด์ใบเดียว สลับดูได้ครบ 3 กราฟ (สไลด์อัตโนมัติทุก 1 นาที 45 วินาที) -->
       <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-100">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-100">
           <div>
             <h2 class="text-sm sm:text-base font-bold text-slate-900">
-              กราฟวิเคราะห์ TQM ภาพรวม (คลิกแท่งกราฟเพื่อกรองเจาะลึกรายพนักงานหรือรายขนาดได้ทันที)
+              กราฟวิเคราะห์ TQM ภาพรวม (สไลด์อัตโนมัติทุก 1 นาที 45 วินาที • ปัดซ้าย-ขวาหรือกดปุ่มได้)
             </h2>
             <p class="text-xs text-slate-500">
-              เปรียบเทียบ % เสียรายพนักงานอบประจำเครื่อง • % เสียรายขนาดเบอร์ยาง (เทียบเป้า &lt; 1.50%) • พาเรโต 80/20 ของปัญหาของเสีย
+              สไลด์ดูได้ 3 กราฟในกรอบเดียว: % เสียรายพนักงานอบ • % เสียรายขนาดเบอร์ยาง (เทียบเป้า &lt; 1.50%) • พาเรโต 80/20
             </p>
           </div>
-          <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">
-            3 กราฟหลักเรียงชิดกัน
-          </span>
+
+          <!-- ปุ่มควบคุมสไลด์และจุดบอกหน้า -->
+          <div class="flex items-center gap-2">
+            <button
+              type="button"
+              onclick="stepChartSlide(-1)"
+              aria-label="กราฟก่อนหน้า"
+              class="px-3 py-1.5 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-800 text-xs font-bold transition cursor-pointer"
+            >
+              &lsaquo; ก่อนหน้า
+            </button>
+
+            <div class="flex items-center gap-1.5 px-2">
+              <button
+                type="button"
+                id="slide-dot-0"
+                onclick="goToChartSlide(0)"
+                aria-label="กราฟที่ 1 พนักงานอบ"
+                class="h-2.5 w-6 rounded-full bg-blue-600 transition-all cursor-pointer"
+              ></button>
+              <button
+                type="button"
+                id="slide-dot-1"
+                onclick="goToChartSlide(1)"
+                aria-label="กราฟที่ 2 ขนาดเบอร์ยาง"
+                class="h-2.5 w-2.5 rounded-full bg-slate-300 hover:bg-slate-400 transition-all cursor-pointer"
+              ></button>
+              <button
+                type="button"
+                id="slide-dot-2"
+                onclick="goToChartSlide(2)"
+                aria-label="กราฟที่ 3 พาเรโต"
+                class="h-2.5 w-2.5 rounded-full bg-slate-300 hover:bg-slate-400 transition-all cursor-pointer"
+              ></button>
+            </div>
+
+            <span id="chart-slide-indicator" class="text-xs font-bold text-blue-800 bg-blue-50 border border-blue-200 px-2.5 py-1 rounded-full tabular-nums">
+              1 / 3
+            </span>
+
+            <button
+              type="button"
+              onclick="stepChartSlide(1)"
+              aria-label="กราฟถัดไป"
+              class="px-3 py-1.5 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-800 text-xs font-bold transition cursor-pointer"
+            >
+              ถัดไป &rsaquo;
+            </button>
+          </div>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
-          <div class="bg-slate-50/70 rounded-xl border border-slate-200/90 p-3.5 flex flex-col">
+        <!-- รางสไลด์กราฟ (1 สไลด์เต็มกรอบ ขนาดกราฟเท่าเดิม h-64) -->
+        <div
+          id="tqm-chart-carousel"
+          onscroll="onCarouselScroll()"
+          class="flex overflow-x-auto snap-x snap-mandatory scroll-smooth no-scrollbar rounded-xl"
+        >
+          <!-- สไลด์ 1: % เสียรายพนักงานอบ -->
+          <div class="w-full shrink-0 snap-center bg-slate-50/70 rounded-xl border border-slate-200/90 p-3.5 sm:p-4 flex flex-col">
             <div class="flex items-start justify-between gap-2 mb-2.5">
               <div>
                 <h3 class="text-xs sm:text-sm font-bold text-slate-800">
                   แยก % ของเสียรายพนักงานอบประจำเครื่อง (เทียบเป้า &lt; 1.50%)
                 </h3>
                 <p class="text-[11px] text-slate-500">
-                  เรียงจากสูงไปต่ำ • คลิกแท่งเพื่อกรองพนักงานอบ
+                  เรียงจากสูงไปต่ำ • คลิกแท่งเพื่อกรองพนักงานอบ • สไลด์อัตโนมัติทุก 1:45 นาที
                 </p>
               </div>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 shrink-0">
-                พนักงานอบ
+              <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 shrink-0">
+                พนักงานอบ (1/3)
               </span>
             </div>
             <div class="relative h-64 w-full">
@@ -588,18 +647,19 @@
             </div>
           </div>
 
-          <div class="bg-slate-50/70 rounded-xl border border-slate-200/90 p-3.5 flex flex-col">
+          <!-- สไลด์ 2: % เสียแยกตามขนาดเบอร์ยาง -->
+          <div class="w-full shrink-0 snap-center bg-slate-50/70 rounded-xl border border-slate-200/90 p-3.5 sm:p-4 flex flex-col">
             <div class="flex items-start justify-between gap-2 mb-2.5">
               <div>
                 <h3 class="text-xs sm:text-sm font-bold text-slate-800">
                   % ของเสียแยกตามขนาดเบอร์ยาง (เทียบเป้า &lt; 1.50%)
                 </h3>
                 <p class="text-[11px] text-slate-500">
-                  เรียงจากสูงไปต่ำ • คลิกแท่งเพื่อกรองขนาดยาง
+                  เรียงจากสูงไปต่ำ • คลิกแท่งเพื่อกรองขนาดยาง • สไลด์อัตโนมัติทุก 1:45 นาที
                 </p>
               </div>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-100 text-blue-800 shrink-0">
-                ขนาดเบอร์ยาง
+              <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-800 shrink-0">
+                ขนาดเบอร์ยาง (2/3)
               </span>
             </div>
             <div class="relative h-64 w-full">
@@ -607,7 +667,8 @@
             </div>
           </div>
 
-          <div class="bg-slate-50/70 rounded-xl border border-slate-200/90 p-3.5 flex flex-col">
+          <!-- สไลด์ 3: พาเรโต 80/20 -->
+          <div class="w-full shrink-0 snap-center bg-slate-50/70 rounded-xl border border-slate-200/90 p-3.5 sm:p-4 flex flex-col">
             <div class="flex items-start justify-between gap-2 mb-2.5">
               <div>
                 <h3 class="text-xs sm:text-sm font-bold text-slate-800">
@@ -617,8 +678,8 @@
                   เรียงยอดรวมของเสียจากมากไปน้อย พร้อมเส้น % สะสม
                 </p>
               </div>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 shrink-0">
-                พาเรโต 80/20
+              <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 shrink-0">
+                พาเรโต 80/20 (3/3)
               </span>
             </div>
             <div class="relative h-64 w-full">
@@ -878,9 +939,10 @@
   </footer>
 
   <script>
-    // Web App URL ของ Google Apps Script ที่ผูกกับ Google Sheet
     const CLOUD_API_URL = "https://script.google.com/macros/s/AKfycbzfdQ7JVUlwNhnacmpsJsxiW2MNuHjKky29MrTQ3ceKYWsV8_CdGLKT08381RVniD1g/exec";
-    const AUTO_SYNC_INTERVAL_MS = 30000; // ซิงก์อัตโนมัติทุก 30 วินาที
+    const AUTO_SYNC_INTERVAL_MS = 30000;
+    const AUTO_SLIDE_INTERVAL_MS = 105000; // 1 นาที 45 วินาที = 105,000 ms
+    const TOTAL_CHART_SLIDES = 3;
 
     const STANDARD_DEFECTS = [
       "บางข้างจุ๊บ",
@@ -948,6 +1010,9 @@
     let selectedRound = "16:00";
     let selectedDrilldownSize = "";
     let selectedDrilldownOperator = "";
+    let currentChartSlide = 0;
+    let carouselScrollRaf = null;
+    let autoSlideTimerId = null;
     let autoSyncTimerId = null;
     let isSyncingNow = false;
     let chartInstances = {
@@ -972,6 +1037,77 @@
       otherNote: "",
       defects: {}
     };
+
+    function updateSlideIndicatorUI(index) {
+      currentChartSlide = Math.max(0, Math.min(TOTAL_CHART_SLIDES - 1, index));
+      const badge = document.getElementById("chart-slide-indicator");
+      if (badge) {
+        badge.textContent = `${currentChartSlide + 1} / ${TOTAL_CHART_SLIDES}`;
+      }
+      for (let i = 0; i < TOTAL_CHART_SLIDES; i++) {
+        const dot = document.getElementById(`slide-dot-${i}`);
+        if (!dot) continue;
+        dot.className =
+          i === currentChartSlide
+            ? "h-2.5 w-6 rounded-full bg-blue-600 transition-all cursor-pointer"
+            : "h-2.5 w-2.5 rounded-full bg-slate-300 hover:bg-slate-400 transition-all cursor-pointer";
+      }
+    }
+
+    function startAutoSlide(intervalMs = AUTO_SLIDE_INTERVAL_MS) {
+      if (autoSlideTimerId) {
+        clearInterval(autoSlideTimerId);
+        autoSlideTimerId = null;
+      }
+      autoSlideTimerId = setInterval(() => {
+        if (document.hidden) return;
+        const reportView = document.getElementById("view-report");
+        if (!reportView || reportView.classList.contains("hidden")) return;
+        const nextSlide = (currentChartSlide + 1) % TOTAL_CHART_SLIDES;
+        goToChartSlide(nextSlide, true, false);
+      }, intervalMs);
+    }
+
+    function goToChartSlide(index, smooth = true, resetTimer = true) {
+      const clamped = Math.max(0, Math.min(TOTAL_CHART_SLIDES - 1, index));
+      updateSlideIndicatorUI(clamped);
+      const rail = document.getElementById("tqm-chart-carousel");
+      if (rail) {
+        rail.scrollTo({
+          left: clamped * rail.clientWidth,
+          behavior: smooth ? "smooth" : "auto"
+        });
+      }
+      if (resetTimer) {
+        startAutoSlide(AUTO_SLIDE_INTERVAL_MS);
+      }
+      setTimeout(() => {
+        Object.values(chartInstances).forEach((ch) => {
+          if (ch && typeof ch.resize === "function") ch.resize();
+        });
+      }, 220);
+    }
+
+    function stepChartSlide(delta) {
+      const next = (currentChartSlide + delta + TOTAL_CHART_SLIDES) % TOTAL_CHART_SLIDES;
+      goToChartSlide(next, true, true);
+    }
+
+    function onCarouselScroll() {
+      if (carouselScrollRaf) cancelAnimationFrame(carouselScrollRaf);
+      carouselScrollRaf = requestAnimationFrame(() => {
+        const rail = document.getElementById("tqm-chart-carousel");
+        if (!rail || rail.clientWidth <= 0) return;
+        const idx = Math.round(rail.scrollLeft / rail.clientWidth);
+        if (idx !== currentChartSlide && idx >= 0 && idx < TOTAL_CHART_SLIDES) {
+          updateSlideIndicatorUI(idx);
+          startAutoSlide(AUTO_SLIDE_INTERVAL_MS);
+          Object.values(chartInstances).forEach((ch) => {
+            if (ch && typeof ch.resize === "function") ch.resize();
+          });
+        }
+      });
+    }
 
     function normalizeEntryList(rawList) {
       if (!Array.isArray(rawList)) return [];
@@ -3062,7 +3198,10 @@
       }
 
       if (tab === "entry") renderEntryForm();
-      if (tab === "report") renderTQMReport();
+      if (tab === "report") {
+        renderTQMReport();
+        goToChartSlide(currentChartSlide, false, true);
+      }
       if (tab === "history") renderHistoryList();
     }
 
@@ -3116,6 +3255,10 @@
         .replace(/'/g, "\\'");
     }
 
+    window.addEventListener("resize", () => {
+      goToChartSlide(currentChartSlide, false, false);
+    });
+
     window.addEventListener("DOMContentLoaded", () => {
       loadEntries();
       populateOperatorSelects();
@@ -3126,6 +3269,7 @@
       renderHistoryList();
       syncFromCloud(false);
       startAutoSync(AUTO_SYNC_INTERVAL_MS);
+      startAutoSlide(AUTO_SLIDE_INTERVAL_MS);
     });
   </script>
 </body>
