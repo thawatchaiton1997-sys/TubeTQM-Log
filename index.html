@@ -64,11 +64,11 @@
               TubeTQM Log
             </h1>
             <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-sky-400/20 text-sky-300 border border-sky-400/40">
-              แดชบอร์ด TQM • นำเข้าไฟล์สรุปอัตโนมัติ
+              แดชบอร์ด TQM • แยก % เสียรายพนักงานอบ
             </span>
           </div>
           <p class="text-xs text-slate-400">
-            ระบบบันทึกการผลิตและของเสียยางในรายขนาด • รองรับอัปโหลด Excel/CSV มาสรุป TQM อัตโนมัติ • ตรวจ 3 รอบ (16:00 / 19:00 / 08:00)
+            ระบบบันทึกการผลิตและของเสียยางใน • รองรับอัปโหลด Excel (ทุกชีต)/CSV มาสรุป TQM และรายพนักงานอัตโนมัติ • ตรวจ 3 รอบ (16:00 / 19:00 / 08:00)
           </p>
         </div>
       </div>
@@ -114,7 +114,7 @@
     </div>
   </header>
 
-  <!-- แถบสถานะข้อมูลตัวอย่างและปุ่มโหลดใหม่ -->
+  <!-- แถบสถานะข้อมูลและปุ่มรีเซ็ตเป็น 0 -->
   <div class="bg-sky-50 border-b border-sky-200">
     <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs text-sky-950">
       <div class="flex items-center gap-2">
@@ -122,16 +122,18 @@
           <path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
         </svg>
         <span id="top-status-summary">
-          โหลดข้อมูลตัวอย่างวันที่ <strong>1–10 ธ.ค. 2569</strong> พร้อมใช้งานแล้ว สามารถอัปโหลดไฟล์ Excel/CSV ในหน้า <strong>สรุป TQM Dashboard</strong> เพื่อให้ระบบอ่านและสรุปให้ทันที
+          อัปโหลดไฟล์ Excel (ทุกชีต)/CSV ในหน้า <strong>สรุป TQM Dashboard</strong> เพื่อสรุป % เสียรายพนักงานอบ (8 คน) รายขนาดเบอร์ยาง และพาเรโตให้อัตโนมัติ
         </span>
       </div>
-      <button
-        type="button"
-        onclick="reloadDec1To10Data()"
-        class="px-3 py-1 rounded-lg bg-blue-100 hover:bg-blue-200 text-blue-900 font-semibold transition cursor-pointer shrink-0 self-start sm:self-auto"
-      >
-        โหลดข้อมูล 1–10 ธ.ค. ใหม่
-      </button>
+      <div class="flex flex-wrap items-center gap-2 shrink-0 self-start sm:self-auto">
+        <button
+          type="button"
+          onclick="resetAllToZeroAndReload()"
+          class="px-3 py-1 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-900 font-bold transition cursor-pointer"
+        >
+          รีเซ็ตเป็น 0 และรีโหลด
+        </button>
+      </div>
     </div>
   </div>
 
@@ -141,12 +143,9 @@
   <!-- เนื้อหาหลักของแอป -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-5 space-y-6">
 
-    <!-- ===================================================================== -->
-    <!-- 1. หน้าบันทึกการผลิต (รองรับ 3 รอบ + ปิดรอบพร้อมยอดผลิต)           -->
-    <!-- ===================================================================== -->
+    <!-- 1. หน้าบันทึกการผลิต -->
     <section id="view-entry" class="space-y-5">
       <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 space-y-4">
-        <!-- แถบเลือกรอบตรวจของเสีย 3 รอบ และสถานะการบันทึก -->
         <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
           <div class="flex items-center gap-2 flex-wrap">
             <span class="text-xs font-bold text-slate-700">เลือกรอบตรวจของเสีย:</span>
@@ -175,8 +174,7 @@
           </div>
         </div>
 
-        <!-- ตัวกรอง วันที่ / กะการทำงาน / กลุ่มงาน -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
           <div>
             <label for="entry-date" class="block text-xs font-semibold text-slate-600 mb-1.5">
               วันที่ผลิต
@@ -184,7 +182,7 @@
             <input
               id="entry-date"
               type="date"
-              value="2026-12-11"
+              value="2026-12-12"
               onchange="onEntryMetaChange()"
               class="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500"
             />
@@ -196,7 +194,7 @@
             </label>
             <select
               id="entry-shift"
-              onchange="onEntryMetaChange()"
+              onchange="onEntryShiftChange()"
               class="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500"
             >
               <option value="กะ A">กะ A</option>
@@ -218,9 +216,19 @@
               <option value="ยางในจักรยาน">ยางในจักรยาน</option>
             </select>
           </div>
+
+          <div>
+            <label for="entry-operator" class="block text-xs font-semibold text-blue-900 mb-1.5">
+              พนักงานอบประจำเครื่อง
+            </label>
+            <select
+              id="entry-operator"
+              onchange="onEntryOperatorChange()"
+              class="w-full rounded-xl border border-blue-200 bg-blue-50/50 focus:bg-white px-3 py-2.5 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            ></select>
+          </div>
         </div>
 
-        <!-- เลือกขนาดเบอร์ยาง (1 แถวต่อ 1 ขนาดเบอร์ยาง) + ยอดผลิตและตัวเลขเรียลไทม์ -->
         <div class="pt-3 border-t border-slate-100 grid grid-cols-1 lg:grid-cols-12 gap-4 items-end">
           <div class="lg:col-span-4">
             <label for="entry-size" class="block text-xs font-bold text-blue-900 mb-1.5">
@@ -236,10 +244,8 @@
           <div class="lg:col-span-8 grid grid-cols-2 sm:grid-cols-5 gap-2.5 tabular-nums" id="entry-realtime-strip"></div>
         </div>
 
-        <!-- แถบสรุปยอดของเสียแยกรอบ 16:00 / 19:00 / 08:00 -->
         <div id="entry-rounds-summary" class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs text-slate-700 flex flex-wrap items-center justify-between gap-2 tabular-nums"></div>
 
-        <!-- ปุ่มบันทึกฉบับร่าง (รอ 08:00) และปุ่มบันทึกสมบูรณ์ / ปิดรอบ -->
         <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2.5">
           <p class="text-xs text-slate-500">
             บันทึกของเสียรอบ <strong>16:00</strong> และ <strong>19:00</strong> เป็น <strong>ฉบับร่าง (รอ 08:00)</strong> แล้วกรอก <strong>ยอดผลิต (เส้น)</strong> พร้อมของเสียรอบ <strong>08:00</strong> เพื่อกด <strong>บันทึกสมบูรณ์ / ปิดรอบ</strong>
@@ -276,7 +282,7 @@
         </div>
       </div>
 
-      <!-- ตารางปัญหาของเสียเรียงลงมา 22 แถว (21 อาการมาตรฐาน + แถวที่ 22 "อื่นๆ") -->
+      <!-- ตารางปัญหาของเสียเรียงลงมา 22 แถว -->
       <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
         <div class="px-4 sm:px-6 py-3.5 border-b border-slate-200 bg-slate-50/70 flex flex-wrap items-center justify-between gap-2">
           <div>
@@ -310,25 +316,21 @@
       </div>
     </section>
 
-    <!-- ===================================================================== -->
-    <!-- 2. หน้าสรุป TQM DASHBOARD (อัปโหลดไฟล์สรุป + กรองทั้งเดือน + กราฟ) -->
-    <!-- ===================================================================== -->
+    <!-- 2. หน้าสรุป TQM DASHBOARD -->
     <section id="view-report" class="space-y-6 hidden">
-
-      <!-- กล่องอัปโหลดไฟล์รายงาน (.xlsx / .xls / .csv) เพื่อสรุปอัตโนมัติ -->
       <div class="bg-gradient-to-r from-blue-50 via-indigo-50/60 to-sky-50 rounded-2xl shadow-sm border border-blue-200 p-4 sm:p-5">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div class="space-y-1">
             <div class="flex items-center gap-2 flex-wrap">
               <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-blue-600 text-white">
-                นำเข้าไฟล์สรุปอัตโนมัติ
+                นำเข้าไฟล์สรุปอัตโนมัติทุกชีต
               </span>
               <h2 class="text-sm sm:text-base font-bold text-slate-900">
-                อัปโหลดไฟล์บันทึกการผลิต/ของเสีย (Excel .xlsx / .xls หรือ .csv)
+                อัปโหลดไฟล์บันทึกการผลิต/ของเสีย (Excel .xlsx / .xls ทุกชีต หรือ .csv)
               </h2>
             </div>
             <p class="text-xs text-slate-600">
-              รองรับไฟล์ที่มีโซน <strong>มอเตอร์ไซค์</strong> และ <strong>จักรยาน</strong> พร้อมคอลัมน์ <strong>ซ่อม / ทิ้ง</strong> และ <strong>ยอดผลิต</strong> ระบบจะอ่านวันที่/กะจากหัวตารางอัตโนมัติ ข้ามแถวรวม และสรุป TQM ให้ทันที
+              วนอ่าน <strong>ทุกชีตในไฟล์ Excel</strong> จับคู่ <strong>พนักงานอบประจำเครื่อง</strong> ตามรหัสเครื่องและกะให้อัตโนมัติ สรุป <strong>% เสียรายพนักงานอบ</strong> รายขนาดเบอร์ยาง และพาเรโตให้ทันที
             </p>
           </div>
 
@@ -338,7 +340,7 @@
               <input
                 id="upload-fallback-date"
                 type="date"
-                value="2026-12-04"
+                value="2026-12-12"
                 class="rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500"
               />
             </div>
@@ -361,7 +363,7 @@
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                 <path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path>
               </svg>
-              <span>เลือกไฟล์และสรุปเลย</span>
+              <span>เลือกไฟล์และสรุปทุกชีต</span>
             </label>
             <input
               id="tqm-file-input"
@@ -376,10 +378,10 @@
         <div id="upload-import-status" class="mt-3 hidden text-xs bg-white/90 border border-blue-200 rounded-xl px-3.5 py-2.5 text-slate-800 flex flex-wrap items-center justify-between gap-2"></div>
       </div>
 
-      <!-- แถบตัวกรองแบบเต็มเดือนและยืดหยุ่น -->
+      <!-- แถบตัวกรอง -->
       <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 space-y-4">
         <div class="flex flex-col xl:flex-row xl:items-end justify-between gap-4">
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 flex-1">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 flex-1">
             <div>
               <label for="report-month" class="block text-xs font-semibold text-slate-600 mb-1.5">
                 เลือกเดือน (ดูได้ทั้งเดือน)
@@ -448,6 +450,17 @@
                 <option value="ยางในจักรยาน">ยางในจักรยาน</option>
               </select>
             </div>
+
+            <div>
+              <label for="report-operator" class="block text-xs font-semibold text-slate-600 mb-1.5">
+                พนักงานอบ
+              </label>
+              <select
+                id="report-operator"
+                onchange="onReportOperatorSelectChange(this.value)"
+                class="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white px-3 py-2.5 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              ></select>
+            </div>
           </div>
 
           <div class="flex flex-wrap items-center gap-2 shrink-0">
@@ -485,7 +498,6 @@
           </div>
         </div>
 
-        <!-- ปุ่มลัดช่วงเวลา และแถบแจ้งสถานะตัวกรองคลิกโต้ตอบ -->
         <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
           <div class="flex flex-wrap items-center gap-1.5">
             <span class="text-xs font-semibold text-slate-500 mr-1">ปุ่มลัดช่วงเวลา:</span>
@@ -520,10 +532,10 @@
           </div>
 
           <div id="cross-filter-banner" class="hidden items-center gap-2 bg-indigo-50 border border-indigo-200 text-indigo-950 px-3 py-1.5 rounded-xl text-xs font-bold">
-            <span id="cross-filter-label">ตัวกรองคลิกโต้ตอบ — ขนาด: -</span>
+            <span id="cross-filter-label">ตัวกรองคลิกโต้ตอบ: -</span>
             <button
               type="button"
-              onclick="clearSelectedSizeDrilldown()"
+              onclick="clearAllDrilldowns()"
               class="px-2 py-0.5 rounded-md bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-bold cursor-pointer"
             >
               ล้างตัวกรอง (Reset)
@@ -532,10 +544,57 @@
         </div>
       </div>
 
-      <!-- การ์ด KPI สำคัญ (เทียบเป้าหมาย < 1.50%) -->
+      <!-- การ์ด KPI หลัก 4 ช่อง -->
       <div id="tqm-kpi-cards" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 tabular-nums"></div>
 
-      <!-- กราฟ Interactive แถวที่ 1: % เสียแยกตามขนาดเบอร์ยาง + กราฟพาเรโต -->
+      <!-- DASHBOARD แยก % เสียรายพนักงานอบประจำเครื่อง -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden space-y-5 p-4 sm:p-5">
+        <div class="flex flex-wrap items-start justify-between gap-3 pb-3 border-b border-slate-100">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-indigo-600 text-white">
+                Dashboard พนักงานอบ
+              </span>
+              <h2 class="text-sm sm:text-base font-bold text-slate-900">
+                แยก % ของเสียรายพนักงานอบประจำเครื่อง (เทียบเป้า &lt; 1.50%)
+              </h2>
+            </div>
+            <p class="text-xs text-slate-500 mt-1">
+              คลิกที่แท่งกราฟหรือแถวชื่อพนักงานเพื่อเจาะลึกอาการเสียและแนวโน้มรายวันของคนนั้นทันที • เรียงจาก % เสียสูงไปต่ำ
+            </p>
+          </div>
+          <span id="operator-count-badge" class="text-xs font-semibold px-3 py-1 rounded-full bg-slate-100 text-slate-700 tabular-nums">
+            0 พนักงาน
+          </span>
+        </div>
+
+        <div class="relative h-64 w-full">
+          <canvas id="chart-operator-rate"></canvas>
+        </div>
+
+        <div class="overflow-x-auto custom-scrollbar">
+          <table class="w-full text-left border-collapse min-w-[980px]">
+            <thead>
+              <tr class="bg-slate-800 text-white text-xs uppercase tracking-wider">
+                <th class="py-3 px-4 font-semibold">ชื่อพนักงานอบ</th>
+                <th class="py-3 px-2.5 font-semibold text-center">กะ</th>
+                <th class="py-3 px-3 font-semibold">เครื่องที่รับผิดชอบ</th>
+                <th class="py-3 px-3 font-semibold text-right">ยอดผลิต</th>
+                <th class="py-3 px-3 font-semibold text-right text-emerald-300">ของดี (OK)</th>
+                <th class="py-3 px-3 font-semibold text-right text-amber-300">ซ่อม</th>
+                <th class="py-3 px-3 font-semibold text-right text-rose-300">ทิ้ง</th>
+                <th class="py-3 px-3 font-semibold text-right text-rose-300">ของเสียรวม (NG)</th>
+                <th class="py-3 px-3 font-semibold text-right">% เสีย</th>
+                <th class="py-3 px-4 font-semibold w-72">Top 3 อาการเสียหลัก</th>
+              </tr>
+            </thead>
+            <tbody id="tqm-operator-tbody" class="divide-y divide-slate-200 text-sm tabular-nums"></tbody>
+            <tfoot id="tqm-operator-tfoot" class="bg-slate-100 border-t-2 border-slate-300 text-sm font-bold tabular-nums"></tfoot>
+          </table>
+        </div>
+      </div>
+
+      <!-- กราฟ % เสียรายขนาด + พาเรโต 80/20 -->
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
         <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 flex flex-col">
           <div class="flex items-start justify-between gap-2 mb-3">
@@ -576,7 +635,7 @@
         </div>
       </div>
 
-      <!-- กราฟ Interactive แถวที่ 2: แนวโน้มของเสียรายวัน / แยกกะ A-B -->
+      <!-- แนวโน้มของเสียรายวัน -->
       <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5">
         <div class="flex flex-wrap items-start justify-between gap-2 mb-3">
           <div>
@@ -596,7 +655,7 @@
         </div>
       </div>
 
-      <!-- ตารางสรุปแยกตามขนาดเบอร์ยาง (รวมทุกพิมพ์ในขนาดเดียวกัน + Top 3 ปัญหาหลัก) -->
+      <!-- ตารางสรุปแยกตามขนาดเบอร์ยาง -->
       <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
         <div class="px-4 sm:px-6 py-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
           <div>
@@ -608,7 +667,7 @@
             </p>
           </div>
           <span id="tqm-size-count-badge" class="text-xs font-semibold px-3 py-1 rounded-full bg-slate-100 text-slate-700">
-            12 ขนาด
+            0 ขนาด
           </span>
         </div>
 
@@ -633,7 +692,7 @@
         </div>
       </div>
 
-      <!-- ตารางสรุป 22 อาการเสีย -->
+      <!-- ตารางสรุปปัญหาของเสีย 22 รายการ -->
       <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
         <div class="px-4 sm:px-6 py-4 border-b border-slate-200">
           <h2 class="text-sm sm:text-base font-bold text-slate-800" id="defect-22-summary-title">
@@ -662,21 +721,19 @@
       </div>
     </section>
 
-    <!-- ===================================================================== -->
-    <!-- 3. หน้าประวัติบันทึก (ค้นหา กรอง แก้ไข/ดำเนินการรอบถัดไป และลบ)    -->
-    <!-- ===================================================================== -->
+    <!-- 3. หน้าประวัติบันทึก -->
     <section id="view-history" class="space-y-5 hidden">
       <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5">
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">
           <div>
             <label for="history-search" class="block text-xs font-semibold text-slate-600 mb-1.5">
-              ค้นหาขนาดเบอร์ยาง / หมายเหตุ
+              ค้นหาขนาด / พนักงาน / หมายเหตุ
             </label>
             <input
               id="history-search"
               type="text"
               oninput="renderHistoryList()"
-              placeholder="เช่น 16x1.75, 2.50-17 New..."
+              placeholder="เช่น 16x1.75, สอนชัย, DW6..."
               class="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
             />
           </div>
@@ -709,6 +766,17 @@
           </div>
 
           <div>
+            <label for="history-operator" class="block text-xs font-semibold text-slate-600 mb-1.5">
+              กรองตามพนักงานอบ
+            </label>
+            <select
+              id="history-operator"
+              onchange="renderHistoryList()"
+              class="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+            ></select>
+          </div>
+
+          <div>
             <label for="history-size" class="block text-xs font-semibold text-slate-600 mb-1.5">
               กรองตามขนาดเบอร์ยาง
             </label>
@@ -736,10 +804,8 @@
         </div>
       </div>
 
-      <!-- แผงแสดงรายละเอียดบันทึกที่เลือกดู -->
       <div id="history-detail-panel" class="hidden bg-white rounded-2xl shadow-sm border border-blue-200 p-4 sm:p-5 space-y-3"></div>
 
-      <!-- ตารางประวัติบันทึก -->
       <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
         <div class="px-4 sm:px-6 py-3.5 border-b border-slate-200 flex items-center justify-between gap-2">
           <h2 class="text-sm sm:text-base font-bold text-slate-800">
@@ -751,12 +817,12 @@
         </div>
 
         <div class="overflow-x-auto custom-scrollbar">
-          <table class="w-full text-left border-collapse min-w-[860px]">
+          <table class="w-full text-left border-collapse min-w-[980px]">
             <thead>
               <tr class="bg-slate-800 text-white text-xs uppercase tracking-wider">
                 <th class="py-3 px-4 font-semibold">วันที่ / สถานะ</th>
-                <th class="py-3 px-3 font-semibold">กะ</th>
-                <th class="py-3 px-3 font-semibold">กลุ่มงาน</th>
+                <th class="py-3 px-2.5 font-semibold">กะ</th>
+                <th class="py-3 px-3 font-semibold">พนักงานอบ</th>
                 <th class="py-3 px-4 font-semibold">ขนาดเบอร์ยาง</th>
                 <th class="py-3 px-3 font-semibold text-right">ยอดผลิต</th>
                 <th class="py-3 px-3 font-semibold text-right">ของเสีย NG (ซ่อม/ทิ้ง)</th>
@@ -772,7 +838,7 @@
   </main>
 
   <footer class="bg-white border-t border-slate-200 py-3.5 px-4 text-center text-xs text-slate-500">
-    TubeTQM Log • ระบบบันทึกการผลิตและสรุป TQM Dashboard ยางใน (รองรับนำเข้าไฟล์ Excel/CSV และบันทึกใน localStorage)
+    TubeTQM Log • ระบบบันทึกการผลิตและสรุป TQM Dashboard ยางใน (แยก % เสียรายพนักงานอบประจำเครื่อง และรองรับนำเข้าไฟล์ Excel ทุกชีต/CSV)
   </footer>
 
   <script>
@@ -825,277 +891,25 @@
       ]
     };
 
-    const STORAGE_KEY = "tubetqm_log_entries_v2";
+    const CURING_OPERATORS = [
+      { id: "W50C12", name: "นายศักดิ์สิน กุดวงศ์แก้ว", shift: "กะ B", range: "DW6-10", machines: ["DW6", "DW7", "DW8", "DW9", "DW10"] },
+      { id: "W54C01", name: "นายสอนชัย ข่วงทิพย์", shift: "กะ A", range: "BE1-10", machines: ["BE1", "BE2", "BE3", "BE4", "BE5", "BE6", "BE7", "BE8", "BE9", "BE10"] },
+      { id: "W55F44", name: "นายประสิทธิ์ อินทริง", shift: "กะ A", range: "DW1-5", machines: ["DW1", "DW2", "DW3", "DW4", "DW5"] },
+      { id: "W56A29", name: "นายชาติ เชิดสันเทียะ", shift: "กะ B", range: "BE1-10", machines: ["BE1", "BE2", "BE3", "BE4", "BE5", "BE6", "BE7", "BE8", "BE9", "BE10"] },
+      { id: "W56B03", name: "น.ส.รัศมี ตรีกุล", shift: "กะ A", range: "BW1-10", machines: ["BW1", "BW2", "BW3", "BW4", "BW5", "BW6", "BW7", "BW8", "BW9", "BW10"] },
+      { id: "W60A25", name: "นายภูริพัฒน์ รื่นกลาง", shift: "กะ B", range: "BW1-10", machines: ["BW1", "BW2", "BW3", "BW4", "BW5", "BW6", "BW7", "BW8", "BW9", "BW10"] },
+      { id: "W61H09", name: "นายศรพรหม ทองมี", shift: "กะ A", range: "DW6-10", machines: ["DW6", "DW7", "DW8", "DW9", "DW10"] },
+      { id: "W65G15", name: "นายเอกรินทร์ ชาวนายก", shift: "กะ B", range: "DW1-5", machines: ["DW1", "DW2", "DW3", "DW4", "DW5"] }
+    ];
 
-    function createInitialDec1To10Entries() {
-      const sizeSummaries = {
-        "2.50-17 New": {
-          category: "ยางในมอเตอร์ไซค์",
-          produced: 19990,
-          defects: {
-            "เป็นรอย": { repair: 0, scrap: 23 },
-            "บางข้างจุ๊บ": { repair: 0, scrap: 18 },
-            "ไฟดับ": { repair: 0, scrap: 10 },
-            "จุ๊บย่น": { repair: 0, scrap: 10 },
-            "เป็นเม็ด": { repair: 0, scrap: 16 },
-            "รอยตะเข็บ": { repair: 0, scrap: 14 },
-            "จุ๊บพองลม": { repair: 0, scrap: 9 },
-            "ติดเศษ": { repair: 2, scrap: 8 },
-            "บางร่อง": { repair: 0, scrap: 7 },
-            "ไม่สุก": { repair: 0, scrap: 6 },
-            "จีบโค้ง": { repair: 2, scrap: 5 }
-          }
-        },
-        "2.75/3.00-17": {
-          category: "ยางในมอเตอร์ไซค์",
-          produced: 9590,
-          defects: {
-            "เป็นเม็ด": { repair: 0, scrap: 14 },
-            "รอยตะเข็บ": { repair: 0, scrap: 13 },
-            "บางข้างจุ๊บ": { repair: 0, scrap: 7 },
-            "จุ๊บพองลม": { repair: 0, scrap: 7 },
-            "เป็นรอย": { repair: 0, scrap: 6 },
-            "ติดเศษ": { repair: 2, scrap: 6 },
-            "จุ๊บย่น": { repair: 0, scrap: 6 },
-            "ไฟดับ": { repair: 0, scrap: 5 },
-            "บางร่อง": { repair: 0, scrap: 4 },
-            "จีบโค้ง": { repair: 2, scrap: 3 }
-          }
-        },
-        "2.50-17": {
-          category: "ยางในมอเตอร์ไซค์",
-          produced: 4045,
-          defects: {
-            "ไม่สุก": { repair: 0, scrap: 7 },
-            "เป็นเม็ด": { repair: 0, scrap: 5 },
-            "จุ๊บย่น": { repair: 0, scrap: 5 },
-            "ไฟดับ": { repair: 0, scrap: 5 },
-            "บางร่อง": { repair: 0, scrap: 4 },
-            "ระบบลม": { repair: 0, scrap: 4 },
-            "บางข้างจุ๊บ": { repair: 0, scrap: 4 },
-            "เป็นรอย": { repair: 0, scrap: 3 },
-            "ติดเศษ": { repair: 2, scrap: 1 }
-          }
-        },
-        "2.25-17": {
-          category: "ยางในมอเตอร์ไซค์",
-          produced: 2756,
-          defects: {
-            "เป็นรอย": { repair: 0, scrap: 15 },
-            "จุ๊บพองลม": { repair: 0, scrap: 6 },
-            "ติดเศษ": { repair: 1, scrap: 2 },
-            "จุ๊บย่น": { repair: 0, scrap: 3 },
-            "บางข้างจุ๊บ": { repair: 0, scrap: 2 },
-            "รอยตะเข็บ": { repair: 0, scrap: 2 },
-            "ไฟดับ": { repair: 0, scrap: 2 },
-            "พิมพ์หนีบ": { repair: 2, scrap: 0 }
-          }
-        },
-        "3.00-14": {
-          category: "ยางในมอเตอร์ไซค์",
-          produced: 1184,
-          defects: {
-            "จุ๊บย่น": { repair: 0, scrap: 13 },
-            "รั่วตามด": { repair: 0, scrap: 3 },
-            "บางร่อง": { repair: 0, scrap: 3 },
-            "จุ๊บพองลม": { repair: 0, scrap: 3 },
-            "เป็นรอย": { repair: 0, scrap: 2 },
-            "เครื่องเสีย": { repair: 0, scrap: 2 },
-            "ไฟดับ": { repair: 0, scrap: 2 },
-            "ติดเศษ": { repair: 2, scrap: 0 },
-            "จีบโค้ง": { repair: 1, scrap: 0 }
-          }
-        },
-        "2.25/2.50-14": {
-          category: "ยางในมอเตอร์ไซค์",
-          produced: 1184,
-          defects: {
-            "เป็นรอย": { repair: 0, scrap: 13 },
-            "บางข้างจุ๊บ": { repair: 0, scrap: 4 },
-            "จีบโค้ง": { repair: 0, scrap: 3 },
-            "จุ๊บย่น": { repair: 0, scrap: 3 },
-            "รอยตะเข็บ": { repair: 0, scrap: 3 },
-            "ไฟดับ": { repair: 0, scrap: 2 },
-            "ติดเศษ": { repair: 1, scrap: 1 }
-          }
-        },
-        "2.75-14": {
-          category: "ยางในมอเตอร์ไซค์",
-          produced: 1175,
-          defects: {
-            "เป็นเม็ด": { repair: 0, scrap: 5 },
-            "รอยตะเข็บ": { repair: 0, scrap: 4 },
-            "พิมพ์หนีบ": { repair: 0, scrap: 4 },
-            "ติดเศษ": { repair: 3, scrap: 0 },
-            "บางข้างจุ๊บ": { repair: 0, scrap: 3 },
-            "จุ๊บย่น": { repair: 0, scrap: 2 },
-            "ไฟดับ": { repair: 0, scrap: 2 },
-            "จีบโค้ง": { repair: 1, scrap: 0 }
-          }
-        },
-        "24x1.75": {
-          category: "ยางในจักรยาน",
-          produced: 9595,
-          defects: {
-            "บางข้างจุ๊บ": { repair: 2, scrap: 95 },
-            "ติดเศษ": { repair: 5, scrap: 20 },
-            "เป็นเม็ด": { repair: 0, scrap: 10 },
-            "จุ๊บย่น": { repair: 1, scrap: 11 },
-            "รอยตะเข็บ": { repair: 0, scrap: 10 },
-            "จีบโค้ง": { repair: 2, scrap: 7 },
-            "เป็นรอย": { repair: 0, scrap: 6 },
-            "ไฟดับ": { repair: 0, scrap: 4 },
-            "พิมพ์หนีบ": { repair: 1, scrap: 4 },
-            "บางรอยต่อ": { repair: 0, scrap: 3 }
-          }
-        },
-        "26x1 3/8": {
-          category: "ยางในจักรยาน",
-          produced: 5112,
-          defects: {
-            "บางข้างจุ๊บ": { repair: 0, scrap: 38 },
-            "จุ๊บย่น": { repair: 1, scrap: 12 },
-            "รอยต่อติด": { repair: 0, scrap: 11 },
-            "จุ๊บพองลม": { repair: 0, scrap: 11 },
-            "ติดเศษ": { repair: 4, scrap: 8 },
-            "เป็นเม็ด": { repair: 0, scrap: 7 },
-            "รอยตะเข็บ": { repair: 3, scrap: 5 },
-            "เป็นรอย": { repair: 0, scrap: 4 },
-            "จีบโค้ง": { repair: 3, scrap: 2 },
-            "ไฟดับ": { repair: 0, scrap: 2 }
-          }
-        },
-        "16x1.75": {
-          category: "ยางในจักรยาน",
-          produced: 1556,
-          defects: {
-            "บางข้างจุ๊บ": { repair: 0, scrap: 64 },
-            "พิมพ์หนีบ": { repair: 0, scrap: 20 },
-            "เป็นเม็ด": { repair: 0, scrap: 13 },
-            "จุ๊บย่น": { repair: 2, scrap: 6 },
-            "ติดเศษ": { repair: 2, scrap: 4 },
-            "รอยตะเข็บ": { repair: 0, scrap: 4 },
-            "เป็นรอย": { repair: 0, scrap: 3 },
-            "จีบโค้ง": { repair: 2, scrap: 1 },
-            "ไฟดับ": { repair: 0, scrap: 2 }
-          }
-        },
-        "26x1.95/2.125": {
-          category: "ยางในจักรยาน",
-          produced: 3145,
-          defects: {
-            "รอยตะเข็บ": { repair: 0, scrap: 16 },
-            "บางรอยต่อ": { repair: 0, scrap: 10 },
-            "บางข้างจุ๊บ": { repair: 0, scrap: 7 },
-            "จุ๊บย่น": { repair: 2, scrap: 6 },
-            "ติดเศษ": { repair: 3, scrap: 4 },
-            "เป็นเม็ด": { repair: 0, scrap: 5 },
-            "จีบโค้ง": { repair: 3, scrap: 2 }
-          }
-        },
-        "20x1.75": {
-          category: "ยางในจักรยาน",
-          produced: 4149,
-          defects: {
-            "บางข้างจุ๊บ": { repair: 0, scrap: 11 },
-            "จีบโค้ง": { repair: 4, scrap: 5 },
-            "รอยตะเข็บ": { repair: 0, scrap: 8 },
-            "จุ๊บย่น": { repair: 0, scrap: 6 },
-            "เป็นเม็ด": { repair: 0, scrap: 5 },
-            "ติดเศษ": { repair: 0, scrap: 5 },
-            "เป็นรอย": { repair: 0, scrap: 4 }
-          }
-        }
-      };
-
-      const dates = [
-        "2026-12-01",
-        "2026-12-02",
-        "2026-12-03",
-        "2026-12-04",
-        "2026-12-08",
-        "2026-12-09",
-        "2026-12-10"
-      ];
-      const shifts = ["กะ A", "กะ B"];
-      const slots = [];
-      for (const d of dates) {
-        for (const s of shifts) {
-          slots.push({ date: d, shift: s });
-        }
-      }
-
-      const result = [];
-      for (const [sizeName, cfg] of Object.entries(sizeSummaries)) {
-        const slotCount = slots.length;
-        const baseProd = Math.floor(cfg.produced / slotCount);
-        let prodRem = cfg.produced - baseProd * slotCount;
-        const bucketDefects = slots.map(() => ({}));
-
-        for (const [defName, counts] of Object.entries(cfg.defects)) {
-          for (const kind of ["repair", "scrap"]) {
-            let rem = Number(counts[kind]) || 0;
-            let idx = (sizeName.length * 3 + defName.length * 7) % slotCount;
-            let guard = 0;
-            while (rem > 0 && guard < 2000) {
-              guard++;
-              const targetIdx = defName === "ไฟดับ" && rem <= 3 ? 9 : idx;
-              if (!bucketDefects[targetIdx][defName]) {
-                bucketDefects[targetIdx][defName] = { repair: 0, scrap: 0 };
-              }
-              bucketDefects[targetIdx][defName][kind] += 1;
-              rem--;
-              idx = (idx + 5) % slotCount;
-            }
-          }
-        }
-
-        for (let i = 0; i < slotCount; i++) {
-          const addProd = prodRem > 0 ? 1 : 0;
-          if (addProd) prodRem--;
-          const pQty = baseProd + addProd;
-          const dMap = bucketDefects[i];
-
-          const roundTotals = {
-            "16:00": { repair: 0, scrap: 0 },
-            "19:00": { repair: 0, scrap: 0 },
-            "08:00": { repair: 0, scrap: 0 }
-          };
-          for (const c of Object.values(dMap)) {
-            const r = Number(c.repair) || 0;
-            const s = Number(c.scrap) || 0;
-            roundTotals["16:00"].repair += Math.floor(r * 0.3);
-            roundTotals["19:00"].repair += Math.floor(r * 0.35);
-            roundTotals["08:00"].repair += r - Math.floor(r * 0.3) - Math.floor(r * 0.35);
-
-            roundTotals["16:00"].scrap += Math.floor(s * 0.3);
-            roundTotals["19:00"].scrap += Math.floor(s * 0.35);
-            roundTotals["08:00"].scrap += s - Math.floor(s * 0.3) - Math.floor(s * 0.35);
-          }
-
-          result.push({
-            id: `${slots[i].date}__${slots[i].shift}__${sizeName}`,
-            date: slots[i].date,
-            shift: slots[i].shift,
-            category: cfg.category,
-            size: sizeName,
-            produced: pQty,
-            status: "final",
-            lastRound: "08:00",
-            roundTotals,
-            otherNote: "",
-            defects: dMap
-          });
-        }
-      }
-
-      return result;
-    }
+    const STORAGE_KEY = "tubetqm_log_entries_v4";
 
     let entries = [];
     let selectedRound = "16:00";
     let selectedDrilldownSize = "";
+    let selectedDrilldownOperator = "";
     let chartInstances = {
+      operatorRate: null,
       sizeRate: null,
       pareto: null,
       dailyTrend: null
@@ -1104,6 +918,10 @@
       produced: 0,
       status: "draft",
       lastRound: "16:00",
+      operatorId: "",
+      operatorName: "",
+      machineRange: "",
+      machineCode: "",
       roundTotals: {
         "16:00": { repair: 0, scrap: 0 },
         "19:00": { repair: 0, scrap: 0 },
@@ -1113,16 +931,46 @@
       defects: {}
     };
 
+    function resolveOperatorByShiftAndMachine(shiftLabel, machineCode) {
+      const cleanMach = String(machineCode || "").trim().toUpperCase().replace(/\s+/g, "");
+      const cleanShift = String(shiftLabel || "").includes("B") ? "กะ B" : "กะ A";
+      const match = CURING_OPERATORS.find(
+        (op) => op.shift === cleanShift && op.machines.includes(cleanMach)
+      );
+      if (match) {
+        return {
+          operatorId: match.id,
+          operatorName: match.name,
+          machineRange: match.range,
+          machineCode: cleanMach
+        };
+      }
+      return {
+        operatorId: "",
+        operatorName: "ไม่ระบุพนักงานอบ",
+        machineRange: cleanMach || "-",
+        machineCode: cleanMach
+      };
+    }
+
+    function getDefaultOperatorForShift(shiftLabel) {
+      const cleanShift = String(shiftLabel || "").includes("B") ? "กะ B" : "กะ A";
+      return CURING_OPERATORS.find((op) => op.shift === cleanShift) || CURING_OPERATORS[0];
+    }
+
     function loadEntries() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed) && parsed.length > 0) {
+          if (Array.isArray(parsed)) {
             entries = parsed.map((e) => ({
               ...e,
               status: e.status || (Number(e.produced) > 0 ? "final" : "draft"),
               lastRound: e.lastRound || (Number(e.produced) > 0 ? "08:00" : "16:00"),
+              operatorId: e.operatorId || "",
+              operatorName: e.operatorName || "ไม่ระบุพนักงานอบ",
+              machineRange: e.machineRange || "-",
               roundTotals: e.roundTotals || {
                 "16:00": { repair: 0, scrap: 0 },
                 "19:00": { repair: 0, scrap: 0 },
@@ -1135,8 +983,7 @@
       } catch (err) {
         console.error("อ่านข้อมูล localStorage ไม่สำเร็จ:", err);
       }
-      entries = createInitialDec1To10Entries();
-      persistEntries();
+      entries = [];
     }
 
     function persistEntries() {
@@ -1147,14 +994,32 @@
       }
     }
 
-    function reloadDec1To10Data() {
-      entries = createInitialDec1To10Entries();
-      persistEntries();
-      onEntryMetaChange();
-      populateHistorySizeFilter();
-      renderTQMReport();
-      renderHistoryList();
-      showToast("โหลดข้อมูลตัวอย่างวันที่ 1–10 ธ.ค. 2569 ใหม่เรียบร้อยแล้ว", "success");
+    function resetAllToZeroAndReload() {
+      try {
+        entries = [];
+        localStorage.setItem(STORAGE_KEY, JSON.stringify([]));
+        selectedDrilldownSize = "";
+        selectedDrilldownOperator = "";
+        formDraft = {
+          produced: 0,
+          status: "draft",
+          lastRound: selectedRound,
+          operatorId: "",
+          operatorName: "",
+          machineRange: "",
+          machineCode: "",
+          roundTotals: {
+            "16:00": { repair: 0, scrap: 0 },
+            "19:00": { repair: 0, scrap: 0 },
+            "08:00": { repair: 0, scrap: 0 }
+          },
+          otherNote: "",
+          defects: {}
+        };
+      } catch (err) {
+        console.error("รีเซ็ตข้อมูลไม่สำเร็จ:", err);
+      }
+      window.location.reload();
     }
 
     function getSizeListByCategory(category) {
@@ -1187,6 +1052,7 @@
       const h = String(rawHeader || "").replace(/\s+/g, "").trim();
       if (!h) return null;
       if (h.includes("อื่นๆ") || h.includes("อื่น")) return OTHER_DEFECT;
+      if (h.includes("เครื่องสีย") || h.includes("เครื่องเสีย")) return "เครื่องเสีย";
       for (const defName of STANDARD_DEFECTS) {
         const cleanDef = defName.replace(/\s+/g, "");
         if (h === cleanDef || h.includes(cleanDef)) return defName;
@@ -1194,14 +1060,14 @@
       return null;
     }
 
-    function extractDateAndShiftFromGrid(rows, fallbackDate, fallbackShift) {
+    function extractDateAndShiftFromGrid(rows, fallbackDate, fallbackShift, sheetName = "") {
       let detectedDate = fallbackDate;
       let detectedShift = fallbackShift;
 
-      const flatText = rows
-        .slice(0, 12)
-        .map((r) => (Array.isArray(r) ? r.join(" ") : ""))
-        .join(" ");
+      const flatText = [
+        sheetName,
+        ...rows.slice(0, 12).map((r) => (Array.isArray(r) ? r.join(" ") : ""))
+      ].join(" ");
 
       const dateMatch = flatText.match(/(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})/);
       if (dateMatch) {
@@ -1212,33 +1078,44 @@
         detectedDate = `${year}-${month}-${day}`;
       }
 
-      if (/กะ\s*A|กะทำงาน\s*A/i.test(flatText)) {
-        detectedShift = "กะ A";
-      } else if (/กะ\s*B|กะทำงาน\s*B/i.test(flatText)) {
+      if (/กะ\s*B|กะทำงาน\s*B|\bB\b/i.test(flatText) && !/กะ\s*A|กะทำงาน\s*A/i.test(flatText)) {
         detectedShift = "กะ B";
+      } else if (/กะ\s*A|กะทำงาน\s*A|\bA\b/i.test(flatText) && !/กะ\s*B|กะทำงาน\s*B/i.test(flatText)) {
+        detectedShift = "กะ A";
+      } else if (/กะ\s*B/i.test(flatText)) {
+        detectedShift = "กะ B";
+      } else if (/กะ\s*A/i.test(flatText)) {
+        detectedShift = "กะ A";
       }
 
       return { detectedDate, detectedShift };
     }
 
-    function parseMatrixToEntries(rows, fallbackDate, fallbackShift) {
+    function parseMatrixToEntries(rows, fallbackDate, fallbackShift, sheetName = "") {
       if (!Array.isArray(rows) || rows.length < 3) return [];
 
-      const { detectedDate, detectedShift } = extractDateAndShiftFromGrid(rows, fallbackDate, fallbackShift);
+      const { detectedDate, detectedShift } = extractDateAndShiftFromGrid(
+        rows,
+        fallbackDate,
+        fallbackShift,
+        sheetName
+      );
 
       let headerRowIdx = -1;
       let subHeaderRowIdx = -1;
       let prodColIdx = -1;
       let sizeColIdx = 2;
+      let machColIdx = 0;
 
       for (let r = 0; r < Math.min(rows.length, 15); r++) {
         const row = rows[r] || [];
         const joined = row.map((c) => String(c || "").trim()).join(" ");
-        if (joined.includes("ขนาดยาง") || (joined.includes("เครื่องจักร") && joined.includes("ยอดผลิต"))) {
+        if (joined.includes("ขนาดเบอร์ยาง") || joined.includes("ขนาดยาง") || (joined.includes("เครื่องจักร") && joined.includes("ยอดผลิต"))) {
           headerRowIdx = r;
           row.forEach((cell, idx) => {
             const txt = String(cell || "").trim();
-            if (txt.includes("ขนาดยาง")) sizeColIdx = idx;
+            if (txt.includes("เครื่องจักร")) machColIdx = idx;
+            if (txt.includes("ขนาดเบอร์ยาง") || txt.includes("ขนาดยาง")) sizeColIdx = idx;
             if (txt.includes("ยอดผลิต")) prodColIdx = idx;
           });
           if (r + 1 < rows.length) {
@@ -1268,7 +1145,7 @@
           prodColIdx = c;
           continue;
         }
-        if (mainTxt.includes("รวมของเสีย") || mainTxt.includes("% เสีย") || mainTxt.includes("%เสีย")) {
+        if (mainTxt.includes("รวม") || mainTxt.includes("% เสีย") || mainTxt.includes("%เสีย")) {
           continue;
         }
 
@@ -1293,7 +1170,7 @@
       }
 
       const startDataRow = subHeaderRowIdx >= 0 ? subHeaderRowIdx + 1 : headerRowIdx + 1;
-      const aggregatedBySize = new Map();
+      const aggregatedByKey = new Map();
       let currentSection = "moto";
 
       for (let r = startDataRow; r < rows.length; r++) {
@@ -1301,23 +1178,29 @@
         const joinedRow = row.map((c) => String(c || "").trim()).join(" ");
 
         if (!joinedRow.trim()) continue;
-        if (joinedRow.includes("รวมยอดมอเตอร์ไซค์") || joinedRow.includes("รวมจักรยาน") || joinedRow.startsWith("รวม")) {
-          if (joinedRow.includes("รวมยอดมอเตอร์ไซค์")) currentSection = "bike";
+        if (joinedRow.includes("รวมมอเตอร์ไซค์") || joinedRow.includes("รวมยอดมอเตอร์ไซค์")) {
+          currentSection = "bike";
           continue;
         }
-        if (joinedRow.includes("แบบบันทึกของเสีย") || joinedRow.includes("ขนาดยาง")) {
-          if (joinedRow.includes("จักรยาน") || joinedRow.includes("BW")) currentSection = "bike";
+        if (joinedRow.includes("รวมจักรยาน") || joinedRow.includes("รวมจักยาน") || joinedRow.trim().startsWith("รวม")) {
+          continue;
+        }
+        if (joinedRow.includes("แบบบันทึก") || joinedRow.includes("ขนาดเบอร์ยาง") || joinedRow.includes("ขนาดยาง")) {
+          if (joinedRow.includes("จักรยาน") || joinedRow.includes("จักยาน") || joinedRow.includes("BW")) {
+            currentSection = "bike";
+          }
           continue;
         }
 
+        const machCode = String(row[machColIdx] || "").trim().toUpperCase().replace(/\s+/g, "");
         const rawSize = String(row[sizeColIdx] || "").trim();
         if (!rawSize) continue;
 
         const firstCol = String(row[0] || "").trim().toUpperCase();
-        if (firstCol.startsWith("BW") || firstCol.includes("จักรยาน")) {
+        if (firstCol.startsWith("BW") || machCode.startsWith("BW") || joinedRow.includes("จักรยาน") || joinedRow.includes("จักยาน")) {
           currentSection = "bike";
-        } else if (firstCol.startsWith("BE") || firstCol.startsWith("DW")) {
-          if (!aggregatedBySize.has(rawSize) && currentSection === "bike" && rawSize.includes("-")) {
+        } else if (firstCol.startsWith("BE") || firstCol.startsWith("DW") || machCode.startsWith("BE") || machCode.startsWith("DW")) {
+          if (!aggregatedByKey.has(rawSize) && currentSection === "bike" && rawSize.includes("-")) {
             currentSection = "moto";
           }
         }
@@ -1337,13 +1220,21 @@
 
         if (prodQty === 0 && rowTotalNG === 0) continue;
 
-        if (!aggregatedBySize.has(rawSize)) {
-          aggregatedBySize.set(rawSize, {
-            id: `${detectedDate}__${detectedShift}__${rawSize}`,
+        const opInfo = resolveOperatorByShiftAndMachine(detectedShift, machCode);
+        const opKey = opInfo.operatorId || opInfo.operatorName;
+        const compositeKey = `${detectedDate}__${detectedShift}__${opKey}__${rawSize}`;
+
+        if (!aggregatedByKey.has(compositeKey)) {
+          aggregatedByKey.set(compositeKey, {
+            id: compositeKey,
             date: detectedDate,
             shift: detectedShift,
             category: inferCategoryFromSize(rawSize, currentSection),
             size: rawSize,
+            operatorId: opInfo.operatorId,
+            operatorName: opInfo.operatorName,
+            machineRange: opInfo.machineRange,
+            machineCode: opInfo.machineCode,
             produced: 0,
             status: "final",
             lastRound: "08:00",
@@ -1357,7 +1248,7 @@
           });
         }
 
-        const target = aggregatedBySize.get(rawSize);
+        const target = aggregatedByKey.get(compositeKey);
         target.produced += prodQty;
 
         for (const [dName, dCounts] of Object.entries(rowDefects)) {
@@ -1369,43 +1260,62 @@
         }
       }
 
-      return Array.from(aggregatedBySize.values());
+      return Array.from(aggregatedByKey.values());
     }
 
     function handleUploadedTQMFile(inputEl) {
       const file = inputEl.files && inputEl.files[0];
       if (!file) return;
 
-      const fallbackDate = document.getElementById("upload-fallback-date")?.value || "2026-12-04";
+      const fallbackDate = document.getElementById("upload-fallback-date")?.value || "2026-12-12";
       const fallbackShift = document.getElementById("upload-fallback-shift")?.value || "กะ B";
       const fileNameLower = file.name.toLowerCase();
 
-      const applyImportedList = (importedList, detectedMeta) => {
-        if (!importedList || importedList.length === 0) {
+      const applyImportedBatch = (allImportedItems, sheetCountProcessed, minDate, maxDate) => {
+        if (!allImportedItems || allImportedItems.length === 0) {
           showToast("ไม่พบข้อมูลแถวการผลิต/ของเสียที่อ่านได้ในไฟล์ กรุณาตรวจสอบโครงสร้างตาราง", "error");
           inputEl.value = "";
           return;
         }
 
-        let addedOrUpdated = 0;
-        for (const item of importedList) {
+        const mergedById = new Map();
+        for (const item of allImportedItems) {
+          if (!mergedById.has(item.id)) {
+            mergedById.set(item.id, {
+              ...item,
+              defects: JSON.parse(JSON.stringify(item.defects || {})),
+              roundTotals: JSON.parse(JSON.stringify(item.roundTotals || {}))
+            });
+          } else {
+            const acc = mergedById.get(item.id);
+            acc.produced = (Number(acc.produced) || 0) + (Number(item.produced) || 0);
+            for (const [dName, c] of Object.entries(item.defects || {})) {
+              if (!acc.defects[dName]) acc.defects[dName] = { repair: 0, scrap: 0 };
+              acc.defects[dName].repair += Number(c.repair) || 0;
+              acc.defects[dName].scrap += Number(c.scrap) || 0;
+            }
+          }
+        }
+
+        let updatedCount = 0;
+        for (const item of mergedById.values()) {
           const idx = entries.findIndex((e) => e.id === item.id);
           if (idx >= 0) {
             entries[idx] = item;
           } else {
             entries.push(item);
           }
-          addedOrUpdated++;
+          updatedCount++;
         }
 
         persistEntries();
+        populateOperatorSelects();
         populateHistorySizeFilter();
 
-        if (detectedMeta && detectedMeta.detectedDate) {
-          const ym = detectedMeta.detectedDate.slice(0, 7);
-          document.getElementById("report-month").value = ym;
-          document.getElementById("report-start-date").value = detectedMeta.detectedDate;
-          document.getElementById("report-end-date").value = detectedMeta.detectedDate;
+        if (minDate && maxDate) {
+          document.getElementById("report-month").value = maxDate.slice(0, 7);
+          document.getElementById("report-start-date").value = minDate;
+          document.getElementById("report-end-date").value = maxDate;
         }
 
         renderTQMReport();
@@ -1413,9 +1323,15 @@
 
         const statusBox = document.getElementById("upload-import-status");
         statusBox.classList.remove("hidden");
+        const dateRangeText =
+          minDate && maxDate
+            ? minDate === maxDate
+              ? formatThaiDate(minDate)
+              : `${formatThaiDate(minDate)} – ${formatThaiDate(maxDate)}`
+            : "-";
         statusBox.innerHTML = `
           <div>
-            นำเข้าไฟล์ <strong>${escapeHtml(file.name)}</strong> สำเร็จ <strong>${addedOrUpdated}</strong> ขนาด • วันที่ <strong>${formatThaiDate(detectedMeta.detectedDate)}</strong> • <strong>${escapeHtml(detectedMeta.detectedShift)}</strong>
+            นำเข้าไฟล์ <strong>${escapeHtml(file.name)}</strong> ครบ <strong>${sheetCountProcessed}</strong> ชีต • สรุปได้ <strong>${updatedCount}</strong> รายการ (แยกพนักงานอบ + ขนาด) • ช่วงวันที่ <strong>${dateRangeText}</strong>
           </div>
           <button
             type="button"
@@ -1426,7 +1342,7 @@
           </button>
         `;
 
-        showToast(`สรุปข้อมูลจากไฟล์ "${file.name}" (${addedOrUpdated} ขนาด) เรียบร้อยแล้ว`, "success");
+        showToast(`นำเข้าครบ ${sheetCountProcessed} ชีต (${updatedCount} รายการ) จาก "${file.name}" เรียบร้อยแล้ว`, "success");
         inputEl.value = "";
       };
 
@@ -1439,9 +1355,9 @@
         Papa.parse(file, {
           complete: (results) => {
             const rows = results.data || [];
-            const meta = extractDateAndShiftFromGrid(rows, fallbackDate, fallbackShift);
-            const list = parseMatrixToEntries(rows, fallbackDate, fallbackShift);
-            applyImportedList(list, meta);
+            const meta = extractDateAndShiftFromGrid(rows, fallbackDate, fallbackShift, file.name);
+            const list = parseMatrixToEntries(rows, fallbackDate, fallbackShift, file.name);
+            applyImportedBatch(list, 1, meta.detectedDate, meta.detectedDate);
           },
           error: () => {
             showToast("อ่านไฟล์ CSV ไม่สำเร็จ", "error");
@@ -1459,12 +1375,30 @@
           try {
             const data = new Uint8Array(e.target.result);
             const workbook = XLSX.read(data, { type: "array" });
-            const firstSheetName = workbook.SheetNames[0];
-            const worksheet = workbook.Sheets[firstSheetName];
-            const rows = XLSX.utils.sheet_to_json(worksheet, { header: 1, defval: "" });
-            const meta = extractDateAndShiftFromGrid(rows, fallbackDate, fallbackShift);
-            const list = parseMatrixToEntries(rows, fallbackDate, fallbackShift);
-            applyImportedList(list, meta);
+            const allItems = [];
+            let sheetsWithData = 0;
+            let minDate = "";
+            let maxDate = "";
+
+            for (const sheetName of workbook.SheetNames) {
+              const worksheet = workbook.Sheets[sheetName];
+              const rows = XLSX.utils.sheet_to_json(worksheet, { header: 1, defval: "" });
+              const meta = extractDateAndShiftFromGrid(rows, fallbackDate, fallbackShift, sheetName);
+              const sheetItems = parseMatrixToEntries(rows, fallbackDate, fallbackShift, sheetName);
+              if (sheetItems.length > 0) {
+                sheetsWithData++;
+                allItems.push(...sheetItems);
+                if (!minDate || meta.detectedDate < minDate) minDate = meta.detectedDate;
+                if (!maxDate || meta.detectedDate > maxDate) maxDate = meta.detectedDate;
+              }
+            }
+
+            applyImportedBatch(
+              allItems,
+              sheetsWithData || workbook.SheetNames.length,
+              minDate || fallbackDate,
+              maxDate || fallbackDate
+            );
           } catch (err) {
             console.error(err);
             showToast("อ่านไฟล์ Excel ไม่สำเร็จ กรุณาตรวจสอบไฟล์อีกครั้ง", "error");
@@ -1473,6 +1407,55 @@
           }
         };
         reader.readAsArrayBuffer(file);
+      }
+    }
+
+    function populateOperatorSelects() {
+      const entrySel = document.getElementById("entry-operator");
+      const repSel = document.getElementById("report-operator");
+      const histSel = document.getElementById("history-operator");
+
+      if (entrySel) {
+        const shiftVal = document.getElementById("entry-shift")?.value || "กะ A";
+        const prev = entrySel.value;
+        const shiftOps = CURING_OPERATORS.filter((o) => o.shift === shiftVal);
+        const otherOps = CURING_OPERATORS.filter((o) => o.shift !== shiftVal);
+        entrySel.innerHTML =
+          `<optgroup label="พนักงานอบ (${escapeHtml(shiftVal)})">` +
+          shiftOps.map((o) => `<option value="${escapeHtml(o.id)}">${escapeHtml(o.name)} (${escapeHtml(o.range)})</option>`).join("") +
+          `</optgroup>` +
+          `<optgroup label="พนักงานอบกะอื่น">` +
+          otherOps.map((o) => `<option value="${escapeHtml(o.id)}">${escapeHtml(o.name)} (${escapeHtml(o.shift)} • ${escapeHtml(o.range)})</option>`).join("") +
+          `</optgroup>`;
+        if (prev && Array.from(entrySel.options).some((opt) => opt.value === prev)) {
+          entrySel.value = prev;
+        } else if (shiftOps.length > 0) {
+          entrySel.value = shiftOps[0].id;
+        }
+      }
+
+      const opOptionsHtml =
+        `<option value="ทั้งหมด">พนักงานอบทั้งหมด</option>` +
+        CURING_OPERATORS.map(
+          (o) => `<option value="${escapeHtml(o.name)}">${escapeHtml(o.name)} (${escapeHtml(o.shift)} • ${escapeHtml(o.range)})</option>`
+        ).join("");
+
+      if (repSel) {
+        const prevRep = repSel.value;
+        repSel.innerHTML = opOptionsHtml;
+        if (selectedDrilldownOperator) {
+          repSel.value = selectedDrilldownOperator;
+        } else if (prevRep && Array.from(repSel.options).some((opt) => opt.value === prevRep)) {
+          repSel.value = prevRep;
+        }
+      }
+
+      if (histSel) {
+        const prevHist = histSel.value;
+        histSel.innerHTML = opOptionsHtml;
+        if (prevHist && Array.from(histSel.options).some((opt) => opt.value === prevHist)) {
+          histSel.value = prevHist;
+        }
       }
     }
 
@@ -1523,8 +1506,26 @@
       }
     }
 
+    function onEntryShiftChange() {
+      const shiftVal = document.getElementById("entry-shift")?.value || "กะ A";
+      const defOp = getDefaultOperatorForShift(shiftVal);
+      const opSel = document.getElementById("entry-operator");
+      if (opSel && defOp) {
+        opSel.value = defOp.id;
+      }
+      populateOperatorSelects();
+      if (opSel && defOp) {
+        opSel.value = defOp.id;
+      }
+      onEntryMetaChange();
+    }
+
     function onEntryCategoryChange() {
       populateSizeSelect(false);
+      onEntryMetaChange();
+    }
+
+    function onEntryOperatorChange() {
       onEntryMetaChange();
     }
 
@@ -1532,13 +1533,26 @@
       const dateVal = document.getElementById("entry-date")?.value;
       const shiftVal = document.getElementById("entry-shift")?.value;
       const sizeVal = document.getElementById("entry-size")?.value;
-      const existing = entries.find((e) => e.date === dateVal && e.shift === shiftVal && e.size === sizeVal);
+      const opId = document.getElementById("entry-operator")?.value || "";
+      const opObj = CURING_OPERATORS.find((o) => o.id === opId) || getDefaultOperatorForShift(shiftVal);
+
+      const existing = entries.find(
+        (e) =>
+          e.date === dateVal &&
+          e.shift === shiftVal &&
+          e.size === sizeVal &&
+          (!opObj || !e.operatorId || e.operatorId === opObj.id)
+      );
 
       if (existing) {
         formDraft = {
           produced: Number(existing.produced) || 0,
           status: existing.status || (Number(existing.produced) > 0 ? "final" : "draft"),
           lastRound: existing.lastRound || selectedRound,
+          operatorId: existing.operatorId || (opObj ? opObj.id : ""),
+          operatorName: existing.operatorName || (opObj ? opObj.name : "ไม่ระบุพนักงานอบ"),
+          machineRange: existing.machineRange || (opObj ? opObj.range : "-"),
+          machineCode: existing.machineCode || "",
           roundTotals: existing.roundTotals
             ? JSON.parse(JSON.stringify(existing.roundTotals))
             : {
@@ -1554,6 +1568,10 @@
           produced: 0,
           status: "draft",
           lastRound: selectedRound,
+          operatorId: opObj ? opObj.id : "",
+          operatorName: opObj ? opObj.name : "ไม่ระบุพนักงานอบ",
+          machineRange: opObj ? opObj.range : "-",
+          machineCode: "",
           roundTotals: {
             "16:00": { repair: 0, scrap: 0 },
             "19:00": { repair: 0, scrap: 0 },
@@ -1567,10 +1585,18 @@
     }
 
     function clearEntryForm() {
+      const shiftVal = document.getElementById("entry-shift")?.value || "กะ A";
+      const opId = document.getElementById("entry-operator")?.value || "";
+      const opObj = CURING_OPERATORS.find((o) => o.id === opId) || getDefaultOperatorForShift(shiftVal);
+
       formDraft = {
         produced: 0,
         status: "draft",
         lastRound: selectedRound,
+        operatorId: opObj ? opObj.id : "",
+        operatorName: opObj ? opObj.name : "ไม่ระบุพนักงานอบ",
+        machineRange: opObj ? opObj.range : "-",
+        machineCode: "",
         roundTotals: {
           "16:00": { repair: 0, scrap: 0 },
           "19:00": { repair: 0, scrap: 0 },
@@ -1654,6 +1680,8 @@
         const shiftVal = document.getElementById("entry-shift").value;
         const rawCategory = document.getElementById("entry-category").value;
         const sizeVal = document.getElementById("entry-size").value;
+        const opId = document.getElementById("entry-operator")?.value || "";
+        const opObj = CURING_OPERATORS.find((o) => o.id === opId) || getDefaultOperatorForShift(shiftVal);
 
         if (!dateVal) {
           showToast("กรุณาเลือกวันที่ผลิตก่อนบันทึก", "error");
@@ -1684,12 +1712,17 @@
         formDraft.status = statusVal;
         formDraft.lastRound = selectedRound;
 
+        const opKey = opObj ? opObj.id : "unassigned";
         const entryObj = {
-          id: `${dateVal}__${shiftVal}__${sizeVal}`,
+          id: `${dateVal}__${shiftVal}__${opKey}__${sizeVal}`,
           date: dateVal,
           shift: shiftVal,
           category: finalCategory,
           size: sizeVal,
+          operatorId: opObj ? opObj.id : "",
+          operatorName: opObj ? opObj.name : "ไม่ระบุพนักงานอบ",
+          machineRange: opObj ? opObj.range : "-",
+          machineCode: formDraft.machineCode || "",
           produced: producedVal,
           status: statusVal,
           lastRound: selectedRound,
@@ -1706,15 +1739,16 @@
         }
 
         persistEntries();
+        populateOperatorSelects();
         populateHistorySizeFilter();
         renderEntryForm();
         renderTQMReport();
         renderHistoryList();
 
         if (mode === "draft") {
-          showToast(`บันทึกฉบับร่าง (รอบ ${selectedRound}) ของขนาด ${sizeVal} เรียบร้อย — รอปิดรอบตอน 08:00`, "info");
+          showToast(`บันทึกฉบับร่าง (รอบ ${selectedRound}) ของ ${entryObj.operatorName} • ${sizeVal} เรียบร้อย`, "info");
         } else {
-          showToast(`บันทึกสมบูรณ์ / ปิดรอบเรียบร้อย: ${formatThaiDate(dateVal)} • ${shiftVal} • ${sizeVal}`, "success");
+          showToast(`บันทึกสมบูรณ์ / ปิดรอบเรียบร้อย: ${formatThaiDate(dateVal)} • ${shiftVal} • ${entryObj.operatorName} • ${sizeVal}`, "success");
         }
       } catch (err) {
         console.error(err);
@@ -1725,6 +1759,8 @@
     function renderEntryForm() {
       updateRoundButtonStyles();
       const sizeVal = document.getElementById("entry-size").value || "-";
+      const opId = document.getElementById("entry-operator")?.value || "";
+      const opObj = CURING_OPERATORS.find((o) => o.id === opId);
       const produced = Math.max(0, parseInt(formDraft.produced, 10) || 0);
       const { repair, scrap, totalNG } = getDraftDefectTotals();
       const okQty = Math.max(0, produced - totalNG);
@@ -1744,7 +1780,7 @@
       const r08 = formDraft.roundTotals?.["08:00"] || { repair: 0, scrap: 0 };
       document.getElementById("entry-rounds-summary").innerHTML = `
         <div class="font-semibold text-slate-700">
-          สรุปของเสียสะสมแยกรอบ:
+          พนักงานอบ: <strong class="text-blue-900">${escapeHtml(opObj ? opObj.name : formDraft.operatorName || "-")}</strong> (${escapeHtml(opObj ? opObj.range : formDraft.machineRange || "-")}) • สรุปของเสียแยกรอบ:
         </div>
         <div class="flex flex-wrap items-center gap-2">
           <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200">
@@ -1920,14 +1956,29 @@
 
     function resetAllTQMFilters() {
       selectedDrilldownSize = "";
+      selectedDrilldownOperator = "";
       document.getElementById("report-month").value = "2026-12";
       document.getElementById("report-start-date").value = "2026-12-01";
       document.getElementById("report-end-date").value = "2026-12-31";
       document.getElementById("report-shift").value = "ทุกกะ";
       document.getElementById("report-category").value = "ทุกกลุ่ม";
+      document.getElementById("report-operator").value = "ทั้งหมด";
       document.getElementById("report-status").value = "all";
       renderTQMReport();
       showToast("ล้างตัวกรองและกลับสู่ภาพรวมทั้งเดือนเรียบร้อยแล้ว", "info");
+    }
+
+    function onReportOperatorSelectChange(val) {
+      selectedDrilldownOperator = val && val !== "ทั้งหมด" ? val : "";
+      renderTQMReport();
+    }
+
+    function toggleOperatorDrilldown(opName) {
+      if (!opName) return;
+      selectedDrilldownOperator = selectedDrilldownOperator === opName ? "" : opName;
+      const sel = document.getElementById("report-operator");
+      if (sel) sel.value = selectedDrilldownOperator || "ทั้งหมด";
+      renderTQMReport();
     }
 
     function toggleSizeDrilldown(sizeName) {
@@ -1936,8 +1987,11 @@
       renderTQMReport();
     }
 
-    function clearSelectedSizeDrilldown() {
+    function clearAllDrilldowns() {
       selectedDrilldownSize = "";
+      selectedDrilldownOperator = "";
+      const sel = document.getElementById("report-operator");
+      if (sel) sel.value = "ทั้งหมด";
       renderTQMReport();
     }
 
@@ -1959,9 +2013,71 @@
         return true;
       });
 
-      const drillFiltered = selectedDrilldownSize
-        ? baseFiltered.filter((e) => e.size === selectedDrilldownSize)
-        : baseFiltered;
+      const opMap = new Map();
+      for (const op of CURING_OPERATORS) {
+        if (shiftFilter !== "ทุกกะ" && op.shift !== shiftFilter) continue;
+        opMap.set(op.name, {
+          operatorId: op.id,
+          operatorName: op.name,
+          shift: op.shift,
+          machineRange: op.range,
+          produced: 0,
+          repair: 0,
+          scrap: 0,
+          defects: {}
+        });
+      }
+
+      for (const e of baseFiltered) {
+        const opName = e.operatorName || "ไม่ระบุพนักงานอบ";
+        if (!opMap.has(opName)) {
+          opMap.set(opName, {
+            operatorId: e.operatorId || "",
+            operatorName: opName,
+            shift: e.shift || "-",
+            machineRange: e.machineRange || "-",
+            produced: 0,
+            repair: 0,
+            scrap: 0,
+            defects: {}
+          });
+        }
+        const opObj = opMap.get(opName);
+        opObj.produced += Math.max(0, parseInt(e.produced, 10) || 0);
+
+        for (const [dName, dCounts] of Object.entries(e.defects || {})) {
+          const rep = Math.max(0, parseInt(dCounts.repair, 10) || 0);
+          const scr = Math.max(0, parseInt(dCounts.scrap, 10) || 0);
+          const sum = rep + scr;
+          if (sum <= 0) continue;
+          const key = ALL_22_DEFECTS.includes(dName) ? dName : OTHER_DEFECT;
+          opObj.repair += rep;
+          opObj.scrap += scr;
+          if (!opObj.defects[key]) opObj.defects[key] = { repair: 0, scrap: 0, total: 0 };
+          opObj.defects[key].repair += rep;
+          opObj.defects[key].scrap += scr;
+          opObj.defects[key].total += sum;
+        }
+      }
+
+      const operatorRows = Array.from(opMap.values())
+        .map((op) => {
+          const ng = op.repair + op.scrap;
+          const ok = Math.max(0, op.produced - ng);
+          const rateNum = op.produced > 0 ? (ng / op.produced) * 100 : 0;
+          const top3 = Object.entries(op.defects)
+            .sort((a, b) => b[1].total - a[1].total)
+            .slice(0, 3)
+            .map(([name, info]) => ({ name, total: info.total }));
+          return { ...op, ok, ng, rateNum, top3 };
+        })
+        .sort((a, b) => b.rateNum - a.rateNum || b.ng - a.ng);
+
+      const drillFiltered = baseFiltered.filter((e) => {
+        if (selectedDrilldownSize && e.size !== selectedDrilldownSize) return false;
+        if (selectedDrilldownOperator && (e.operatorName || "ไม่ระบุพนักงานอบ") !== selectedDrilldownOperator) return false;
+        return true;
+      });
 
       const sizeMap = new Map();
       for (const [catName, sizeList] of Object.entries(SIZE_CATALOG)) {
@@ -1978,7 +2094,7 @@
         }
       }
 
-      for (const e of baseFiltered) {
+      for (const e of drillFiltered) {
         const prod = Math.max(0, parseInt(e.produced, 10) || 0);
         if (!sizeMap.has(e.size)) {
           sizeMap.set(e.size, {
@@ -2094,6 +2210,7 @@
         totalNG,
         totalRepair,
         totalScrap,
+        operatorRows,
         sizeRows,
         defect22List,
         dailyTrend
@@ -2105,14 +2222,70 @@
 
       const banner = document.getElementById("cross-filter-banner");
       const bannerLabel = document.getElementById("cross-filter-label");
-      if (selectedDrilldownSize) {
+      const filterParts = [];
+      if (selectedDrilldownOperator) filterParts.push(`พนักงานอบ: ${selectedDrilldownOperator}`);
+      if (selectedDrilldownSize) filterParts.push(`ขนาด: ${selectedDrilldownSize}`);
+      if (filterParts.length > 0) {
         banner.classList.remove("hidden");
         banner.classList.add("flex");
-        bannerLabel.textContent = `ตัวกรองคลิกโต้ตอบ — กำลังเจาะลึกขนาด: ${selectedDrilldownSize}`;
+        bannerLabel.textContent = `ตัวกรองคลิกโต้ตอบ — ${filterParts.join(" • ")}`;
       } else {
         banner.classList.add("hidden");
         banner.classList.remove("flex");
       }
+
+      const opLabels = report.operatorRows.map((o) => `${o.operatorName} (${o.shift})`);
+      const opRates = report.operatorRows.map((o) => Number(o.rateNum.toFixed(2)));
+      const opColors = report.operatorRows.map((o) => {
+        if (selectedDrilldownOperator && o.operatorName === selectedDrilldownOperator) return "#4f46e5";
+        if (selectedDrilldownOperator && o.operatorName !== selectedDrilldownOperator) return "#cbd5e1";
+        return o.rateNum > 1.5 ? "#e11d48" : "#0284c7";
+      });
+
+      if (chartInstances.operatorRate) chartInstances.operatorRate.destroy();
+      const ctxOp = document.getElementById("chart-operator-rate").getContext("2d");
+      chartInstances.operatorRate = new Chart(ctxOp, {
+        type: "bar",
+        data: {
+          labels: opLabels,
+          datasets: [
+            {
+              label: "% เสียรายพนักงานอบ",
+              data: opRates,
+              backgroundColor: opColors,
+              borderRadius: 6
+            },
+            {
+              label: "เส้นเป้าหมาย (1.50%)",
+              data: opLabels.map(() => 1.5),
+              type: "line",
+              borderColor: "#16a34a",
+              borderDash: [6, 6],
+              borderWidth: 2,
+              pointRadius: 0,
+              fill: false
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          onClick: (_evt, elements) => {
+            if (elements && elements.length > 0) {
+              const idx = elements[0].index;
+              const clickedOp = report.operatorRows[idx];
+              if (clickedOp) toggleOperatorDrilldown(clickedOp.operatorName);
+            }
+          },
+          plugins: {
+            legend: { position: "top", labels: { boxWidth: 12, font: { size: 11 } } }
+          },
+          scales: {
+            x: { ticks: { font: { size: 10 }, maxRotation: 25, minRotation: 0 } },
+            y: { beginAtZero: true, ticks: { callback: (v) => v + "%" } }
+          }
+        }
+      });
 
       const sizeChartLabels = report.sizeRows.map((r) => r.size);
       const sizeChartRates = report.sizeRows.map((r) => Number(r.rateNum.toFixed(2)));
@@ -2176,8 +2349,9 @@
         return paretoSum > 0 ? Number(((running / paretoSum) * 100).toFixed(1)) : 0;
       });
 
-      document.getElementById("pareto-subtitle").textContent = selectedDrilldownSize
-        ? `อาการเสียหลักของขนาด ${selectedDrilldownSize} พร้อมเส้น % สะสม`
+      const activeScopeLabel = [selectedDrilldownOperator, selectedDrilldownSize].filter(Boolean).join(" • ");
+      document.getElementById("pareto-subtitle").textContent = activeScopeLabel
+        ? `อาการเสียหลักของ ${activeScopeLabel} พร้อมเส้น % สะสม`
         : "เรียงลำดับยอดรวมของเสียจากมากไปน้อย พร้อมเส้น % สะสม (80/20)";
 
       if (chartInstances.pareto) chartInstances.pareto.destroy();
@@ -2226,8 +2400,8 @@
         }
       });
 
-      document.getElementById("trend-subtitle").textContent = selectedDrilldownSize
-        ? `แนวโน้มของเสียรายวันแยกกะ A–B ของขนาด ${selectedDrilldownSize}`
+      document.getElementById("trend-subtitle").textContent = activeScopeLabel
+        ? `แนวโน้มของเสียรายวันแยกกะ A–B ของ ${activeScopeLabel}`
         : "แสดงยอดของเสีย (เส้น) รายวันเปรียบเทียบกะ A และกะ B ตลอดช่วงเวลาที่เลือก";
 
       if (chartInstances.dailyTrend) chartInstances.dailyTrend.destroy();
@@ -2280,10 +2454,11 @@
       const report = computeTQMReport();
       const ratePctNum = report.totalProduced > 0 ? (report.totalNG / report.totalProduced) * 100 : 0;
       const targetPassed = ratePctNum <= 1.5;
+      const activeScopeLabel = [selectedDrilldownOperator, selectedDrilldownSize].filter(Boolean).join(" • ");
 
       document.getElementById("tqm-kpi-cards").innerHTML = `
         <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm">
-          <div class="text-xs font-semibold text-slate-500">ยอดผลิตรวม ${selectedDrilldownSize ? `(${escapeHtml(selectedDrilldownSize)})` : ""}</div>
+          <div class="text-xs font-semibold text-slate-500">ยอดผลิตรวม ${activeScopeLabel ? `(${escapeHtml(activeScopeLabel)})` : ""}</div>
           <div class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">${formatNumber(report.totalProduced)}</div>
           <div class="text-xs text-slate-500 mt-1">หน่วย: เส้น</div>
         </div>
@@ -2312,6 +2487,76 @@
           <div class="text-2xl sm:text-3xl font-bold ${targetPassed ? "text-emerald-800" : "text-rose-700"} mt-1">${ratePctNum.toFixed(2)}%</div>
           <div class="text-xs text-slate-500 mt-1">เป้าหมายโรงงาน: &lt; 1.50%</div>
         </div>
+      `;
+
+      document.getElementById("operator-count-badge").textContent = `${report.operatorRows.length} พนักงาน`;
+      let opSumProd = 0, opSumOk = 0, opSumRep = 0, opSumScr = 0, opSumNg = 0;
+
+      document.getElementById("tqm-operator-tbody").innerHTML = report.operatorRows
+        .map((op) => {
+          opSumProd += op.produced;
+          opSumOk += op.ok;
+          opSumRep += op.repair;
+          opSumScr += op.scrap;
+          opSumNg += op.ng;
+
+          const isSelected = selectedDrilldownOperator === op.operatorName;
+          const badgeCls =
+            op.rateNum > 1.5
+              ? "bg-rose-100 text-rose-800 font-bold"
+              : "bg-emerald-100 text-emerald-800 font-bold";
+
+          const top3Text =
+            op.top3.length === 0
+              ? `<span class="text-xs text-slate-400">ไม่มีของเสีย</span>`
+              : `<div class="flex flex-wrap gap-1">
+                  ${op.top3
+                    .map((item) => `<span class="text-[11px] px-2 py-0.5 rounded-md bg-slate-100 text-slate-800 font-semibold">${escapeHtml(item.name)} (${item.total})</span>`)
+                    .join("")}
+                </div>`;
+
+          return `
+            <tr onclick="toggleOperatorDrilldown('${escapeJs(op.operatorName)}')" class="cursor-pointer transition-colors align-top ${isSelected ? "bg-indigo-50/90 ring-1 ring-inset ring-indigo-300" : "hover:bg-slate-50/90"}">
+              <td class="py-3 px-4 font-bold text-slate-900">
+                <div class="flex items-center gap-2">
+                  <span>${escapeHtml(op.operatorName)}</span>
+                  ${isSelected ? `<span class="text-[10px] px-2 py-0.5 rounded-full bg-indigo-600 text-white font-bold">กำลังเจาะลึก</span>` : ""}
+                </div>
+                ${op.operatorId ? `<div class="text-[11px] font-medium text-slate-500">รหัส ${escapeHtml(op.operatorId)}</div>` : ""}
+              </td>
+              <td class="py-3 px-2.5 text-center">
+                <span class="px-2 py-0.5 rounded-full text-xs font-bold ${op.shift === "กะ A" ? "bg-blue-50 text-blue-700" : "bg-amber-50 text-amber-800"}">
+                  ${escapeHtml(op.shift)}
+                </span>
+              </td>
+              <td class="py-3 px-3 text-xs font-semibold text-slate-700">${escapeHtml(op.machineRange)}</td>
+              <td class="py-3 px-3 text-right font-semibold text-slate-800">${formatNumber(op.produced)}</td>
+              <td class="py-3 px-3 text-right font-semibold text-emerald-700">${formatNumber(op.ok)}</td>
+              <td class="py-3 px-3 text-right font-semibold text-amber-700">${formatNumber(op.repair)}</td>
+              <td class="py-3 px-3 text-right font-semibold text-rose-700">${formatNumber(op.scrap)}</td>
+              <td class="py-3 px-3 text-right font-bold text-rose-700">${formatNumber(op.ng)}</td>
+              <td class="py-3 px-3 text-right">
+                <span class="inline-block px-2.5 py-0.5 rounded-full text-xs ${badgeCls}">
+                  ${formatPercent(op.ng, op.produced)}
+                </span>
+              </td>
+              <td class="py-3 px-4">${top3Text}</td>
+            </tr>
+          `;
+        })
+        .join("");
+
+      document.getElementById("tqm-operator-tfoot").innerHTML = `
+        <tr>
+          <td colspan="3" class="py-3 px-4 text-right text-slate-800">รวมทุกพนักงานอบตามตัวกรอง</td>
+          <td class="py-3 px-3 text-right text-slate-900">${formatNumber(opSumProd)}</td>
+          <td class="py-3 px-3 text-right text-emerald-800">${formatNumber(opSumOk)}</td>
+          <td class="py-3 px-3 text-right text-amber-800">${formatNumber(opSumRep)}</td>
+          <td class="py-3 px-3 text-right text-rose-800">${formatNumber(opSumScr)}</td>
+          <td class="py-3 px-3 text-right text-rose-700">${formatNumber(opSumNg)}</td>
+          <td class="py-3 px-3 text-right text-blue-900">${formatPercent(opSumNg, opSumProd)}</td>
+          <td class="py-3 px-4 text-xs text-slate-500 font-normal">คลิกแถวเพื่อเจาะลึกรายบุคคล</td>
+        </tr>
       `;
 
       renderTQMCharts(report);
@@ -2377,7 +2622,7 @@
       document.getElementById("tqm-size-tfoot").innerHTML = `
         <tr>
           <td colspan="2" class="py-3 px-4 text-right text-slate-800">
-            รวมทั้งหมด ${selectedDrilldownSize ? `(แสดงเฉพาะ ${escapeHtml(selectedDrilldownSize)} ในตารางย่อย / สรุปภาพรวมตามตัวกรอง)` : "ทุกขนาดที่เลือก"}
+            รวมทั้งหมด ${activeScopeLabel ? `(${escapeHtml(activeScopeLabel)})` : "ทุกขนาดที่เลือก"}
           </td>
           <td class="py-3 px-3 text-right text-slate-900">${formatNumber(report.totalProduced)}</td>
           <td class="py-3 px-3 text-right text-emerald-800">${formatNumber(report.totalOK)}</td>
@@ -2389,8 +2634,8 @@
         </tr>
       `;
 
-      document.getElementById("defect-22-summary-title").textContent = selectedDrilldownSize
-        ? `ตารางสรุปปัญหาของเสียครบทั้ง 22 รายการ — เฉพาะขนาด ${selectedDrilldownSize}`
+      document.getElementById("defect-22-summary-title").textContent = activeScopeLabel
+        ? `ตารางสรุปปัญหาของเสียครบทั้ง 22 รายการ — เฉพาะ ${activeScopeLabel}`
         : "ตารางสรุปปัญหาของเสียครบทั้ง 22 รายการ (21 อาการมาตรฐาน + อื่นๆ)";
 
       document.getElementById("tqm-22-defect-tbody").innerHTML = report.defect22List
@@ -2433,6 +2678,7 @@
       const q = (document.getElementById("history-search")?.value || "").trim().toLowerCase();
       const dateFilter = document.getElementById("history-date")?.value || "";
       const shiftFilter = document.getElementById("history-shift")?.value || "ทุกกะ";
+      const opFilter = document.getElementById("history-operator")?.value || "ทั้งหมด";
       const sizeFilter = document.getElementById("history-size")?.value || "ทุกขนาด";
       const statusFilter = document.getElementById("history-status")?.value || "all";
 
@@ -2440,12 +2686,13 @@
         .filter((e) => {
           if (dateFilter && e.date !== dateFilter) return false;
           if (shiftFilter !== "ทุกกะ" && e.shift !== shiftFilter) return false;
+          if (opFilter !== "ทั้งหมด" && (e.operatorName || "ไม่ระบุพนักงานอบ") !== opFilter) return false;
           if (sizeFilter !== "ทุกขนาด" && e.size !== sizeFilter) return false;
           const isFinal = (e.status || (Number(e.produced) > 0 ? "final" : "draft")) === "final" && Number(e.produced) > 0;
           if (statusFilter === "final" && !isFinal) return false;
           if (statusFilter === "draft" && isFinal) return false;
           if (q) {
-            const hay = `${e.size || ""} ${e.category || ""} ${e.otherNote || ""} ${e.shift || ""}`.toLowerCase();
+            const hay = `${e.size || ""} ${e.category || ""} ${e.operatorName || ""} ${e.machineRange || ""} ${e.otherNote || ""} ${e.shift || ""}`.toLowerCase();
             if (!hay.includes(q)) return false;
           }
           return true;
@@ -2487,8 +2734,11 @@
                   ${isFinal ? "บันทึกสมบูรณ์" : "ฉบับร่าง / รอปิดรอบ"}
                 </span>
               </td>
-              <td class="py-2.5 px-3 text-xs font-bold text-slate-700">${escapeHtml(e.shift)}</td>
-              <td class="py-2.5 px-3 text-xs text-slate-600">${e.category === "ยางในมอเตอร์ไซค์" ? "มอเตอร์ไซค์" : "จักรยาน"}</td>
+              <td class="py-2.5 px-2.5 text-xs font-bold text-slate-700">${escapeHtml(e.shift)}</td>
+              <td class="py-2.5 px-3 text-xs">
+                <div class="font-bold text-slate-900">${escapeHtml(e.operatorName || "ไม่ระบุพนักงานอบ")}</div>
+                <div class="text-[11px] text-slate-500">${escapeHtml(e.machineRange || "-")}</div>
+              </td>
               <td class="py-2.5 px-4 font-bold text-slate-900">${escapeHtml(e.size)}</td>
               <td class="py-2.5 px-3 text-right font-semibold">${formatNumber(prod)}</td>
               <td class="py-2.5 px-3 text-right font-bold text-rose-700">
@@ -2506,7 +2756,7 @@
                     type="button"
                     onclick="continueEntryFromHistory('${escapeJs(e.id)}')"
                     class="px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs font-semibold cursor-pointer"
-                  >แก้ไข / ดำเนินการรอบถัดไป</button>
+                  >แก้ไข / รอบถัดไป</button>
                   <button
                     type="button"
                     onclick="deleteHistoryEntry('${escapeJs(e.id)}')"
@@ -2525,6 +2775,10 @@
       if (!target) return;
       document.getElementById("entry-date").value = target.date;
       document.getElementById("entry-shift").value = target.shift;
+      populateOperatorSelects();
+      if (target.operatorId) {
+        document.getElementById("entry-operator").value = target.operatorId;
+      }
       document.getElementById("entry-category").value = target.category;
       populateSizeSelect(false);
       document.getElementById("entry-size").value = target.size;
@@ -2537,7 +2791,7 @@
       }
       onEntryMetaChange();
       switchTab("entry");
-      showToast(`เปิดขนาด ${target.size} (${formatThaiDate(target.date)} • ${target.shift}) สำหรับรอบ ${selectedRound} แล้ว`, "info");
+      showToast(`เปิด ${target.operatorName || target.size} (${formatThaiDate(target.date)} • ${target.shift}) สำหรับรอบ ${selectedRound} แล้ว`, "info");
     }
 
     function inspectHistoryEntry(entryId) {
@@ -2566,7 +2820,7 @@
         <div class="flex items-start justify-between gap-3">
           <div>
             <h3 class="text-sm sm:text-base font-bold text-slate-900">
-              รายละเอียดบันทึก: ${formatThaiDate(target.date)} • ${escapeHtml(target.shift)} • ขนาด ${escapeHtml(target.size)}
+              รายละเอียดบันทึก: ${formatThaiDate(target.date)} • ${escapeHtml(target.shift)} • พนักงานอบ: ${escapeHtml(target.operatorName || "ไม่ระบุพนักงานอบ")} (${escapeHtml(target.machineRange || "-")}) • ขนาด ${escapeHtml(target.size)}
             </h3>
             <p class="text-xs text-slate-600 mt-0.5 tabular-nums">
               กลุ่มงาน: ${escapeHtml(target.category)} | ยอดผลิต: <strong>${formatNumber(target.produced)}</strong> เส้น | ของเสียรวม (NG): <strong class="text-rose-700">${formatNumber(repair + scrap)}</strong> เส้น (ซ่อม ${repair} / ทิ้ง ${scrap})
@@ -2603,33 +2857,33 @@
         const report = computeTQMReport();
         const rows = [
           [
-            "ขนาดเบอร์ยาง",
-            "กลุ่มงาน",
+            "ชื่อพนักงานอบ",
+            "รหัสพนักงาน",
+            "กะทำงาน",
+            "เครื่องที่รับผิดชอบ",
             "ยอดผลิต (เส้น)",
             "ยอดของดี (OK)",
             "ของเสียรวม (NG)",
             "ซ่อม",
             "ทิ้ง",
             "% เสีย",
-            "อันดับ 1 ของเสียหลัก",
-            "อันดับ 2 ของเสียหลัก",
-            "อันดับ 3 ของเสียหลัก"
+            "Top 3 อาการเสียหลัก"
           ]
         ];
 
-        for (const s of report.sizeRows) {
+        for (const op of report.operatorRows) {
           rows.push([
-            s.size,
-            s.category,
-            s.produced,
-            s.ok,
-            s.ng,
-            s.repair,
-            s.scrap,
-            formatPercent(s.ng, s.produced),
-            s.top3[0] ? `${s.top3[0].name} (${s.top3[0].total})` : "-",
-            s.top3[1] ? `${s.top3[1].name} (${s.top3[1].total})` : "-",
-            s.top3[2] ? `${s.top3[2].name} (${s.top3[2].total})` : "-"
+            op.operatorName,
+            op.operatorId || "-",
+            op.shift,
+            op.machineRange,
+            op.produced,
+            op.ok,
+            op.ng,
+            op.repair,
+            op.scrap,
+            formatPercent(op.ng, op.produced),
+            op.top3.map((x) => `${x.name} (${x.total})`).join(" | ") || "-"
           ]);
         }
 
@@ -2643,13 +2897,13 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url;
-        a.download = `สรุป_TQM_Dashboard_ยางใน_${new Date().toISOString().slice(0, 10)}.csv`;
+        a.download = `สรุป_TQM_รายพนักงานอบ_${new Date().toISOString().slice(0, 10)}.csv`;
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
         URL.revokeObjectURL(url);
 
-        showToast("ส่งออกไฟล์ CSV เรียบร้อยแล้ว", "success");
+        showToast("ส่งออกไฟล์ CSV รายพนักงานอบเรียบร้อยแล้ว", "success");
       } catch (err) {
         console.error(err);
         showToast("เกิดข้อผิดพลาดในการส่งออก CSV", "error");
@@ -2733,6 +2987,7 @@
 
     window.addEventListener("DOMContentLoaded", () => {
       loadEntries();
+      populateOperatorSelects();
       populateSizeSelect(false);
       populateHistorySizeFilter();
       onEntryMetaChange();
