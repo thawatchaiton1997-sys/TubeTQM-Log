@@ -624,66 +624,71 @@
         <!-- รางสไลด์กราฟ (1 สไลด์เต็มกรอบ ขนาดกราฟเท่าเดิม h-64) -->
         <div
           id="tqm-chart-carousel"
-          onscroll="onCarouselScroll()"
-          class="flex overflow-x-auto snap-x snap-mandatory scroll-smooth no-scrollbar rounded-xl"
+          class="overflow-hidden rounded-xl touch-pan-y"
         >
-          <!-- สไลด์ 1: % เสียรายพนักงานอบ -->
-          <div class="w-full shrink-0 snap-center bg-slate-50/70 rounded-xl border border-slate-200/90 p-3.5 sm:p-4 flex flex-col">
-            <div class="flex items-start justify-between gap-2 mb-2.5">
-              <div>
-                <h3 class="text-xs sm:text-sm font-bold text-slate-800">
-                  แยก % ของเสียรายพนักงานอบประจำเครื่อง (เทียบเป้า &lt; 1.50%)
-                </h3>
-                <p class="text-[11px] text-slate-500">
-                  เรียงจากสูงไปต่ำ • คลิกแท่งเพื่อกรองพนักงานอบ • สไลด์อัตโนมัติทุก 1:45 นาที
-                </p>
+          <div
+            id="tqm-chart-track"
+            class="flex w-full transition-transform duration-500 ease-out"
+            style="transform: translateX(0%);"
+          >
+            <!-- สไลด์ 1: % เสียรายพนักงานอบ -->
+            <div class="w-full shrink-0 bg-slate-50/70 rounded-xl border border-slate-200/90 p-3.5 sm:p-4 flex flex-col">
+              <div class="flex items-start justify-between gap-2 mb-2.5">
+                <div>
+                  <h3 class="text-xs sm:text-sm font-bold text-slate-800">
+                    แยก % ของเสียรายพนักงานอบประจำเครื่อง (เทียบเป้า &lt; 1.50%)
+                  </h3>
+                  <p class="text-[11px] text-slate-500">
+                    เรียงจากสูงไปต่ำ • คลิกแท่งเพื่อกรองพนักงานอบ • สไลด์อัตโนมัติทุก 1:45 นาที
+                  </p>
+                </div>
+                <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 shrink-0">
+                  พนักงานอบ (1/3)
+                </span>
               </div>
-              <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 shrink-0">
-                พนักงานอบ (1/3)
-              </span>
+              <div class="relative h-64 w-full">
+                <canvas id="chart-operator-rate"></canvas>
+              </div>
             </div>
-            <div class="relative h-64 w-full">
-              <canvas id="chart-operator-rate"></canvas>
-            </div>
-          </div>
 
-          <!-- สไลด์ 2: % เสียแยกตามขนาดเบอร์ยาง -->
-          <div class="w-full shrink-0 snap-center bg-slate-50/70 rounded-xl border border-slate-200/90 p-3.5 sm:p-4 flex flex-col">
-            <div class="flex items-start justify-between gap-2 mb-2.5">
-              <div>
-                <h3 class="text-xs sm:text-sm font-bold text-slate-800">
-                  % ของเสียแยกตามขนาดเบอร์ยาง (เทียบเป้า &lt; 1.50%)
-                </h3>
-                <p class="text-[11px] text-slate-500">
-                  เรียงจากสูงไปต่ำ • คลิกแท่งเพื่อกรองขนาดยาง • สไลด์อัตโนมัติทุก 1:45 นาที
-                </p>
+            <!-- สไลด์ 2: % เสียแยกตามขนาดเบอร์ยาง -->
+            <div class="w-full shrink-0 bg-slate-50/70 rounded-xl border border-slate-200/90 p-3.5 sm:p-4 flex flex-col">
+              <div class="flex items-start justify-between gap-2 mb-2.5">
+                <div>
+                  <h3 class="text-xs sm:text-sm font-bold text-slate-800">
+                    % ของเสียแยกตามขนาดเบอร์ยาง (เทียบเป้า &lt; 1.50%)
+                  </h3>
+                  <p class="text-[11px] text-slate-500">
+                    เรียงจากสูงไปต่ำ • คลิกแท่งเพื่อกรองขนาดยาง • สไลด์อัตโนมัติทุก 1:45 นาที
+                  </p>
+                </div>
+                <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-800 shrink-0">
+                  ขนาดเบอร์ยาง (2/3)
+                </span>
               </div>
-              <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-800 shrink-0">
-                ขนาดเบอร์ยาง (2/3)
-              </span>
+              <div class="relative h-64 w-full">
+                <canvas id="chart-size-rate"></canvas>
+              </div>
             </div>
-            <div class="relative h-64 w-full">
-              <canvas id="chart-size-rate"></canvas>
-            </div>
-          </div>
 
-          <!-- สไลด์ 3: พาเรโต 80/20 -->
-          <div class="w-full shrink-0 snap-center bg-slate-50/70 rounded-xl border border-slate-200/90 p-3.5 sm:p-4 flex flex-col">
-            <div class="flex items-start justify-between gap-2 mb-2.5">
-              <div>
-                <h3 class="text-xs sm:text-sm font-bold text-slate-800">
-                  กราฟพาเรโต (Pareto Chart 80/20 ของปัญหาของเสีย)
-                </h3>
-                <p class="text-[11px] text-slate-500" id="pareto-subtitle">
-                  เรียงยอดรวมของเสียจากมากไปน้อย พร้อมเส้น % สะสม
-                </p>
+            <!-- สไลด์ 3: พาเรโต 80/20 -->
+            <div class="w-full shrink-0 bg-slate-50/70 rounded-xl border border-slate-200/90 p-3.5 sm:p-4 flex flex-col">
+              <div class="flex items-start justify-between gap-2 mb-2.5">
+                <div>
+                  <h3 class="text-xs sm:text-sm font-bold text-slate-800">
+                    กราฟพาเรโต (Pareto Chart 80/20 ของปัญหาของเสีย)
+                  </h3>
+                  <p class="text-[11px] text-slate-500" id="pareto-subtitle">
+                    เรียงยอดรวมของเสียจากมากไปน้อย พร้อมเส้น % สะสม
+                  </p>
+                </div>
+                <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 shrink-0">
+                  พาเรโต 80/20 (3/3)
+                </span>
               </div>
-              <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 shrink-0">
-                พาเรโต 80/20 (3/3)
-              </span>
-            </div>
-            <div class="relative h-64 w-full">
-              <canvas id="chart-pareto"></canvas>
+              <div class="relative h-64 w-full">
+                <canvas id="chart-pareto"></canvas>
+              </div>
             </div>
           </div>
         </div>
@@ -1011,7 +1016,7 @@
     let selectedDrilldownSize = "";
     let selectedDrilldownOperator = "";
     let currentChartSlide = 0;
-    let carouselScrollRaf = null;
+    let swipeStartX = null;
     let autoSlideTimerId = null;
     let autoSyncTimerId = null;
     let isSyncingNow = false;
@@ -1039,7 +1044,7 @@
     };
 
     function updateSlideIndicatorUI(index) {
-      currentChartSlide = Math.max(0, Math.min(TOTAL_CHART_SLIDES - 1, index));
+      currentChartSlide = ((index % TOTAL_CHART_SLIDES) + TOTAL_CHART_SLIDES) % TOTAL_CHART_SLIDES;
       const badge = document.getElementById("chart-slide-indicator");
       if (badge) {
         badge.textContent = `${currentChartSlide + 1} / ${TOTAL_CHART_SLIDES}`;
@@ -1051,6 +1056,21 @@
           i === currentChartSlide
             ? "h-2.5 w-6 rounded-full bg-blue-600 transition-all cursor-pointer"
             : "h-2.5 w-2.5 rounded-full bg-slate-300 hover:bg-slate-400 transition-all cursor-pointer";
+      }
+    }
+
+    function applySlideTransform(index, animate = true) {
+      const track = document.getElementById("tqm-chart-track");
+      if (!track) return;
+      if (!animate) {
+        track.classList.remove("transition-transform", "duration-500", "ease-out");
+      } else {
+        track.classList.add("transition-transform", "duration-500", "ease-out");
+      }
+      track.style.transform = `translateX(-${index * 100}%)`;
+      if (!animate) {
+        void track.offsetWidth;
+        track.classList.add("transition-transform", "duration-500", "ease-out");
       }
     }
 
@@ -1069,15 +1089,9 @@
     }
 
     function goToChartSlide(index, smooth = true, resetTimer = true) {
-      const clamped = Math.max(0, Math.min(TOTAL_CHART_SLIDES - 1, index));
-      updateSlideIndicatorUI(clamped);
-      const rail = document.getElementById("tqm-chart-carousel");
-      if (rail) {
-        rail.scrollTo({
-          left: clamped * rail.clientWidth,
-          behavior: smooth ? "smooth" : "auto"
-        });
-      }
+      const nextIndex = ((index % TOTAL_CHART_SLIDES) + TOTAL_CHART_SLIDES) % TOTAL_CHART_SLIDES;
+      updateSlideIndicatorUI(nextIndex);
+      applySlideTransform(nextIndex, smooth);
       if (resetTimer) {
         startAutoSlide(AUTO_SLIDE_INTERVAL_MS);
       }
@@ -1093,19 +1107,22 @@
       goToChartSlide(next, true, true);
     }
 
-    function onCarouselScroll() {
-      if (carouselScrollRaf) cancelAnimationFrame(carouselScrollRaf);
-      carouselScrollRaf = requestAnimationFrame(() => {
-        const rail = document.getElementById("tqm-chart-carousel");
-        if (!rail || rail.clientWidth <= 0) return;
-        const idx = Math.round(rail.scrollLeft / rail.clientWidth);
-        if (idx !== currentChartSlide && idx >= 0 && idx < TOTAL_CHART_SLIDES) {
-          updateSlideIndicatorUI(idx);
-          startAutoSlide(AUTO_SLIDE_INTERVAL_MS);
-          Object.values(chartInstances).forEach((ch) => {
-            if (ch && typeof ch.resize === "function") ch.resize();
-          });
+    function initCarouselSwipe() {
+      const carousel = document.getElementById("tqm-chart-carousel");
+      if (!carousel) return;
+      carousel.addEventListener("pointerdown", (e) => {
+        swipeStartX = e.clientX;
+      });
+      carousel.addEventListener("pointerup", (e) => {
+        if (swipeStartX === null) return;
+        const dx = e.clientX - swipeStartX;
+        swipeStartX = null;
+        if (Math.abs(dx) > 45) {
+          stepChartSlide(dx < 0 ? 1 : -1);
         }
+      });
+      carousel.addEventListener("pointercancel", () => {
+        swipeStartX = null;
       });
     }
 
@@ -3256,7 +3273,7 @@
     }
 
     window.addEventListener("resize", () => {
-      goToChartSlide(currentChartSlide, false, false);
+      applySlideTransform(currentChartSlide, false);
     });
 
     window.addEventListener("DOMContentLoaded", () => {
@@ -3267,6 +3284,7 @@
       onEntryMetaChange();
       renderTQMReport();
       renderHistoryList();
+      initCarouselSwipe();
       syncFromCloud(false);
       startAutoSync(AUTO_SYNC_INTERVAL_MS);
       startAutoSlide(AUTO_SLIDE_INTERVAL_MS);
