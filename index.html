@@ -559,7 +559,7 @@
       <!-- การ์ด KPI หลัก 4 ช่อง -->
       <div id="tqm-kpi-cards" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 tabular-nums"></div>
 
-      <!-- กรอบกราฟสไลด์ใบเดียว สลับดูได้ครบ 3 กราฟ (สไลด์อัตโนมัติทุก 1 นาที 45 วินาที) -->
+      <!-- กรอบกราฟสไลด์ใบเดียว สลับดูได้ครบ 3 กราฟ -->
       <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-100">
           <div>
@@ -571,7 +571,6 @@
             </p>
           </div>
 
-          <!-- ปุ่มควบคุมสไลด์และจุดบอกหน้า -->
           <div class="flex items-center gap-2">
             <button
               type="button"
@@ -621,17 +620,8 @@
           </div>
         </div>
 
-        <!-- รางสไลด์กราฟ (1 สไลด์เต็มกรอบ ขนาดกราฟเท่าเดิม h-64) -->
-        <div
-          id="tqm-chart-carousel"
-          class="overflow-hidden rounded-xl touch-pan-y"
-        >
-          <div
-            id="tqm-chart-track"
-            class="flex w-full transition-transform duration-500 ease-out"
-            style="transform: translate3d(0%, 0, 0);"
-          >
-            <!-- สไลด์ 1: % เสียรายพนักงานอบ -->
+        <div id="tqm-chart-carousel" class="overflow-hidden rounded-xl touch-pan-y">
+          <div id="tqm-chart-track" class="flex w-full transition-transform duration-500 ease-out" style="transform: translate3d(0%, 0, 0);">
             <div class="w-full shrink-0 bg-slate-50/70 rounded-xl border border-slate-200/90 p-3.5 sm:p-4 flex flex-col">
               <div class="flex items-start justify-between gap-2 mb-2.5">
                 <div>
@@ -651,7 +641,6 @@
               </div>
             </div>
 
-            <!-- สไลด์ 2: % เสียแยกตามขนาดเบอร์ยาง -->
             <div class="w-full shrink-0 bg-slate-50/70 rounded-xl border border-slate-200/90 p-3.5 sm:p-4 flex flex-col">
               <div class="flex items-start justify-between gap-2 mb-2.5">
                 <div>
@@ -671,7 +660,6 @@
               </div>
             </div>
 
-            <!-- สไลด์ 3: พาเรโต 80/20 -->
             <div class="w-full shrink-0 bg-slate-50/70 rounded-xl border border-slate-200/90 p-3.5 sm:p-4 flex flex-col">
               <div class="flex items-start justify-between gap-2 mb-2.5">
                 <div>
@@ -946,31 +934,13 @@
   <script>
     const CLOUD_API_URL = "https://script.google.com/macros/s/AKfycbzfdQ7JVUlwNhnacmpsJsxiW2MNuHjKky29MrTQ3ceKYWsV8_CdGLKT08381RVniD1g/exec";
     const AUTO_SYNC_INTERVAL_MS = 30000;
-    const AUTO_SLIDE_INTERVAL_MS = 105000; // 1 นาที 45 วินาที = 105,000 ms
+    const AUTO_SLIDE_INTERVAL_MS = 105000;
     const TOTAL_CHART_SLIDES = 3;
 
     const STANDARD_DEFECTS = [
-      "บางข้างจุ๊บ",
-      "ติดเศษ",
-      "รั่วตามด",
-      "เป็นเม็ด",
-      "จุ๊บย่น",
-      "บางร่อง",
-      "บางรอยต่อ",
-      "รอยตะเข็บ",
-      "ระบบลม",
-      "จุ๊บล่อน",
-      "จุ๊บพองลม",
-      "จีบโค้ง",
-      "เป็นรอย",
-      "ปิขอบจุ๊บ",
-      "พิมพ์หนีบ",
-      "ไม่สุก",
-      "เครื่องเสีย",
-      "รอยต่อติด",
-      "พองลมผิวยาง",
-      "ไฟดับ",
-      "พิมพ์ต่อหนีบ"
+      "บางข้างจุ๊บ", "ติดเศษ", "รั่วตามด", "เป็นเม็ด", "จุ๊บย่น", "บางร่อง", "บางรอยต่อ",
+      "รอยตะเข็บ", "ระบบลม", "จุ๊บล่อน", "จุ๊บพองลม", "จีบโค้ง", "เป็นรอย", "ปิขอบจุ๊บ",
+      "พิมพ์หนีบ", "ไม่สุก", "เครื่องเสีย", "รอยต่อติด", "พองลมผิวยาง", "ไฟดับ", "พิมพ์ต่อหนีบ"
     ];
 
     const OTHER_DEFECT = "อื่นๆ";
@@ -978,25 +948,20 @@
 
     const SIZE_CATALOG = {
       "ยางในมอเตอร์ไซค์": [
-        "2.50-17 New",
-        "2.75/3.00-17",
-        "2.50-17",
-        "2.00-17",
-        "2.00-17M",
-        "2.25/2.50-17",
-        "2.25-17",
-        "3.00-14",
-        "2.25/2.50-14",
-        "2.75-14"
+        "2.50-17 New", "2.75/3.00-17", "2.50-17", "2.00-17", "2.00-17M",
+        "2.25/2.50-17", "2.25-17", "3.00-14", "2.25/2.50-14", "2.75-14"
       ],
       "ยางในจักรยาน": [
-        "24x1.75",
-        "26x1 3/8",
-        "16x1.75",
-        "26x1.95/2.125",
-        "20x1.75"
+        "24x1.75", "26x1 3/8", "16x1.75", "26x1.95/2.125", "20x1.75"
       ]
     };
+
+    const SIZE_TO_CATEGORY_MAP = Object.entries(SIZE_CATALOG).reduce((acc, [cat, list]) => {
+      list.forEach((sz) => {
+        acc[normalizeSizeKey(sz)] = cat;
+      });
+      return acc;
+    }, {});
 
     const CURING_OPERATORS = [
       { id: "W50C12", name: "คุณศักดิ์สิน", shift: "กะ B", range: "DW6-10", machines: ["DW6", "DW7", "DW8", "DW9", "DW10"] },
@@ -1043,6 +1008,23 @@
       defects: {}
     };
 
+    function normalizeSizeKey(size) {
+      return String(size || "").replace(/\s+/g, " ").trim();
+    }
+
+    function resolveCategoryBySize(sizeName, fallbackCategory = "", sectionHint = "") {
+      const mapped = SIZE_TO_CATEGORY_MAP[normalizeSizeKey(sizeName)];
+      if (mapped) return mapped;
+      if (fallbackCategory === "ยางในมอเตอร์ไซค์" || fallbackCategory === "ยางในจักรยาน") {
+        return fallbackCategory;
+      }
+      if (sectionHint === "bike") return "ยางในจักรยาน";
+      if (sectionHint === "moto") return "ยางในมอเตอร์ไซค์";
+      const clean = String(sizeName || "").toLowerCase();
+      if (clean.includes("x") || clean.includes("1 3/8")) return "ยางในจักรยาน";
+      return "ยางในมอเตอร์ไซค์";
+    }
+
     function isReportTabVisible() {
       const reportView = document.getElementById("view-report");
       return Boolean(reportView && !reportView.classList.contains("hidden"));
@@ -1060,9 +1042,7 @@
     function updateSlideIndicatorUI(index) {
       currentChartSlide = ((index % TOTAL_CHART_SLIDES) + TOTAL_CHART_SLIDES) % TOTAL_CHART_SLIDES;
       const badge = document.getElementById("chart-slide-indicator");
-      if (badge) {
-        badge.textContent = `${currentChartSlide + 1} / ${TOTAL_CHART_SLIDES}`;
-      }
+      if (badge) badge.textContent = `${currentChartSlide + 1} / ${TOTAL_CHART_SLIDES}`;
       for (let i = 0; i < TOTAL_CHART_SLIDES; i++) {
         const dot = document.getElementById(`slide-dot-${i}`);
         if (!dot) continue;
@@ -1104,9 +1084,7 @@
       const nextIndex = ((index % TOTAL_CHART_SLIDES) + TOTAL_CHART_SLIDES) % TOTAL_CHART_SLIDES;
       updateSlideIndicatorUI(nextIndex);
       applySlideTransform(nextIndex, smooth);
-      if (resetTimer) {
-        startAutoSlide(AUTO_SLIDE_INTERVAL_MS);
-      }
+      if (resetTimer) startAutoSlide(AUTO_SLIDE_INTERVAL_MS);
       resizeAllCharts();
       setTimeout(() => resizeAllCharts(), smooth ? 520 : 80);
     }
@@ -1119,11 +1097,7 @@
     function initCarouselSwipe() {
       const carousel = document.getElementById("tqm-chart-carousel");
       const track = document.getElementById("tqm-chart-track");
-      if (track) {
-        track.addEventListener("transitionend", () => {
-          resizeAllCharts();
-        });
-      }
+      if (track) track.addEventListener("transitionend", () => resizeAllCharts());
       if (!carousel) return;
 
       let startX = null;
@@ -1141,9 +1115,7 @@
         const dy = e.changedTouches[0].clientY - startY;
         startX = null;
         startY = null;
-        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
-          stepChartSlide(dx < 0 ? 1 : -1);
-        }
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) stepChartSlide(dx < 0 ? 1 : -1);
       }, { passive: true });
 
       carousel.addEventListener("pointerdown", (e) => {
@@ -1155,9 +1127,7 @@
         if (e.pointerType === "touch" || swipeStartX === null) return;
         const dx = e.clientX - swipeStartX;
         swipeStartX = null;
-        if (Math.abs(dx) > 40) {
-          stepChartSlide(dx < 0 ? 1 : -1);
-        }
+        if (Math.abs(dx) > 40) stepChartSlide(dx < 0 ? 1 : -1);
       });
     }
 
@@ -1165,6 +1135,7 @@
       if (!Array.isArray(rawList)) return [];
       return rawList.map((e) => ({
         ...e,
+        category: resolveCategoryBySize(e.size, e.category, e.sectionHint || ""),
         status: e.status || (Number(e.produced) > 0 ? "final" : "draft"),
         lastRound: e.lastRound || (Number(e.produced) > 0 ? "08:00" : "16:00"),
         operatorId: e.operatorId || "",
@@ -1186,19 +1157,17 @@
           ? "w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0"
           : "w-2.5 h-2.5 rounded-full bg-amber-500 shrink-0";
       }
-      if (summary) {
-        summary.innerHTML = stateText;
-      }
+      if (summary) summary.innerHTML = stateText;
     }
 
-    async function pushEntryToCloud(action, payload) {
+    async function pushEntryToCloud(action, payload, extra = {}) {
       if (!CLOUD_API_URL) return;
       try {
         await fetch(CLOUD_API_URL, {
           method: "POST",
           mode: "no-cors",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ action, payload })
+          body: JSON.stringify({ action, payload, ...extra })
         });
         setTimeout(() => {
           syncFromCloud(false);
@@ -1220,19 +1189,23 @@
         const res = await fetch(`${CLOUD_API_URL}?t=${Date.now()}`, { cache: "no-store" });
         const data = await res.json();
         const remoteItems = Array.isArray(data) ? data : data.entries || [];
+        const warningsCount = Array.isArray(data.categoryWarnings) ? data.categoryWarnings.length : 0;
+
         entries = normalizeEntryList(remoteItems);
         persistEntries();
         populateOperatorSelects();
         populateHistorySizeFilter();
         renderTQMReport();
         renderHistoryList();
+
         const nowStr = new Date().toLocaleTimeString("th-TH", {
           hour: "2-digit",
           minute: "2-digit",
           second: "2-digit"
         });
+        const warnText = warningsCount > 0 ? ` • พบหมวดขัดแย้งในชีต ${warningsCount} แถว (ซิงก์อัตโนมัติแก้ให้แล้ว)` : "";
         updateCloudIndicator(
-          `เชื่อมต่อ Google Sheet ออนไลน์แล้ว • ซิงก์อัตโนมัติทุก 30 วิ (ล่าสุด ${nowStr} น.) • ตรงกันทุกเครื่อง`,
+          `เชื่อมต่อ Google Sheet ออนไลน์แล้ว • ซิงก์อัตโนมัติทุก 30 วิ (ล่าสุด ${nowStr} น.)${warnText}`,
           true
         );
         if (showFeedback) showToast("ซิงก์ข้อมูลจาก Google Sheet เรียบร้อยแล้ว", "success");
@@ -1269,19 +1242,9 @@
         (op) => op.shift === cleanShift && op.machines.includes(cleanMach)
       );
       if (match) {
-        return {
-          operatorId: match.id,
-          operatorName: match.name,
-          machineRange: match.range,
-          machineCode: cleanMach
-        };
+        return { operatorId: match.id, operatorName: match.name, machineRange: match.range, machineCode: cleanMach };
       }
-      return {
-        operatorId: "",
-        operatorName: "ไม่ระบุพนักงานอบ",
-        machineRange: cleanMach || "-",
-        machineCode: cleanMach
-      };
+      return { operatorId: "", operatorName: "ไม่ระบุพนักงานอบ", machineRange: cleanMach || "-", machineCode: cleanMach };
     }
 
     function getDefaultOperatorForShift(shiftLabel) {
@@ -1332,28 +1295,15 @@
     }
 
     function getSizeListByCategory(category) {
-      if (category === "ทั้งหมด") {
-        return [...SIZE_CATALOG["ยางในมอเตอร์ไซค์"], ...SIZE_CATALOG["ยางในจักรยาน"]];
-      }
+      if (category === "ทั้งหมด") return [...SIZE_CATALOG["ยางในมอเตอร์ไซค์"], ...SIZE_CATALOG["ยางในจักรยาน"]];
       return SIZE_CATALOG[category] || [];
-    }
-
-    function inferCategoryFromSize(sizeName, sectionHint = "") {
-      if (sectionHint === "bike") return "ยางในจักรยาน";
-      if (sectionHint === "moto") return "ยางในมอเตอร์ไซค์";
-      const clean = String(sizeName || "").toLowerCase();
-      if (SIZE_CATALOG["ยางในมอเตอร์ไซค์"].includes(sizeName)) return "ยางในมอเตอร์ไซค์";
-      if (SIZE_CATALOG["ยางในจักรยาน"].includes(sizeName)) return "ยางในจักรยาน";
-      if (clean.includes("x") || clean.includes("1 3/8")) return "ยางในจักรยาน";
-      return "ยางในมอเตอร์ไซค์";
     }
 
     function parseNumCell(val) {
       if (val === null || val === undefined) return 0;
       const s = String(val).trim();
       if (!s || s === "-" || s.startsWith("#")) return 0;
-      const cleaned = s.replace(/,/g, "");
-      const n = parseFloat(cleaned);
+      const n = parseFloat(s.replace(/,/g, ""));
       return Number.isFinite(n) && n > 0 ? Math.round(n) : 0;
     }
 
@@ -1372,12 +1322,7 @@
     function extractDateAndShiftFromGrid(rows, fallbackDate, fallbackShift, sheetName = "") {
       let detectedDate = fallbackDate;
       let detectedShift = fallbackShift;
-
-      const flatText = [
-        sheetName,
-        ...rows.slice(0, 12).map((r) => (Array.isArray(r) ? r.join(" ") : ""))
-      ].join(" ");
-
+      const flatText = [sheetName, ...rows.slice(0, 12).map((r) => (Array.isArray(r) ? r.join(" ") : ""))].join(" ");
       const dateMatch = flatText.match(/(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})/);
       if (dateMatch) {
         const day = String(parseInt(dateMatch[1], 10)).padStart(2, "0");
@@ -1386,29 +1331,16 @@
         if (year > 2400) year -= 543;
         detectedDate = `${year}-${month}-${day}`;
       }
-
-      if (/กะ\s*B|กะทำงาน\s*B|\bB\b/i.test(flatText) && !/กะ\s*A|กะทำงาน\s*A/i.test(flatText)) {
-        detectedShift = "กะ B";
-      } else if (/กะ\s*A|กะทำงาน\s*A|\bA\b/i.test(flatText) && !/กะ\s*B|กะทำงาน\s*B/i.test(flatText)) {
-        detectedShift = "กะ A";
-      } else if (/กะ\s*B/i.test(flatText)) {
-        detectedShift = "กะ B";
-      } else if (/กะ\s*A/i.test(flatText)) {
-        detectedShift = "กะ A";
-      }
-
+      if (/กะ\s*B|กะทำงาน\s*B|\bB\b/i.test(flatText) && !/กะ\s*A|กะทำงาน\s*A/i.test(flatText)) detectedShift = "กะ B";
+      else if (/กะ\s*A|กะทำงาน\s*A|\bA\b/i.test(flatText) && !/กะ\s*B|กะทำงาน\s*B/i.test(flatText)) detectedShift = "กะ A";
+      else if (/กะ\s*B/i.test(flatText)) detectedShift = "กะ B";
+      else if (/กะ\s*A/i.test(flatText)) detectedShift = "กะ A";
       return { detectedDate, detectedShift };
     }
 
     function parseMatrixToEntries(rows, fallbackDate, fallbackShift, sheetName = "") {
       if (!Array.isArray(rows) || rows.length < 3) return [];
-
-      const { detectedDate, detectedShift } = extractDateAndShiftFromGrid(
-        rows,
-        fallbackDate,
-        fallbackShift,
-        sheetName
-      );
+      const { detectedDate, detectedShift } = extractDateAndShiftFromGrid(rows, fallbackDate, fallbackShift, sheetName);
 
       let headerRowIdx = -1;
       let subHeaderRowIdx = -1;
@@ -1429,40 +1361,26 @@
           });
           if (r + 1 < rows.length) {
             const nextJoined = (rows[r + 1] || []).map((c) => String(c || "").trim()).join(" ");
-            if (nextJoined.includes("ซ่อม") || nextJoined.includes("ทิ้ง")) {
-              subHeaderRowIdx = r + 1;
-            }
+            if (nextJoined.includes("ซ่อม") || nextJoined.includes("ทิ้ง")) subHeaderRowIdx = r + 1;
           }
           break;
         }
       }
-
       if (headerRowIdx === -1) return [];
 
       const defectColumns = [];
       const mainRow = rows[headerRowIdx] || [];
       const subRow = subHeaderRowIdx >= 0 ? (rows[subHeaderRowIdx] || []) : [];
-
       let currentDefect = null;
       const maxCols = Math.max(mainRow.length, subRow.length);
 
       for (let c = sizeColIdx + 1; c < maxCols; c++) {
         const mainTxt = String(mainRow[c] || "").trim();
         const subTxt = String(subRow[c] || "").trim();
-
-        if (mainTxt.includes("ยอดผลิต")) {
-          prodColIdx = c;
-          continue;
-        }
-        if (mainTxt.includes("รวม") || mainTxt.includes("% เสีย") || mainTxt.includes("%เสีย")) {
-          continue;
-        }
-
+        if (mainTxt.includes("ยอดผลิต")) { prodColIdx = c; continue; }
+        if (mainTxt.includes("รวม") || mainTxt.includes("% เสีย") || mainTxt.includes("%เสีย")) continue;
         const matched = matchDefectName(mainTxt);
-        if (matched) {
-          currentDefect = matched;
-        }
-
+        if (matched) currentDefect = matched;
         if (currentDefect) {
           let kind = null;
           if (subTxt.includes("ซ่อม") || mainTxt.includes("ซ่อม")) kind = "repair";
@@ -1471,10 +1389,7 @@
             const sameDefCols = defectColumns.filter((d) => d.defect === currentDefect);
             kind = sameDefCols.length === 0 ? "repair" : "scrap";
           }
-
-          if (kind) {
-            defectColumns.push({ colIdx: c, defect: currentDefect, kind });
-          }
+          if (kind) defectColumns.push({ colIdx: c, defect: currentDefect, kind });
         }
       }
 
@@ -1485,33 +1400,23 @@
       for (let r = startDataRow; r < rows.length; r++) {
         const row = rows[r] || [];
         const joinedRow = row.map((c) => String(c || "").trim()).join(" ");
-
         if (!joinedRow.trim()) continue;
-        if (joinedRow.includes("รวมมอเตอร์ไซค์") || joinedRow.includes("รวมยอดมอเตอร์ไซค์")) {
-          currentSection = "bike";
-          continue;
-        }
-        if (joinedRow.includes("รวมจักรยาน") || joinedRow.includes("รวมจักยาน") || joinedRow.trim().startsWith("รวม")) {
-          continue;
-        }
+        if (joinedRow.includes("รวมมอเตอร์ไซค์") || joinedRow.includes("รวมยอดมอเตอร์ไซค์")) { currentSection = "bike"; continue; }
+        if (joinedRow.includes("รวมจักรยาน") || joinedRow.includes("รวมจักยาน") || joinedRow.trim().startsWith("รวม")) continue;
         if (joinedRow.includes("แบบบันทึก") || joinedRow.includes("ขนาดเบอร์ยาง") || joinedRow.includes("ขนาดยาง")) {
-          if (joinedRow.includes("จักรยาน") || joinedRow.includes("จักยาน") || joinedRow.includes("BW")) {
-            currentSection = "bike";
-          }
+          if (joinedRow.includes("จักรยาน") || joinedRow.includes("จักยาน") || joinedRow.includes("BW")) currentSection = "bike";
           continue;
         }
 
         const machCode = String(row[machColIdx] || "").trim().toUpperCase().replace(/\s+/g, "");
-        const rawSize = String(row[sizeColIdx] || "").trim();
+        const rawSize = normalizeSizeKey(row[sizeColIdx]);
         if (!rawSize) continue;
 
         const firstCol = String(row[0] || "").trim().toUpperCase();
         if (firstCol.startsWith("BW") || machCode.startsWith("BW") || joinedRow.includes("จักรยาน") || joinedRow.includes("จักยาน")) {
           currentSection = "bike";
         } else if (firstCol.startsWith("BE") || firstCol.startsWith("DW") || machCode.startsWith("BE") || machCode.startsWith("DW")) {
-          if (!aggregatedByKey.has(rawSize) && currentSection === "bike" && rawSize.includes("-")) {
-            currentSection = "moto";
-          }
+          if (!aggregatedByKey.has(rawSize) && currentSection === "bike" && rawSize.includes("-")) currentSection = "moto";
         }
 
         const prodQty = prodColIdx >= 0 ? parseNumCell(row[prodColIdx]) : 0;
@@ -1526,7 +1431,6 @@
             rowTotalNG += val;
           }
         }
-
         if (prodQty === 0 && rowTotalNG === 0) continue;
 
         const opInfo = resolveOperatorByShiftAndMachine(detectedShift, machCode);
@@ -1538,7 +1442,7 @@
             id: compositeKey,
             date: detectedDate,
             shift: detectedShift,
-            category: inferCategoryFromSize(rawSize, currentSection),
+            category: resolveCategoryBySize(rawSize, "", currentSection),
             size: rawSize,
             operatorId: opInfo.operatorId,
             operatorName: opInfo.operatorName,
@@ -1547,11 +1451,8 @@
             produced: 0,
             status: "final",
             lastRound: "08:00",
-            roundTotals: {
-              "16:00": { repair: 0, scrap: 0 },
-              "19:00": { repair: 0, scrap: 0 },
-              "08:00": { repair: 0, scrap: 0 }
-            },
+            updatedAt: new Date().toISOString(),
+            roundTotals: { "16:00": { repair: 0, scrap: 0 }, "19:00": { repair: 0, scrap: 0 }, "08:00": { repair: 0, scrap: 0 } },
             otherNote: "",
             defects: {}
           });
@@ -1559,7 +1460,6 @@
 
         const target = aggregatedByKey.get(compositeKey);
         target.produced += prodQty;
-
         for (const [dName, dCounts] of Object.entries(rowDefects)) {
           if (!target.defects[dName]) target.defects[dName] = { repair: 0, scrap: 0 };
           target.defects[dName].repair += dCounts.repair;
@@ -1589,14 +1489,18 @@
 
         const mergedById = new Map();
         for (const item of allImportedItems) {
+          const fixedCat = resolveCategoryBySize(item.size, item.category);
           if (!mergedById.has(item.id)) {
             mergedById.set(item.id, {
               ...item,
+              category: fixedCat,
+              updatedAt: new Date().toISOString(),
               defects: JSON.parse(JSON.stringify(item.defects || {})),
               roundTotals: JSON.parse(JSON.stringify(item.roundTotals || {}))
             });
           } else {
             const acc = mergedById.get(item.id);
+            acc.category = fixedCat;
             acc.produced = (Number(acc.produced) || 0) + (Number(item.produced) || 0);
             for (const [dName, c] of Object.entries(item.defects || {})) {
               if (!acc.defects[dName]) acc.defects[dName] = { repair: 0, scrap: 0 };
@@ -1609,17 +1513,12 @@
         const batchToSave = Array.from(mergedById.values());
         for (const item of batchToSave) {
           const idx = entries.findIndex((e) => e.id === item.id);
-          if (idx >= 0) {
-            entries[idx] = item;
-          } else {
-            entries.push(item);
-          }
+          if (idx >= 0) entries[idx] = item;
+          else entries.push(item);
         }
 
         persistEntries();
-        if (CLOUD_API_URL) {
-          await pushEntryToCloud("upsert_batch", batchToSave);
-        }
+        if (CLOUD_API_URL) await pushEntryToCloud("upsert_batch", batchToSave);
 
         populateOperatorSelects();
         populateHistorySizeFilter();
@@ -1636,11 +1535,7 @@
         const statusBox = document.getElementById("upload-import-status");
         statusBox.classList.remove("hidden");
         const dateRangeText =
-          minDate && maxDate
-            ? minDate === maxDate
-              ? formatThaiDate(minDate)
-              : `${formatThaiDate(minDate)} – ${formatThaiDate(maxDate)}`
-            : "-";
+          minDate && maxDate ? (minDate === maxDate ? formatThaiDate(minDate) : `${formatThaiDate(minDate)} – ${formatThaiDate(maxDate)}`) : "-";
         statusBox.innerHTML = `
           <div>
             นำเข้าไฟล์ <strong>${escapeHtml(file.name)}</strong> ครบ <strong>${sheetCountProcessed}</strong> ชีต • สรุปได้ <strong>${batchToSave.length}</strong> รายการ • ช่วงวันที่ <strong>${dateRangeText}</strong>
@@ -1659,11 +1554,7 @@
       };
 
       if (fileNameLower.endsWith(".csv")) {
-        if (typeof Papa === "undefined") {
-          showToast("ไม่พบไลบรารีอ่านไฟล์ CSV", "error");
-          inputEl.value = "";
-          return;
-        }
+        if (typeof Papa === "undefined") { showToast("ไม่พบไลบรารีอ่านไฟล์ CSV", "error"); inputEl.value = ""; return; }
         Papa.parse(file, {
           complete: (results) => {
             const rows = results.data || [];
@@ -1671,17 +1562,10 @@
             const list = parseMatrixToEntries(rows, fallbackDate, fallbackShift, file.name);
             applyImportedBatch(list, 1, meta.detectedDate, meta.detectedDate);
           },
-          error: () => {
-            showToast("อ่านไฟล์ CSV ไม่สำเร็จ", "error");
-            inputEl.value = "";
-          }
+          error: () => { showToast("อ่านไฟล์ CSV ไม่สำเร็จ", "error"); inputEl.value = ""; }
         });
       } else {
-        if (typeof XLSX === "undefined") {
-          showToast("ไม่พบไลบรารีอ่านไฟล์ Excel", "error");
-          inputEl.value = "";
-          return;
-        }
+        if (typeof XLSX === "undefined") { showToast("ไม่พบไลบรารีอ่านไฟล์ Excel", "error"); inputEl.value = ""; return; }
         const reader = new FileReader();
         reader.onload = (e) => {
           try {
@@ -1704,13 +1588,7 @@
                 if (!maxDate || meta.detectedDate > maxDate) maxDate = meta.detectedDate;
               }
             }
-
-            applyImportedBatch(
-              allItems,
-              sheetsWithData || workbook.SheetNames.length,
-              minDate || fallbackDate,
-              maxDate || fallbackDate
-            );
+            applyImportedBatch(allItems, sheetsWithData || workbook.SheetNames.length, minDate || fallbackDate, maxDate || fallbackDate);
           } catch (err) {
             console.error(err);
             showToast("อ่านไฟล์ Excel ไม่สำเร็จ กรุณาตรวจสอบไฟล์อีกครั้ง", "error");
@@ -1739,35 +1617,25 @@
           `<optgroup label="พนักงานอบกะอื่น">` +
           otherOps.map((o) => `<option value="${escapeHtml(o.id)}">${escapeHtml(o.name)} (${escapeHtml(o.shift)} • ${escapeHtml(o.range)})</option>`).join("") +
           `</optgroup>`;
-        if (prev && Array.from(entrySel.options).some((opt) => opt.value === prev)) {
-          entrySel.value = prev;
-        } else if (shiftOps.length > 0) {
-          entrySel.value = shiftOps[0].id;
-        }
+        if (prev && Array.from(entrySel.options).some((opt) => opt.value === prev)) entrySel.value = prev;
+        else if (shiftOps.length > 0) entrySel.value = shiftOps[0].id;
       }
 
       const opOptionsHtml =
         `<option value="ทั้งหมด">พนักงานอบทั้งหมด</option>` +
-        CURING_OPERATORS.map(
-          (o) => `<option value="${escapeHtml(o.name)}">${escapeHtml(o.name)} (${escapeHtml(o.shift)} • ${escapeHtml(o.range)})</option>`
-        ).join("");
+        CURING_OPERATORS.map((o) => `<option value="${escapeHtml(o.name)}">${escapeHtml(o.name)} (${escapeHtml(o.shift)} • ${escapeHtml(o.range)})</option>`).join("");
 
       if (repSel) {
         const prevRep = repSel.value;
         repSel.innerHTML = opOptionsHtml;
-        if (selectedDrilldownOperator) {
-          repSel.value = selectedDrilldownOperator;
-        } else if (prevRep && Array.from(repSel.options).some((opt) => opt.value === prevRep)) {
-          repSel.value = prevRep;
-        }
+        if (selectedDrilldownOperator) repSel.value = selectedDrilldownOperator;
+        else if (prevRep && Array.from(repSel.options).some((opt) => opt.value === prevRep)) repSel.value = prevRep;
       }
 
       if (histSel) {
         const prevHist = histSel.value;
         histSel.innerHTML = opOptionsHtml;
-        if (prevHist && Array.from(histSel.options).some((opt) => opt.value === prevHist)) {
-          histSel.value = prevHist;
-        }
+        if (prevHist && Array.from(histSel.options).some((opt) => opt.value === prevHist)) histSel.value = prevHist;
       }
     }
 
@@ -1784,11 +1652,8 @@
         })
         .join("");
 
-      if (prev && list.includes(prev)) {
-        selectEl.value = prev;
-      } else if (list.length > 0) {
-        selectEl.value = list[0];
-      }
+      if (prev && list.includes(prev)) selectEl.value = prev;
+      else if (list.length > 0) selectEl.value = list[0];
     }
 
     function selectInspectionRound(roundTime) {
@@ -1822,13 +1687,9 @@
       const shiftVal = document.getElementById("entry-shift")?.value || "กะ A";
       const defOp = getDefaultOperatorForShift(shiftVal);
       const opSel = document.getElementById("entry-operator");
-      if (opSel && defOp) {
-        opSel.value = defOp.id;
-      }
+      if (opSel && defOp) opSel.value = defOp.id;
       populateOperatorSelects();
-      if (opSel && defOp) {
-        opSel.value = defOp.id;
-      }
+      if (opSel && defOp) opSel.value = defOp.id;
       onEntryMetaChange();
     }
 
@@ -1852,7 +1713,7 @@
         (e) =>
           e.date === dateVal &&
           e.shift === shiftVal &&
-          e.size === sizeVal &&
+          normalizeSizeKey(e.size) === normalizeSizeKey(sizeVal) &&
           (!opObj || !e.operatorId || e.operatorId === opObj.id)
       );
 
@@ -1867,11 +1728,7 @@
           machineCode: existing.machineCode || "",
           roundTotals: existing.roundTotals
             ? JSON.parse(JSON.stringify(existing.roundTotals))
-            : {
-                "16:00": { repair: 0, scrap: 0 },
-                "19:00": { repair: 0, scrap: 0 },
-                "08:00": { repair: 0, scrap: 0 }
-              },
+            : { "16:00": { repair: 0, scrap: 0 }, "19:00": { repair: 0, scrap: 0 }, "08:00": { repair: 0, scrap: 0 } },
           otherNote: existing.otherNote || "",
           defects: JSON.parse(JSON.stringify(existing.defects || {}))
         };
@@ -1884,11 +1741,7 @@
           operatorName: opObj ? opObj.name : "ไม่ระบุพนักงานอบ",
           machineRange: opObj ? opObj.range : "-",
           machineCode: "",
-          roundTotals: {
-            "16:00": { repair: 0, scrap: 0 },
-            "19:00": { repair: 0, scrap: 0 },
-            "08:00": { repair: 0, scrap: 0 }
-          },
+          roundTotals: { "16:00": { repair: 0, scrap: 0 }, "19:00": { repair: 0, scrap: 0 }, "08:00": { repair: 0, scrap: 0 } },
           otherNote: "",
           defects: {}
         };
@@ -1909,11 +1762,7 @@
         operatorName: opObj ? opObj.name : "ไม่ระบุพนักงานอบ",
         machineRange: opObj ? opObj.range : "-",
         machineCode: "",
-        roundTotals: {
-          "16:00": { repair: 0, scrap: 0 },
-          "19:00": { repair: 0, scrap: 0 },
-          "08:00": { repair: 0, scrap: 0 }
-        },
+        roundTotals: { "16:00": { repair: 0, scrap: 0 }, "19:00": { repair: 0, scrap: 0 }, "08:00": { repair: 0, scrap: 0 } },
         otherNote: "",
         defects: {}
       };
@@ -1922,8 +1771,7 @@
     }
 
     function getDraftDefectTotals() {
-      let repair = 0;
-      let scrap = 0;
+      let repair = 0, scrap = 0;
       for (const item of Object.values(formDraft.defects || {})) {
         repair += Math.max(0, parseInt(item.repair, 10) || 0);
         scrap += Math.max(0, parseInt(item.scrap, 10) || 0);
@@ -1942,47 +1790,30 @@
 
     function recordRoundDelta(kind, delta) {
       if (!formDraft.roundTotals) {
-        formDraft.roundTotals = {
-          "16:00": { repair: 0, scrap: 0 },
-          "19:00": { repair: 0, scrap: 0 },
-          "08:00": { repair: 0, scrap: 0 }
-        };
+        formDraft.roundTotals = { "16:00": { repair: 0, scrap: 0 }, "19:00": { repair: 0, scrap: 0 }, "08:00": { repair: 0, scrap: 0 } };
       }
-      if (!formDraft.roundTotals[selectedRound]) {
-        formDraft.roundTotals[selectedRound] = { repair: 0, scrap: 0 };
-      }
-      formDraft.roundTotals[selectedRound][kind] = Math.max(
-        0,
-        (parseInt(formDraft.roundTotals[selectedRound][kind], 10) || 0) + delta
-      );
+      if (!formDraft.roundTotals[selectedRound]) formDraft.roundTotals[selectedRound] = { repair: 0, scrap: 0 };
+      formDraft.roundTotals[selectedRound][kind] = Math.max(0, (parseInt(formDraft.roundTotals[selectedRound][kind], 10) || 0) + delta);
       formDraft.lastRound = selectedRound;
     }
 
     function stepDraftDefect(defectName, kind, delta) {
-      if (!formDraft.defects[defectName]) {
-        formDraft.defects[defectName] = { repair: 0, scrap: 0 };
-      }
+      if (!formDraft.defects[defectName]) formDraft.defects[defectName] = { repair: 0, scrap: 0 };
       const current = Math.max(0, parseInt(formDraft.defects[defectName][kind], 10) || 0);
       const next = Math.max(0, current + delta);
       const actualDiff = next - current;
       formDraft.defects[defectName][kind] = next;
-      if (actualDiff !== 0) {
-        recordRoundDelta(kind, actualDiff);
-      }
+      if (actualDiff !== 0) recordRoundDelta(kind, actualDiff);
       renderEntryForm();
     }
 
     function setDraftDefect(defectName, kind, val) {
-      if (!formDraft.defects[defectName]) {
-        formDraft.defects[defectName] = { repair: 0, scrap: 0 };
-      }
+      if (!formDraft.defects[defectName]) formDraft.defects[defectName] = { repair: 0, scrap: 0 };
       const current = Math.max(0, parseInt(formDraft.defects[defectName][kind], 10) || 0);
       const next = Math.max(0, parseInt(val, 10) || 0);
       const actualDiff = next - current;
       formDraft.defects[defectName][kind] = next;
-      if (actualDiff !== 0) {
-        recordRoundDelta(kind, actualDiff);
-      }
+      if (actualDiff !== 0) recordRoundDelta(kind, actualDiff);
       renderEntryForm();
     }
 
@@ -1990,19 +1821,12 @@
       try {
         const dateVal = document.getElementById("entry-date").value;
         const shiftVal = document.getElementById("entry-shift").value;
-        const rawCategory = document.getElementById("entry-category").value;
-        const sizeVal = document.getElementById("entry-size").value;
+        const sizeVal = normalizeSizeKey(document.getElementById("entry-size").value);
         const opId = document.getElementById("entry-operator")?.value || "";
         const opObj = CURING_OPERATORS.find((o) => o.id === opId) || getDefaultOperatorForShift(shiftVal);
 
-        if (!dateVal) {
-          showToast("กรุณาเลือกวันที่ผลิตก่อนบันทึก", "error");
-          return;
-        }
-        if (!sizeVal) {
-          showToast("กรุณาเลือกขนาดเบอร์ยางก่อนบันทึก", "error");
-          return;
-        }
+        if (!dateVal) { showToast("กรุณาเลือกวันที่ผลิตก่อนบันทึก", "error"); return; }
+        if (!sizeVal) { showToast("กรุณาเลือกขนาดเบอร์ยางก่อนบันทึก", "error"); return; }
 
         const producedVal = Math.max(0, parseInt(formDraft.produced, 10) || 0);
         if (mode === "final" && producedVal <= 0) {
@@ -2014,17 +1838,16 @@
         for (const [dName, dCounts] of Object.entries(formDraft.defects || {})) {
           const rep = Math.max(0, parseInt(dCounts.repair, 10) || 0);
           const scr = Math.max(0, parseInt(dCounts.scrap, 10) || 0);
-          if (rep > 0 || scr > 0) {
-            cleanDefects[dName] = { repair: rep, scrap: scr };
-          }
+          if (rep > 0 || scr > 0) cleanDefects[dName] = { repair: rep, scrap: scr };
         }
 
-        const finalCategory = rawCategory === "ทั้งหมด" ? inferCategoryFromSize(sizeVal) : rawCategory;
+        const finalCategory = resolveCategoryBySize(sizeVal);
         const statusVal = mode === "final" ? "final" : "draft";
         formDraft.status = statusVal;
         formDraft.lastRound = selectedRound;
 
         const opKey = opObj ? opObj.id : "unassigned";
+        const nowIso = new Date().toISOString();
         const entryObj = {
           id: `${dateVal}__${shiftVal}__${opKey}__${sizeVal}`,
           date: dateVal,
@@ -2038,22 +1861,18 @@
           produced: producedVal,
           status: statusVal,
           lastRound: selectedRound,
+          updatedAt: nowIso,
           roundTotals: JSON.parse(JSON.stringify(formDraft.roundTotals || {})),
           otherNote: String(formDraft.otherNote || "").trim(),
           defects: cleanDefects
         };
 
         const idx = entries.findIndex((e) => e.id === entryObj.id);
-        if (idx >= 0) {
-          entries[idx] = entryObj;
-        } else {
-          entries.push(entryObj);
-        }
+        if (idx >= 0) entries[idx] = entryObj;
+        else entries.push(entryObj);
 
         persistEntries();
-        if (CLOUD_API_URL) {
-          await pushEntryToCloud("upsert", entryObj);
-        }
+        if (CLOUD_API_URL) await pushEntryToCloud("upsert", entryObj);
 
         populateOperatorSelects();
         populateHistorySizeFilter();
@@ -2061,11 +1880,8 @@
         renderTQMReport();
         renderHistoryList();
 
-        if (mode === "draft") {
-          showToast(`บันทึกฉบับร่าง (รอบ ${selectedRound}) ของ ${entryObj.operatorName} • ${sizeVal} เรียบร้อย`, "info");
-        } else {
-          showToast(`บันทึกสมบูรณ์ / ปิดรอบเรียบร้อย: ${formatThaiDate(dateVal)} • ${shiftVal} • ${entryObj.operatorName} • ${sizeVal}`, "success");
-        }
+        if (mode === "draft") showToast(`บันทึกฉบับร่าง (รอบ ${selectedRound}) ของ ${entryObj.operatorName} • ${sizeVal} เรียบร้อย`, "info");
+        else showToast(`บันทึกสมบูรณ์ / ปิดรอบเรียบร้อย: ${formatThaiDate(dateVal)} • ${shiftVal} • ${entryObj.operatorName} • ${sizeVal}`, "success");
       } catch (err) {
         console.error(err);
         showToast("เกิดข้อผิดพลาดในการบันทึกข้อมูล", "error");
@@ -2099,15 +1915,9 @@
           พนักงานอบ: <strong class="text-blue-900">${escapeHtml(opObj ? opObj.name : formDraft.operatorName || "-")}</strong> (${escapeHtml(opObj ? opObj.range : formDraft.machineRange || "-")}) • สรุปของเสียแยกรอบ:
         </div>
         <div class="flex flex-wrap items-center gap-2">
-          <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200">
-            รอบ 1 (16:00): <strong>${formatNumber((r16.repair || 0) + (r16.scrap || 0))}</strong> เส้น (ซ่อม ${r16.repair || 0} / ทิ้ง ${r16.scrap || 0})
-          </span>
-          <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200">
-            รอบ 2 (19:00): <strong>${formatNumber((r19.repair || 0) + (r19.scrap || 0))}</strong> เส้น (ซ่อม ${r19.repair || 0} / ทิ้ง ${r19.scrap || 0})
-          </span>
-          <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200">
-            รอบ 3 (08:00): <strong>${formatNumber((r08.repair || 0) + (r08.scrap || 0))}</strong> เส้น (ซ่อม ${r08.repair || 0} / ทิ้ง ${r08.scrap || 0})
-          </span>
+          <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200">รอบ 1 (16:00): <strong>${formatNumber((r16.repair || 0) + (r16.scrap || 0))}</strong> เส้น (ซ่อม ${r16.repair || 0} / ทิ้ง ${r16.scrap || 0})</span>
+          <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200">รอบ 2 (19:00): <strong>${formatNumber((r19.repair || 0) + (r19.scrap || 0))}</strong> เส้น (ซ่อม ${r19.repair || 0} / ทิ้ง ${r19.scrap || 0})</span>
+          <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200">รอบ 3 (08:00): <strong>${formatNumber((r08.repair || 0) + (r08.scrap || 0))}</strong> เส้น (ซ่อม ${r08.repair || 0} / ทิ้ง ${r08.scrap || 0})</span>
         </div>
       `;
 
@@ -2116,14 +1926,7 @@
       document.getElementById("entry-realtime-strip").innerHTML = `
         <div class="bg-slate-50 rounded-xl p-2.5 border border-slate-200">
           <label for="draft-produced-input" class="block text-[11px] font-semibold text-slate-600">ยอดผลิต (เส้น)</label>
-          <input
-            id="draft-produced-input"
-            type="number"
-            min="0"
-            value="${produced}"
-            onchange="updateDraftProduced(this.value)"
-            class="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-base font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
-          />
+          <input id="draft-produced-input" type="number" min="0" value="${produced}" onchange="updateDraftProduced(this.value)" class="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-base font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500" />
         </div>
         <div class="bg-emerald-50/80 rounded-xl p-2.5 border border-emerald-200">
           <div class="text-[11px] font-semibold text-emerald-700">ยอดของดี (OK)</div>
@@ -2135,9 +1938,7 @@
         </div>
         <div class="bg-amber-50/80 rounded-xl p-2.5 border border-amber-200">
           <div class="text-[11px] font-semibold text-amber-800">ซ่อม / ทิ้ง</div>
-          <div class="mt-1 text-sm font-bold text-slate-800">
-            <span class="text-amber-700">${formatNumber(repair)}</span> / <span class="text-rose-700">${formatNumber(scrap)}</span>
-          </div>
+          <div class="mt-1 text-sm font-bold text-slate-800"><span class="text-amber-700">${formatNumber(repair)}</span> / <span class="text-rose-700">${formatNumber(scrap)}</span></div>
         </div>
         <div class="bg-blue-50/80 rounded-xl p-2.5 border border-blue-200 col-span-2 sm:col-span-1">
           <div class="text-[11px] font-semibold text-blue-700">% เสีย</div>
@@ -2158,76 +1959,32 @@
             <td class="py-2.5 px-3.5 text-center font-semibold text-slate-500">${idx + 1}</td>
             <td class="py-2.5 px-4">
               <div class="flex flex-col sm:flex-row sm:items-center gap-2">
-                <span class="font-bold ${isOther ? "text-amber-950" : "text-slate-800"} whitespace-nowrap">
-                  ${escapeHtml(defectName)}
-                </span>
-                ${
-                  isOther
-                    ? `<input
-                        type="text"
-                        value="${escapeHtml(formDraft.otherNote || "")}"
-                        oninput="updateDraftOtherNote(this.value)"
-                        placeholder="กรอกหมายเหตุ / รายละเอียดเพิ่มเติมสำหรับ 'อื่นๆ'..."
-                        class="flex-1 rounded-lg border border-amber-300 bg-white px-2.5 py-1 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-400"
-                      />`
-                    : ""
-                }
+                <span class="font-bold ${isOther ? "text-amber-950" : "text-slate-800"} whitespace-nowrap">${escapeHtml(defectName)}</span>
+                ${isOther ? `<input type="text" value="${escapeHtml(formDraft.otherNote || "")}" oninput="updateDraftOtherNote(this.value)" placeholder="กรอกหมายเหตุ / รายละเอียดเพิ่มเติมสำหรับ 'อื่นๆ'..." class="flex-1 rounded-lg border border-amber-300 bg-white px-2.5 py-1 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-400" />` : ""}
               </div>
             </td>
             <td class="py-2.5 px-3">
               <div class="flex items-center justify-center gap-1.5">
-                <button
-                  type="button"
-                  onclick="stepDraftDefect('${escapeJs(defectName)}', 'repair', -1)"
-                  class="w-7 h-7 rounded-lg bg-white border border-amber-300 hover:bg-amber-100 text-amber-900 font-bold text-sm flex items-center justify-center cursor-pointer"
-                >-</button>
-                <input
-                  type="number"
-                  min="0"
-                  value="${rep}"
-                  onchange="setDraftDefect('${escapeJs(defectName)}', 'repair', this.value)"
-                  class="w-14 text-center rounded-lg border border-amber-200 bg-amber-50/70 py-1 text-xs sm:text-sm font-bold text-amber-950 focus:outline-none focus:ring-2 focus:ring-amber-400"
-                />
-                <button
-                  type="button"
-                  onclick="stepDraftDefect('${escapeJs(defectName)}', 'repair', 1)"
-                  class="w-7 h-7 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-bold text-sm flex items-center justify-center cursor-pointer"
-                >+</button>
+                <button type="button" onclick="stepDraftDefect('${escapeJs(defectName)}', 'repair', -1)" class="w-7 h-7 rounded-lg bg-white border border-amber-300 hover:bg-amber-100 text-amber-900 font-bold text-sm flex items-center justify-center cursor-pointer">-</button>
+                <input type="number" min="0" value="${rep}" onchange="setDraftDefect('${escapeJs(defectName)}', 'repair', this.value)" class="w-14 text-center rounded-lg border border-amber-200 bg-amber-50/70 py-1 text-xs sm:text-sm font-bold text-amber-950 focus:outline-none focus:ring-2 focus:ring-amber-400" />
+                <button type="button" onclick="stepDraftDefect('${escapeJs(defectName)}', 'repair', 1)" class="w-7 h-7 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-bold text-sm flex items-center justify-center cursor-pointer">+</button>
               </div>
             </td>
             <td class="py-2.5 px-3">
               <div class="flex items-center justify-center gap-1.5">
-                <button
-                  type="button"
-                  onclick="stepDraftDefect('${escapeJs(defectName)}', 'scrap', -1)"
-                  class="w-7 h-7 rounded-lg bg-white border border-rose-300 hover:bg-rose-100 text-rose-900 font-bold text-sm flex items-center justify-center cursor-pointer"
-                >-</button>
-                <input
-                  type="number"
-                  min="0"
-                  value="${scr}"
-                  onchange="setDraftDefect('${escapeJs(defectName)}', 'scrap', this.value)"
-                  class="w-14 text-center rounded-lg border border-rose-200 bg-rose-50/70 py-1 text-xs sm:text-sm font-bold text-rose-950 focus:outline-none focus:ring-2 focus:ring-rose-400"
-                />
-                <button
-                  type="button"
-                  onclick="stepDraftDefect('${escapeJs(defectName)}', 'scrap', 1)"
-                  class="w-7 h-7 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm flex items-center justify-center cursor-pointer"
-                >+</button>
+                <button type="button" onclick="stepDraftDefect('${escapeJs(defectName)}', 'scrap', -1)" class="w-7 h-7 rounded-lg bg-white border border-rose-300 hover:bg-rose-100 text-rose-900 font-bold text-sm flex items-center justify-center cursor-pointer">-</button>
+                <input type="number" min="0" value="${scr}" onchange="setDraftDefect('${escapeJs(defectName)}', 'scrap', this.value)" class="w-14 text-center rounded-lg border border-rose-200 bg-rose-50/70 py-1 text-xs sm:text-sm font-bold text-rose-950 focus:outline-none focus:ring-2 focus:ring-rose-400" />
+                <button type="button" onclick="stepDraftDefect('${escapeJs(defectName)}', 'scrap', 1)" class="w-7 h-7 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm flex items-center justify-center cursor-pointer">+</button>
               </div>
             </td>
-            <td class="py-2.5 px-4 text-right font-bold ${rowTotal > 0 ? "text-rose-700" : "text-slate-400"}">
-              ${formatNumber(rowTotal)}
-            </td>
+            <td class="py-2.5 px-4 text-right font-bold ${rowTotal > 0 ? "text-rose-700" : "text-slate-400"}">${formatNumber(rowTotal)}</td>
           </tr>
         `;
       }).join("");
 
       document.getElementById("defect-22-tfoot").innerHTML = `
         <tr>
-          <td colspan="2" class="py-3 px-4 text-right text-slate-800">
-            รวมทั้งหมด 22 แถว (21 อาการมาตรฐาน + อื่นๆ)
-          </td>
+          <td colspan="2" class="py-3 px-4 text-right text-slate-800">รวมทั้งหมด 22 แถว (21 อาการมาตรฐาน + อื่นๆ)</td>
           <td class="py-3 px-3 text-center text-amber-800">${formatNumber(repair)}</td>
           <td class="py-3 px-3 text-center text-rose-800">${formatNumber(scrap)}</td>
           <td class="py-3 px-4 text-right text-rose-700 text-base">${formatNumber(totalNG)}</td>
@@ -2239,9 +1996,7 @@
       const monthVal = document.getElementById("report-month").value;
       if (!monthVal) return;
       const [yStr, mStr] = monthVal.split("-");
-      const y = parseInt(yStr, 10);
-      const m = parseInt(mStr, 10);
-      const lastDay = new Date(y, m, 0).getDate();
+      const lastDay = new Date(parseInt(yStr, 10), parseInt(mStr, 10), 0).getDate();
       document.getElementById("report-start-date").value = `${yStr}-${mStr}-01`;
       document.getElementById("report-end-date").value = `${yStr}-${mStr}-${String(lastDay).padStart(2, "0")}`;
       renderTQMReport();
@@ -2250,10 +2005,7 @@
     function applyPeriodPreset(preset) {
       const monthVal = document.getElementById("report-month").value || "2026-12";
       const [yStr, mStr] = monthVal.split("-");
-      const y = parseInt(yStr, 10);
-      const m = parseInt(mStr, 10);
-      const lastDay = new Date(y, m, 0).getDate();
-
+      const lastDay = new Date(parseInt(yStr, 10), parseInt(mStr, 10), 0).getDate();
       if (preset === "full_month") {
         document.getElementById("report-start-date").value = `${yStr}-${mStr}-01`;
         document.getElementById("report-end-date").value = `${yStr}-${mStr}-${String(lastDay).padStart(2, "0")}`;
@@ -2322,7 +2074,8 @@
         if (startDate && e.date < startDate) return false;
         if (endDate && e.date > endDate) return false;
         if (shiftFilter !== "ทุกกะ" && e.shift !== shiftFilter) return false;
-        if (categoryFilter !== "ทุกกลุ่ม" && e.category !== categoryFilter) return false;
+        const effectiveCat = resolveCategoryBySize(e.size, e.category);
+        if (categoryFilter !== "ทุกกลุ่ม" && effectiveCat !== categoryFilter) return false;
         const st = e.status || (Number(e.produced) > 0 ? "final" : "draft");
         if (statusFilter === "final" && st !== "final") return false;
         if (statusFilter === "draft" && st !== "draft") return false;
@@ -2332,35 +2085,16 @@
       const opMap = new Map();
       for (const op of CURING_OPERATORS) {
         if (shiftFilter !== "ทุกกะ" && op.shift !== shiftFilter) continue;
-        opMap.set(op.name, {
-          operatorId: op.id,
-          operatorName: op.name,
-          shift: op.shift,
-          machineRange: op.range,
-          produced: 0,
-          repair: 0,
-          scrap: 0,
-          defects: {}
-        });
+        opMap.set(op.name, { operatorId: op.id, operatorName: op.name, shift: op.shift, machineRange: op.range, produced: 0, repair: 0, scrap: 0, defects: {} });
       }
 
       for (const e of baseFiltered) {
         const opName = e.operatorName || "ไม่ระบุพนักงานอบ";
         if (!opMap.has(opName)) {
-          opMap.set(opName, {
-            operatorId: e.operatorId || "",
-            operatorName: opName,
-            shift: e.shift || "-",
-            machineRange: e.machineRange || "-",
-            produced: 0,
-            repair: 0,
-            scrap: 0,
-            defects: {}
-          });
+          opMap.set(opName, { operatorId: e.operatorId || "", operatorName: opName, shift: e.shift || "-", machineRange: e.machineRange || "-", produced: 0, repair: 0, scrap: 0, defects: {} });
         }
         const opObj = opMap.get(opName);
         opObj.produced += Math.max(0, parseInt(e.produced, 10) || 0);
-
         for (const [dName, dCounts] of Object.entries(e.defects || {})) {
           const rep = Math.max(0, parseInt(dCounts.repair, 10) || 0);
           const scr = Math.max(0, parseInt(dCounts.scrap, 10) || 0);
@@ -2381,16 +2115,13 @@
           const ng = op.repair + op.scrap;
           const ok = Math.max(0, op.produced - ng);
           const rateNum = op.produced > 0 ? (ng / op.produced) * 100 : 0;
-          const top3 = Object.entries(op.defects)
-            .sort((a, b) => b[1].total - a[1].total)
-            .slice(0, 3)
-            .map(([name, info]) => ({ name, total: info.total }));
+          const top3 = Object.entries(op.defects).sort((a, b) => b[1].total - a[1].total).slice(0, 3).map(([name, info]) => ({ name, total: info.total }));
           return { ...op, ok, ng, rateNum, top3 };
         })
         .sort((a, b) => b.rateNum - a.rateNum || b.ng - a.ng);
 
       const drillFiltered = baseFiltered.filter((e) => {
-        if (selectedDrilldownSize && e.size !== selectedDrilldownSize) return false;
+        if (selectedDrilldownSize && normalizeSizeKey(e.size) !== normalizeSizeKey(selectedDrilldownSize)) return false;
         if (selectedDrilldownOperator && (e.operatorName || "ไม่ระบุพนักงานอบ") !== selectedDrilldownOperator) return false;
         return true;
       });
@@ -2399,32 +2130,19 @@
       for (const [catName, sizeList] of Object.entries(SIZE_CATALOG)) {
         if (categoryFilter !== "ทุกกลุ่ม" && categoryFilter !== catName) continue;
         for (const sz of sizeList) {
-          sizeMap.set(sz, {
-            size: sz,
-            category: catName,
-            produced: 0,
-            repair: 0,
-            scrap: 0,
-            defects: {}
-          });
+          sizeMap.set(normalizeSizeKey(sz), { size: sz, category: catName, produced: 0, repair: 0, scrap: 0, defects: {} });
         }
       }
 
       for (const e of drillFiltered) {
-        const prod = Math.max(0, parseInt(e.produced, 10) || 0);
-        if (!sizeMap.has(e.size)) {
-          sizeMap.set(e.size, {
-            size: e.size,
-            category: e.category || inferCategoryFromSize(e.size),
-            produced: 0,
-            repair: 0,
-            scrap: 0,
-            defects: {}
-          });
+        const sizeKey = normalizeSizeKey(e.size);
+        const cat = resolveCategoryBySize(e.size, e.category);
+        if (!sizeMap.has(sizeKey)) {
+          sizeMap.set(sizeKey, { size: e.size, category: cat, produced: 0, repair: 0, scrap: 0, defects: {} });
         }
-        const sObj = sizeMap.get(e.size);
-        sObj.produced += prod;
-
+        const sObj = sizeMap.get(sizeKey);
+        sObj.category = cat;
+        sObj.produced += Math.max(0, parseInt(e.produced, 10) || 0);
         for (const [dName, dCounts] of Object.entries(e.defects || {})) {
           const rep = Math.max(0, parseInt(dCounts.repair, 10) || 0);
           const scr = Math.max(0, parseInt(dCounts.scrap, 10) || 0);
@@ -2433,9 +2151,7 @@
           const key = ALL_22_DEFECTS.includes(dName) ? dName : OTHER_DEFECT;
           sObj.repair += rep;
           sObj.scrap += scr;
-          if (!sObj.defects[key]) {
-            sObj.defects[key] = { repair: 0, scrap: 0, total: 0 };
-          }
+          if (!sObj.defects[key]) sObj.defects[key] = { repair: 0, scrap: 0, total: 0 };
           sObj.defects[key].repair += rep;
           sObj.defects[key].scrap += scr;
           sObj.defects[key].total += sum;
@@ -2443,30 +2159,21 @@
       }
 
       const defect22Totals = {};
-      for (const item of ALL_22_DEFECTS) {
-        defect22Totals[item] = { repair: 0, scrap: 0, total: 0 };
-      }
+      for (const item of ALL_22_DEFECTS) defect22Totals[item] = { repair: 0, scrap: 0, total: 0 };
 
       const dailyMap = new Map();
-      let totalProduced = 0;
-      let totalRepair = 0;
-      let totalScrap = 0;
+      let totalProduced = 0, totalRepair = 0, totalScrap = 0;
 
       for (const e of drillFiltered) {
         const prod = Math.max(0, parseInt(e.produced, 10) || 0);
         totalProduced += prod;
-
-        let entryRep = 0;
-        let entryScr = 0;
+        let entryRep = 0, entryScr = 0;
         for (const [dName, dCounts] of Object.entries(e.defects || {})) {
           const rep = Math.max(0, parseInt(dCounts.repair, 10) || 0);
           const scr = Math.max(0, parseInt(dCounts.scrap, 10) || 0);
           const sum = rep + scr;
-          entryRep += rep;
-          entryScr += scr;
-          totalRepair += rep;
-          totalScrap += scr;
-
+          entryRep += rep; entryScr += scr;
+          totalRepair += rep; totalScrap += scr;
           if (sum > 0) {
             const key = ALL_22_DEFECTS.includes(dName) ? dName : OTHER_DEFECT;
             defect22Totals[key].repair += rep;
@@ -2474,10 +2181,7 @@
             defect22Totals[key].total += sum;
           }
         }
-
-        if (!dailyMap.has(e.date)) {
-          dailyMap.set(e.date, { date: e.date, shiftA: 0, shiftB: 0, totalNG: 0 });
-        }
+        if (!dailyMap.has(e.date)) dailyMap.set(e.date, { date: e.date, shiftA: 0, shiftB: 0, totalNG: 0 });
         const dayObj = dailyMap.get(e.date);
         const entryNG = entryRep + entryScr;
         dayObj.totalNG += entryNG;
@@ -2493,49 +2197,19 @@
           const ng = s.repair + s.scrap;
           const ok = Math.max(0, s.produced - ng);
           const rateNum = s.produced > 0 ? (ng / s.produced) * 100 : 0;
-          const top3 = Object.entries(s.defects)
-            .sort((a, b) => b[1].total - a[1].total)
-            .slice(0, 3)
-            .map(([name, info]) => ({
-              name,
-              total: info.total,
-              repair: info.repair,
-              scrap: info.scrap
-            }));
-
-          return {
-            ...s,
-            ok,
-            ng,
-            rateNum,
-            top3
-          };
+          const top3 = Object.entries(s.defects).sort((a, b) => b[1].total - a[1].total).slice(0, 3).map(([name, info]) => ({ name, total: info.total, repair: info.repair, scrap: info.scrap }));
+          return { ...s, ok, ng, rateNum, top3 };
         })
         .sort((a, b) => b.rateNum - a.rateNum || b.ng - a.ng);
 
-      const defect22List = ALL_22_DEFECTS.map((name) => ({
-        name,
-        ...defect22Totals[name]
-      })).sort((a, b) => b.total - a.total || ALL_22_DEFECTS.indexOf(a.name) - ALL_22_DEFECTS.indexOf(b.name));
-
+      const defect22List = ALL_22_DEFECTS.map((name) => ({ name, ...defect22Totals[name] })).sort((a, b) => b.total - a.total || ALL_22_DEFECTS.indexOf(a.name) - ALL_22_DEFECTS.indexOf(b.name));
       const dailyTrend = Array.from(dailyMap.values()).sort((a, b) => a.date.localeCompare(b.date));
 
-      return {
-        totalProduced,
-        totalOK,
-        totalNG,
-        totalRepair,
-        totalScrap,
-        operatorRows,
-        sizeRows,
-        defect22List,
-        dailyTrend
-      };
+      return { totalProduced, totalOK, totalNG, totalRepair, totalScrap, operatorRows, sizeRows, defect22List, dailyTrend };
     }
 
     function renderTQMCharts(report) {
-      if (typeof Chart === "undefined") return;
-      if (!isReportTabVisible()) return;
+      if (typeof Chart === "undefined" || !isReportTabVisible()) return;
 
       const banner = document.getElementById("cross-filter-banner");
       const bannerLabel = document.getElementById("cross-filter-label");
@@ -2543,12 +2217,10 @@
       if (selectedDrilldownOperator) filterParts.push(`พนักงานอบ: ${selectedDrilldownOperator}`);
       if (selectedDrilldownSize) filterParts.push(`ขนาด: ${selectedDrilldownSize}`);
       if (filterParts.length > 0) {
-        banner.classList.remove("hidden");
-        banner.classList.add("flex");
+        banner.classList.remove("hidden"); banner.classList.add("flex");
         bannerLabel.textContent = `ตัวกรองคลิกโต้ตอบ — ${filterParts.join(" • ")}`;
       } else {
-        banner.classList.add("hidden");
-        banner.classList.remove("flex");
+        banner.classList.add("hidden"); banner.classList.remove("flex");
       }
 
       const opLabels = report.operatorRows.map((o) => `${o.operatorName} (${o.shift})`);
@@ -2560,47 +2232,25 @@
       });
 
       if (chartInstances.operatorRate) chartInstances.operatorRate.destroy();
-      const ctxOp = document.getElementById("chart-operator-rate").getContext("2d");
-      chartInstances.operatorRate = new Chart(ctxOp, {
+      chartInstances.operatorRate = new Chart(document.getElementById("chart-operator-rate").getContext("2d"), {
         type: "bar",
         data: {
           labels: opLabels,
           datasets: [
-            {
-              label: "% เสียรายพนักงานอบ",
-              data: opRates,
-              backgroundColor: opColors,
-              borderRadius: 6
-            },
-            {
-              label: "เส้นเป้าหมาย (1.50%)",
-              data: opLabels.map(() => 1.5),
-              type: "line",
-              borderColor: "#16a34a",
-              borderDash: [6, 6],
-              borderWidth: 2,
-              pointRadius: 0,
-              fill: false
-            }
+            { label: "% เสียรายพนักงานอบ", data: opRates, backgroundColor: opColors, borderRadius: 6 },
+            { label: "เส้นเป้าหมาย (1.50%)", data: opLabels.map(() => 1.5), type: "line", borderColor: "#16a34a", borderDash: [6, 6], borderWidth: 2, pointRadius: 0, fill: false }
           ]
         },
         options: {
-          responsive: true,
-          maintainAspectRatio: false,
+          responsive: true, maintainAspectRatio: false,
           onClick: (_evt, elements) => {
             if (elements && elements.length > 0) {
-              const idx = elements[0].index;
-              const clickedOp = report.operatorRows[idx];
+              const clickedOp = report.operatorRows[elements[0].index];
               if (clickedOp) toggleOperatorDrilldown(clickedOp.operatorName);
             }
           },
-          plugins: {
-            legend: { position: "top", labels: { boxWidth: 12, font: { size: 11 } } }
-          },
-          scales: {
-            x: { ticks: { font: { size: 10 }, maxRotation: 35, minRotation: 0 } },
-            y: { beginAtZero: true, ticks: { callback: (v) => v + "%" } }
-          }
+          plugins: { legend: { position: "top", labels: { boxWidth: 12, font: { size: 11 } } } },
+          scales: { x: { ticks: { font: { size: 10 }, maxRotation: 35, minRotation: 0 } }, y: { beginAtZero: true, ticks: { callback: (v) => v + "%" } } }
         }
       });
 
@@ -2613,47 +2263,25 @@
       });
 
       if (chartInstances.sizeRate) chartInstances.sizeRate.destroy();
-      const ctxSize = document.getElementById("chart-size-rate").getContext("2d");
-      chartInstances.sizeRate = new Chart(ctxSize, {
+      chartInstances.sizeRate = new Chart(document.getElementById("chart-size-rate").getContext("2d"), {
         type: "bar",
         data: {
           labels: sizeChartLabels,
           datasets: [
-            {
-              label: "% เสีย",
-              data: sizeChartRates,
-              backgroundColor: sizeColors,
-              borderRadius: 6
-            },
-            {
-              label: "เส้นเป้าหมาย (1.50%)",
-              data: sizeChartLabels.map(() => 1.5),
-              type: "line",
-              borderColor: "#16a34a",
-              borderDash: [6, 6],
-              borderWidth: 2,
-              pointRadius: 0,
-              fill: false
-            }
+            { label: "% เสีย", data: sizeChartRates, backgroundColor: sizeColors, borderRadius: 6 },
+            { label: "เส้นเป้าหมาย (1.50%)", data: sizeChartLabels.map(() => 1.5), type: "line", borderColor: "#16a34a", borderDash: [6, 6], borderWidth: 2, pointRadius: 0, fill: false }
           ]
         },
         options: {
-          responsive: true,
-          maintainAspectRatio: false,
+          responsive: true, maintainAspectRatio: false,
           onClick: (_evt, elements) => {
             if (elements && elements.length > 0) {
-              const idx = elements[0].index;
-              const clickedSize = sizeChartLabels[idx];
+              const clickedSize = sizeChartLabels[elements[0].index];
               if (clickedSize) toggleSizeDrilldown(clickedSize);
             }
           },
-          plugins: {
-            legend: { position: "top", labels: { boxWidth: 12, font: { size: 11 } } }
-          },
-          scales: {
-            x: { ticks: { font: { size: 10 }, maxRotation: 45, minRotation: 0 } },
-            y: { beginAtZero: true, ticks: { callback: (v) => v + "%" } }
-          }
+          plugins: { legend: { position: "top", labels: { boxWidth: 12, font: { size: 11 } } } },
+          scales: { x: { ticks: { font: { size: 10 }, maxRotation: 45, minRotation: 0 } }, y: { beginAtZero: true, ticks: { callback: (v) => v + "%" } } }
         }
       });
 
@@ -2661,108 +2289,48 @@
       const paretoSource = topPareto.length > 0 ? topPareto : report.defect22List.slice(0, 8);
       const paretoSum = paretoSource.reduce((acc, x) => acc + x.total, 0);
       let running = 0;
-      const cumulativePct = paretoSource.map((x) => {
-        running += x.total;
-        return paretoSum > 0 ? Number(((running / paretoSum) * 100).toFixed(1)) : 0;
-      });
+      const cumulativePct = paretoSource.map((x) => { running += x.total; return paretoSum > 0 ? Number(((running / paretoSum) * 100).toFixed(1)) : 0; });
 
       const activeScopeLabel = [selectedDrilldownOperator, selectedDrilldownSize].filter(Boolean).join(" • ");
-      document.getElementById("pareto-subtitle").textContent = activeScopeLabel
-        ? `อาการเสียหลักของ ${activeScopeLabel} พร้อมเส้น % สะสม`
-        : "เรียงลำดับยอดรวมของเสียจากมากไปน้อย พร้อมเส้น % สะสม (80/20)";
+      document.getElementById("pareto-subtitle").textContent = activeScopeLabel ? `อาการเสียหลักของ ${activeScopeLabel} พร้อมเส้น % สะสม` : "เรียงลำดับยอดรวมของเสียจากมากไปน้อย พร้อมเส้น % สะสม (80/20)";
 
       if (chartInstances.pareto) chartInstances.pareto.destroy();
-      const ctxPareto = document.getElementById("chart-pareto").getContext("2d");
-      chartInstances.pareto = new Chart(ctxPareto, {
+      chartInstances.pareto = new Chart(document.getElementById("chart-pareto").getContext("2d"), {
         data: {
           labels: paretoSource.map((d) => d.name),
           datasets: [
-            {
-              type: "bar",
-              label: "ของเสียรวม (เส้น)",
-              data: paretoSource.map((d) => d.total),
-              backgroundColor: "#f43f5e",
-              borderRadius: 6,
-              yAxisID: "y"
-            },
-            {
-              type: "line",
-              label: "% สะสม",
-              data: cumulativePct,
-              borderColor: "#1e293b",
-              backgroundColor: "#1e293b",
-              borderWidth: 2,
-              tension: 0.25,
-              yAxisID: "y1"
-            }
+            { type: "bar", label: "ของเสียรวม (เส้น)", data: paretoSource.map((d) => d.total), backgroundColor: "#f43f5e", borderRadius: 6, yAxisID: "y" },
+            { type: "line", label: "% สะสม", data: cumulativePct, borderColor: "#1e293b", backgroundColor: "#1e293b", borderWidth: 2, tension: 0.25, yAxisID: "y1" }
           ]
         },
         options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: {
-            legend: { position: "top", labels: { boxWidth: 12, font: { size: 11 } } }
-          },
+          responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { position: "top", labels: { boxWidth: 12, font: { size: 11 } } } },
           scales: {
             x: { ticks: { font: { size: 10 }, maxRotation: 45, minRotation: 0 } },
             y: { beginAtZero: true, position: "left" },
-            y1: {
-              beginAtZero: true,
-              max: 100,
-              position: "right",
-              grid: { drawOnChartArea: false },
-              ticks: { callback: (v) => v + "%" }
-            }
+            y1: { beginAtZero: true, max: 100, position: "right", grid: { drawOnChartArea: false }, ticks: { callback: (v) => v + "%" } }
           }
         }
       });
 
-      document.getElementById("trend-subtitle").textContent = activeScopeLabel
-        ? `แนวโน้มของเสียรายวันแยกกะ A–B ของ ${activeScopeLabel}`
-        : "แสดงยอดของเสีย (เส้น) รายวันเปรียบเทียบกะ A และกะ B ตลอดช่วงเวลาที่เลือก";
+      document.getElementById("trend-subtitle").textContent = activeScopeLabel ? `แนวโน้มของเสียรายวันแยกกะ A–B ของ ${activeScopeLabel}` : "แสดงยอดของเสีย (เส้น) รายวันเปรียบเทียบกะ A และกะ B ตลอดช่วงเวลาที่เลือก";
 
       if (chartInstances.dailyTrend) chartInstances.dailyTrend.destroy();
-      const ctxTrend = document.getElementById("chart-daily-trend").getContext("2d");
-      chartInstances.dailyTrend = new Chart(ctxTrend, {
+      chartInstances.dailyTrend = new Chart(document.getElementById("chart-daily-trend").getContext("2d"), {
         type: "line",
         data: {
           labels: report.dailyTrend.map((d) => formatThaiDate(d.date)),
           datasets: [
-            {
-              label: "กะ A (เส้น)",
-              data: report.dailyTrend.map((d) => d.shiftA),
-              borderColor: "#2563eb",
-              backgroundColor: "rgba(37, 99, 235, 0.12)",
-              tension: 0.3,
-              fill: false
-            },
-            {
-              label: "กะ B (เส้น)",
-              data: report.dailyTrend.map((d) => d.shiftB),
-              borderColor: "#d97706",
-              backgroundColor: "rgba(217, 119, 6, 0.12)",
-              tension: 0.3,
-              fill: false
-            },
-            {
-              label: "รวมทั้งวัน (เส้น)",
-              data: report.dailyTrend.map((d) => d.totalNG),
-              borderColor: "#e11d48",
-              borderDash: [4, 4],
-              tension: 0.3,
-              fill: false
-            }
+            { label: "กะ A (เส้น)", data: report.dailyTrend.map((d) => d.shiftA), borderColor: "#2563eb", backgroundColor: "rgba(37, 99, 235, 0.12)", tension: 0.3, fill: false },
+            { label: "กะ B (เส้น)", data: report.dailyTrend.map((d) => d.shiftB), borderColor: "#d97706", backgroundColor: "rgba(217, 119, 6, 0.12)", tension: 0.3, fill: false },
+            { label: "รวมทั้งวัน (เส้น)", data: report.dailyTrend.map((d) => d.totalNG), borderColor: "#e11d48", borderDash: [4, 4], tension: 0.3, fill: false }
           ]
         },
         options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: {
-            legend: { position: "top", labels: { boxWidth: 12, font: { size: 11 } } }
-          },
-          scales: {
-            y: { beginAtZero: true }
-          }
+          responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { position: "top", labels: { boxWidth: 12, font: { size: 11 } } } },
+          scales: { y: { beginAtZero: true } }
         }
       });
     }
@@ -2779,27 +2347,20 @@
           <div class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">${formatNumber(report.totalProduced)}</div>
           <div class="text-xs text-slate-500 mt-1">หน่วย: เส้น</div>
         </div>
-
         <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm">
           <div class="text-xs font-semibold text-emerald-700">ยอดของดี (OK)</div>
           <div class="text-2xl sm:text-3xl font-bold text-emerald-700 mt-1">${formatNumber(report.totalOK)}</div>
           <div class="text-xs text-slate-500 mt-1">คิดเป็น ${formatPercent(report.totalOK, report.totalProduced)}</div>
         </div>
-
         <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm">
           <div class="text-xs font-semibold text-rose-700">ของเสียรวม (NG)</div>
           <div class="text-2xl sm:text-3xl font-bold text-rose-700 mt-1">${formatNumber(report.totalNG)}</div>
-          <div class="text-xs font-medium text-slate-600 mt-1">
-            ซ่อม <span class="text-amber-700 font-bold">${formatNumber(report.totalRepair)}</span> • ทิ้ง <span class="text-rose-700 font-bold">${formatNumber(report.totalScrap)}</span>
-          </div>
+          <div class="text-xs font-medium text-slate-600 mt-1">ซ่อม <span class="text-amber-700 font-bold">${formatNumber(report.totalRepair)}</span> • ทิ้ง <span class="text-rose-700 font-bold">${formatNumber(report.totalScrap)}</span></div>
         </div>
-
         <div class="bg-white rounded-2xl p-4 sm:p-5 border ${targetPassed ? "border-emerald-200" : "border-rose-200"} shadow-sm">
           <div class="flex items-center justify-between gap-2">
             <span class="text-xs font-semibold text-blue-700">% เสียรวม</span>
-            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${targetPassed ? "bg-emerald-100 text-emerald-800" : "bg-rose-100 text-rose-800"}">
-              ${targetPassed ? "ผ่านเป้า < 1.50%" : "เกินเป้า > 1.50%"}
-            </span>
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${targetPassed ? "bg-emerald-100 text-emerald-800" : "bg-rose-100 text-rose-800"}">${targetPassed ? "ผ่านเป้า < 1.50%" : "เกินเป้า > 1.50%"}</span>
           </div>
           <div class="text-2xl sm:text-3xl font-bold ${targetPassed ? "text-emerald-800" : "text-rose-700"} mt-1">${ratePctNum.toFixed(2)}%</div>
           <div class="text-xs text-slate-500 mt-1">เป้าหมายโรงงาน: &lt; 1.50%</div>
@@ -2811,59 +2372,29 @@
       document.getElementById("operator-count-badge").textContent = `${report.operatorRows.length} พนักงาน`;
       let opSumProd = 0, opSumOk = 0, opSumRep = 0, opSumScr = 0, opSumNg = 0;
 
-      document.getElementById("tqm-operator-tbody").innerHTML = report.operatorRows
-        .map((op) => {
-          opSumProd += op.produced;
-          opSumOk += op.ok;
-          opSumRep += op.repair;
-          opSumScr += op.scrap;
-          opSumNg += op.ng;
+      document.getElementById("tqm-operator-tbody").innerHTML = report.operatorRows.map((op) => {
+        opSumProd += op.produced; opSumOk += op.ok; opSumRep += op.repair; opSumScr += op.scrap; opSumNg += op.ng;
+        const isSelected = selectedDrilldownOperator === op.operatorName;
+        const badgeCls = op.rateNum > 1.5 ? "bg-rose-100 text-rose-800 font-bold" : "bg-emerald-100 text-emerald-800 font-bold";
+        const top3Text = op.top3.length === 0
+          ? `<span class="text-xs text-slate-400">ไม่มีของเสีย</span>`
+          : `<div class="flex flex-wrap gap-1">${op.top3.map((item) => `<span class="text-[11px] px-2 py-0.5 rounded-md bg-slate-100 text-slate-800 font-semibold">${escapeHtml(item.name)} (${item.total})</span>`).join("")}</div>`;
 
-          const isSelected = selectedDrilldownOperator === op.operatorName;
-          const badgeCls =
-            op.rateNum > 1.5
-              ? "bg-rose-100 text-rose-800 font-bold"
-              : "bg-emerald-100 text-emerald-800 font-bold";
-
-          const top3Text =
-            op.top3.length === 0
-              ? `<span class="text-xs text-slate-400">ไม่มีของเสีย</span>`
-              : `<div class="flex flex-wrap gap-1">
-                  ${op.top3
-                    .map((item) => `<span class="text-[11px] px-2 py-0.5 rounded-md bg-slate-100 text-slate-800 font-semibold">${escapeHtml(item.name)} (${item.total})</span>`)
-                    .join("")}
-                </div>`;
-
-          return `
-            <tr onclick="toggleOperatorDrilldown('${escapeJs(op.operatorName)}')" class="cursor-pointer transition-colors align-top ${isSelected ? "bg-indigo-50/90 ring-1 ring-inset ring-indigo-300" : "hover:bg-slate-50/90"}">
-              <td class="py-3 px-4 font-bold text-slate-900">
-                <div class="flex items-center gap-2">
-                  <span>${escapeHtml(op.operatorName)}</span>
-                  ${isSelected ? `<span class="text-[10px] px-2 py-0.5 rounded-full bg-indigo-600 text-white font-bold">กำลังเจาะลึก</span>` : ""}
-                </div>
-                ${op.operatorId ? `<div class="text-[11px] font-medium text-slate-500">รหัส ${escapeHtml(op.operatorId)}</div>` : ""}
-              </td>
-              <td class="py-3 px-2.5 text-center">
-                <span class="px-2 py-0.5 rounded-full text-xs font-bold ${op.shift === "กะ A" ? "bg-blue-50 text-blue-700" : "bg-amber-50 text-amber-800"}">
-                  ${escapeHtml(op.shift)}
-                </span>
-              </td>
-              <td class="py-3 px-3 text-xs font-semibold text-slate-700">${escapeHtml(op.machineRange)}</td>
-              <td class="py-3 px-3 text-right font-semibold text-slate-800">${formatNumber(op.produced)}</td>
-              <td class="py-3 px-3 text-right font-semibold text-emerald-700">${formatNumber(op.ok)}</td>
-              <td class="py-3 px-3 text-right font-semibold text-amber-700">${formatNumber(op.repair)}</td>
-              <td class="py-3 px-3 text-right font-semibold text-rose-700">${formatNumber(op.scrap)}</td>
-              <td class="py-3 px-3 text-right font-bold text-rose-700">${formatNumber(op.ng)}</td>
-              <td class="py-3 px-3 text-right">
-                <span class="inline-block px-2.5 py-0.5 rounded-full text-xs ${badgeCls}">
-                  ${formatPercent(op.ng, op.produced)}
-                </span>
-              </td>
-              <td class="py-3 px-4">${top3Text}</td>
-            </tr>
-          `;
-        })
-        .join("");
+        return `
+          <tr onclick="toggleOperatorDrilldown('${escapeJs(op.operatorName)}')" class="cursor-pointer transition-colors align-top ${isSelected ? "bg-indigo-50/90 ring-1 ring-inset ring-indigo-300" : "hover:bg-slate-50/90"}">
+            <td class="py-3 px-4 font-bold text-slate-900"><div class="flex items-center gap-2"><span>${escapeHtml(op.operatorName)}</span>${isSelected ? `<span class="text-[10px] px-2 py-0.5 rounded-full bg-indigo-600 text-white font-bold">กำลังเจาะลึก</span>` : ""}</div>${op.operatorId ? `<div class="text-[11px] font-medium text-slate-500">รหัส ${escapeHtml(op.operatorId)}</div>` : ""}</td>
+            <td class="py-3 px-2.5 text-center"><span class="px-2 py-0.5 rounded-full text-xs font-bold ${op.shift === "กะ A" ? "bg-blue-50 text-blue-700" : "bg-amber-50 text-amber-800"}">${escapeHtml(op.shift)}</span></td>
+            <td class="py-3 px-3 text-xs font-semibold text-slate-700">${escapeHtml(op.machineRange)}</td>
+            <td class="py-3 px-3 text-right font-semibold text-slate-800">${formatNumber(op.produced)}</td>
+            <td class="py-3 px-3 text-right font-semibold text-emerald-700">${formatNumber(op.ok)}</td>
+            <td class="py-3 px-3 text-right font-semibold text-amber-700">${formatNumber(op.repair)}</td>
+            <td class="py-3 px-3 text-right font-semibold text-rose-700">${formatNumber(op.scrap)}</td>
+            <td class="py-3 px-3 text-right font-bold text-rose-700">${formatNumber(op.ng)}</td>
+            <td class="py-3 px-3 text-right"><span class="inline-block px-2.5 py-0.5 rounded-full text-xs ${badgeCls}">${formatPercent(op.ng, op.produced)}</span></td>
+            <td class="py-3 px-4">${top3Text}</td>
+          </tr>
+        `;
+      }).join("");
 
       document.getElementById("tqm-operator-tfoot").innerHTML = `
         <tr>
@@ -2880,67 +2411,31 @@
 
       document.getElementById("tqm-size-count-badge").textContent = `${report.sizeRows.length} ขนาด`;
 
-      document.getElementById("tqm-size-tbody").innerHTML = report.sizeRows
-        .map((row) => {
-          const isSelected = selectedDrilldownSize === row.size;
-          const badgeCls =
-            row.rateNum >= 5
-              ? "bg-rose-100 text-rose-800 font-bold"
-              : row.rateNum >= 2.2
-              ? "bg-amber-100 text-amber-800 font-bold"
-              : "bg-slate-100 text-slate-800 font-semibold";
+      document.getElementById("tqm-size-tbody").innerHTML = report.sizeRows.map((row) => {
+        const isSelected = selectedDrilldownSize === row.size;
+        const badgeCls = row.rateNum >= 5 ? "bg-rose-100 text-rose-800 font-bold" : row.rateNum >= 2.2 ? "bg-amber-100 text-amber-800 font-bold" : "bg-slate-100 text-slate-800 font-semibold";
+        const top3Html = row.top3.length === 0
+          ? `<span class="text-xs text-slate-400">ไม่มีของเสียในช่วงนี้</span>`
+          : `<ol class="space-y-1 text-xs">${row.top3.map((item, idx) => `<li class="flex items-center justify-between gap-2 bg-slate-50 px-2.5 py-1 rounded-lg border border-slate-200/70"><span class="font-semibold text-slate-800">${idx + 1}. ${escapeHtml(item.name)}</span><span class="font-bold text-rose-700 whitespace-nowrap">${formatNumber(item.total)} เส้น (${row.ng > 0 ? Math.round((item.total / row.ng) * 100) : 0}%)</span></li>`).join("")}</ol>`;
 
-          const top3Html =
-            row.top3.length === 0
-              ? `<span class="text-xs text-slate-400">ไม่มีของเสียในช่วงนี้</span>`
-              : `<ol class="space-y-1 text-xs">
-                  ${row.top3
-                    .map((item, idx) => {
-                      const pct = row.ng > 0 ? Math.round((item.total / row.ng) * 100) : 0;
-                      return `
-                        <li class="flex items-center justify-between gap-2 bg-slate-50 px-2.5 py-1 rounded-lg border border-slate-200/70">
-                          <span class="font-semibold text-slate-800">${idx + 1}. ${escapeHtml(item.name)}</span>
-                          <span class="font-bold text-rose-700 whitespace-nowrap">${formatNumber(item.total)} เส้น (${pct}%)</span>
-                        </li>
-                      `;
-                    })
-                    .join("")}
-                </ol>`;
-
-          return `
-            <tr onclick="toggleSizeDrilldown('${escapeJs(row.size)}')" class="cursor-pointer transition-colors align-top ${isSelected ? "bg-indigo-50/90 ring-1 ring-inset ring-indigo-300" : "hover:bg-slate-50/90"}">
-              <td class="py-3 px-4 font-bold text-slate-900">
-                <div class="flex items-center gap-2">
-                  <span>${escapeHtml(row.size)}</span>
-                  ${isSelected ? `<span class="text-[10px] px-2 py-0.5 rounded-full bg-indigo-600 text-white font-bold">กำลังเจาะลึก</span>` : ""}
-                </div>
-              </td>
-              <td class="py-3 px-3 text-xs font-medium text-slate-600">
-                <span class="px-2 py-0.5 rounded-full ${row.category === "ยางในมอเตอร์ไซค์" ? "bg-blue-50 text-blue-700" : "bg-amber-50 text-amber-800"}">
-                  ${row.category === "ยางในมอเตอร์ไซค์" ? "มอเตอร์ไซค์" : "จักรยาน"}
-                </span>
-              </td>
-              <td class="py-3 px-3 text-right font-semibold text-slate-800">${formatNumber(row.produced)}</td>
-              <td class="py-3 px-3 text-right font-semibold text-emerald-700">${formatNumber(row.ok)}</td>
-              <td class="py-3 px-3 text-right font-semibold text-amber-700">${formatNumber(row.repair)}</td>
-              <td class="py-3 px-3 text-right font-semibold text-rose-700">${formatNumber(row.scrap)}</td>
-              <td class="py-3 px-3 text-right font-bold text-rose-700">${formatNumber(row.ng)}</td>
-              <td class="py-3 px-3 text-right">
-                <span class="inline-block px-2.5 py-0.5 rounded-full text-xs ${badgeCls}">
-                  ${formatPercent(row.ng, row.produced)}
-                </span>
-              </td>
-              <td class="py-3 px-4">${top3Html}</td>
-            </tr>
-          `;
-        })
-        .join("");
+        return `
+          <tr onclick="toggleSizeDrilldown('${escapeJs(row.size)}')" class="cursor-pointer transition-colors align-top ${isSelected ? "bg-indigo-50/90 ring-1 ring-inset ring-indigo-300" : "hover:bg-slate-50/90"}">
+            <td class="py-3 px-4 font-bold text-slate-900"><div class="flex items-center gap-2"><span>${escapeHtml(row.size)}</span>${isSelected ? `<span class="text-[10px] px-2 py-0.5 rounded-full bg-indigo-600 text-white font-bold">กำลังเจาะลึก</span>` : ""}</div></td>
+            <td class="py-3 px-3 text-xs font-medium text-slate-600"><span class="px-2 py-0.5 rounded-full ${row.category === "ยางในมอเตอร์ไซค์" ? "bg-blue-50 text-blue-700" : "bg-amber-50 text-amber-800"}">${row.category === "ยางในมอเตอร์ไซค์" ? "มอเตอร์ไซค์" : "จักรยาน"}</span></td>
+            <td class="py-3 px-3 text-right font-semibold text-slate-800">${formatNumber(row.produced)}</td>
+            <td class="py-3 px-3 text-right font-semibold text-emerald-700">${formatNumber(row.ok)}</td>
+            <td class="py-3 px-3 text-right font-semibold text-amber-700">${formatNumber(row.repair)}</td>
+            <td class="py-3 px-3 text-right font-semibold text-rose-700">${formatNumber(row.scrap)}</td>
+            <td class="py-3 px-3 text-right font-bold text-rose-700">${formatNumber(row.ng)}</td>
+            <td class="py-3 px-3 text-right"><span class="inline-block px-2.5 py-0.5 rounded-full text-xs ${badgeCls}">${formatPercent(row.ng, row.produced)}</span></td>
+            <td class="py-3 px-4">${top3Html}</td>
+          </tr>
+        `;
+      }).join("");
 
       document.getElementById("tqm-size-tfoot").innerHTML = `
         <tr>
-          <td colspan="2" class="py-3 px-4 text-right text-slate-800">
-            รวมทั้งหมด ${activeScopeLabel ? `(${escapeHtml(activeScopeLabel)})` : "ทุกขนาดที่เลือก"}
-          </td>
+          <td colspan="2" class="py-3 px-4 text-right text-slate-800">รวมทั้งหมด ${activeScopeLabel ? `(${escapeHtml(activeScopeLabel)})` : "ทุกขนาดที่เลือก"}</td>
           <td class="py-3 px-3 text-right text-slate-900">${formatNumber(report.totalProduced)}</td>
           <td class="py-3 px-3 text-right text-emerald-800">${formatNumber(report.totalOK)}</td>
           <td class="py-3 px-3 text-right text-amber-800">${formatNumber(report.totalRepair)}</td>
@@ -2955,24 +2450,20 @@
         ? `ตารางสรุปปัญหาของเสียครบทั้ง 22 รายการ — เฉพาะ ${activeScopeLabel}`
         : "ตารางสรุปปัญหาของเสียครบทั้ง 22 รายการ (21 อาการมาตรฐาน + อื่นๆ)";
 
-      document.getElementById("tqm-22-defect-tbody").innerHTML = report.defect22List
-        .map((item, idx) => {
-          const sharePct = report.totalNG > 0 ? (item.total / report.totalNG) * 100 : 0;
-          const isOther = item.name === OTHER_DEFECT;
-          return `
-            <tr class="${isOther ? "bg-amber-50/40" : item.total > 0 ? "hover:bg-slate-50" : "text-slate-400 hover:bg-slate-50/60"}">
-              <td class="py-2.5 px-3.5 text-center font-semibold">${idx + 1}</td>
-              <td class="py-2.5 px-4 font-bold ${isOther ? "text-amber-950" : item.total > 0 ? "text-slate-800" : "text-slate-400"}">
-                ${escapeHtml(item.name)}
-              </td>
-              <td class="py-2.5 px-3 text-right font-semibold ${item.repair > 0 ? "text-amber-700" : ""}">${formatNumber(item.repair)}</td>
-              <td class="py-2.5 px-3 text-right font-semibold ${item.scrap > 0 ? "text-rose-700" : ""}">${formatNumber(item.scrap)}</td>
-              <td class="py-2.5 px-3 text-right font-bold ${item.total > 0 ? "text-rose-700" : ""}">${formatNumber(item.total)}</td>
-              <td class="py-2.5 px-4 text-right font-semibold">${sharePct.toFixed(1)}%</td>
-            </tr>
-          `;
-        })
-        .join("");
+      document.getElementById("tqm-22-defect-tbody").innerHTML = report.defect22List.map((item, idx) => {
+        const sharePct = report.totalNG > 0 ? (item.total / report.totalNG) * 100 : 0;
+        const isOther = item.name === OTHER_DEFECT;
+        return `
+          <tr class="${isOther ? "bg-amber-50/40" : item.total > 0 ? "hover:bg-slate-50" : "text-slate-400 hover:bg-slate-50/60"}">
+            <td class="py-2.5 px-3.5 text-center font-semibold">${idx + 1}</td>
+            <td class="py-2.5 px-4 font-bold ${isOther ? "text-amber-950" : item.total > 0 ? "text-slate-800" : "text-slate-400"}">${escapeHtml(item.name)}</td>
+            <td class="py-2.5 px-3 text-right font-semibold ${item.repair > 0 ? "text-amber-700" : ""}">${formatNumber(item.repair)}</td>
+            <td class="py-2.5 px-3 text-right font-semibold ${item.scrap > 0 ? "text-rose-700" : ""}">${formatNumber(item.scrap)}</td>
+            <td class="py-2.5 px-3 text-right font-bold ${item.total > 0 ? "text-rose-700" : ""}">${formatNumber(item.total)}</td>
+            <td class="py-2.5 px-4 text-right font-semibold">${sharePct.toFixed(1)}%</td>
+          </tr>
+        `;
+      }).join("");
     }
 
     function populateHistorySizeFilter() {
@@ -2983,12 +2474,8 @@
       const extraSizes = Array.from(new Set(entries.map((e) => e.size).filter((s) => s && !catalogSizes.includes(s))));
       const allSizes = [...catalogSizes, ...extraSizes];
 
-      selectEl.innerHTML =
-        `<option value="ทุกขนาด">ทุกขนาด</option>` +
-        allSizes.map((sz) => `<option value="${escapeHtml(sz)}">${escapeHtml(sz)}</option>`).join("");
-      if (current && Array.from(selectEl.options).some((o) => o.value === current)) {
-        selectEl.value = current;
-      }
+      selectEl.innerHTML = `<option value="ทุกขนาด">ทุกขนาด</option>` + allSizes.map((sz) => `<option value="${escapeHtml(sz)}">${escapeHtml(sz)}</option>`).join("");
+      if (current && Array.from(selectEl.options).some((o) => o.value === current)) selectEl.value = current;
     }
 
     function renderHistoryList() {
@@ -3004,12 +2491,12 @@
           if (dateFilter && e.date !== dateFilter) return false;
           if (shiftFilter !== "ทุกกะ" && e.shift !== shiftFilter) return false;
           if (opFilter !== "ทั้งหมด" && (e.operatorName || "ไม่ระบุพนักงานอบ") !== opFilter) return false;
-          if (sizeFilter !== "ทุกขนาด" && e.size !== sizeFilter) return false;
+          if (sizeFilter !== "ทุกขนาด" && normalizeSizeKey(e.size) !== normalizeSizeKey(sizeFilter)) return false;
           const isFinal = (e.status || (Number(e.produced) > 0 ? "final" : "draft")) === "final" && Number(e.produced) > 0;
           if (statusFilter === "final" && !isFinal) return false;
           if (statusFilter === "draft" && isFinal) return false;
           if (q) {
-            const hay = `${e.size || ""} ${e.category || ""} ${e.operatorName || ""} ${e.machineRange || ""} ${e.otherNote || ""} ${e.shift || ""}`.toLowerCase();
+            const hay = `${e.size || ""} ${resolveCategoryBySize(e.size, e.category)} ${e.operatorName || ""} ${e.machineRange || ""} ${e.otherNote || ""} ${e.shift || ""}`.toLowerCase();
             if (!hay.includes(q)) return false;
           }
           return true;
@@ -3017,74 +2504,38 @@
         .sort((a, b) => b.date.localeCompare(a.date) || b.shift.localeCompare(a.shift) || a.size.localeCompare(b.size));
 
       document.getElementById("history-count-badge").textContent = `${formatNumber(list.length)} รายการ`;
-
       const tbody = document.getElementById("history-tbody");
       if (list.length === 0) {
-        tbody.innerHTML = `
-          <tr>
-            <td colspan="8" class="py-8 px-4 text-center text-slate-500 text-sm">
-              ไม่พบรายการบันทึกตามเงื่อนไขที่เลือก
-            </td>
-          </tr>
-        `;
+        tbody.innerHTML = `<tr><td colspan="8" class="py-8 px-4 text-center text-slate-500 text-sm">ไม่พบรายการบันทึกตามเงื่อนไขที่เลือก</td></tr>`;
         return;
       }
 
-      tbody.innerHTML = list
-        .slice(0, 150)
-        .map((e) => {
-          let repair = 0;
-          let scrap = 0;
-          for (const c of Object.values(e.defects || {})) {
-            repair += Math.max(0, parseInt(c.repair, 10) || 0);
-            scrap += Math.max(0, parseInt(c.scrap, 10) || 0);
-          }
-          const ng = repair + scrap;
-          const prod = Math.max(0, parseInt(e.produced, 10) || 0);
-          const isFinal = (e.status || (prod > 0 ? "final" : "draft")) === "final" && prod > 0;
+      tbody.innerHTML = list.slice(0, 150).map((e) => {
+        let repair = 0, scrap = 0;
+        for (const c of Object.values(e.defects || {})) { repair += Math.max(0, parseInt(c.repair, 10) || 0); scrap += Math.max(0, parseInt(c.scrap, 10) || 0); }
+        const ng = repair + scrap;
+        const prod = Math.max(0, parseInt(e.produced, 10) || 0);
+        const isFinal = (e.status || (prod > 0 ? "final" : "draft")) === "final" && prod > 0;
 
-          return `
-            <tr class="hover:bg-slate-50">
-              <td class="py-2.5 px-4 font-semibold text-slate-800">
-                <div>${formatThaiDate(e.date)}</div>
-                <span class="inline-block mt-0.5 text-[10px] font-bold px-2 py-0.5 rounded-full ${isFinal ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-800"}">
-                  ${isFinal ? "บันทึกสมบูรณ์" : "ฉบับร่าง / รอปิดรอบ"}
-                </span>
-              </td>
-              <td class="py-2.5 px-2.5 text-xs font-bold text-slate-700">${escapeHtml(e.shift)}</td>
-              <td class="py-2.5 px-3 text-xs">
-                <div class="font-bold text-slate-900">${escapeHtml(e.operatorName || "ไม่ระบุพนักงานอบ")}</div>
-                <div class="text-[11px] text-slate-500">${escapeHtml(e.machineRange || "-")}</div>
-              </td>
-              <td class="py-2.5 px-4 font-bold text-slate-900">${escapeHtml(e.size)}</td>
-              <td class="py-2.5 px-3 text-right font-semibold">${formatNumber(prod)}</td>
-              <td class="py-2.5 px-3 text-right font-bold text-rose-700">
-                ${formatNumber(ng)} <span class="text-xs font-normal text-slate-600">(${formatNumber(repair)}/${formatNumber(scrap)})</span>
-              </td>
-              <td class="py-2.5 px-3 text-right font-semibold">${formatPercent(ng, prod)}</td>
-              <td class="py-2.5 px-4 text-center">
-                <div class="inline-flex items-center gap-1.5">
-                  <button
-                    type="button"
-                    onclick="inspectHistoryEntry('${escapeJs(e.id)}')"
-                    class="px-2.5 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-semibold cursor-pointer"
-                  >ดูรายละเอียด</button>
-                  <button
-                    type="button"
-                    onclick="continueEntryFromHistory('${escapeJs(e.id)}')"
-                    class="px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs font-semibold cursor-pointer"
-                  >แก้ไข / รอบถัดไป</button>
-                  <button
-                    type="button"
-                    onclick="deleteHistoryEntry('${escapeJs(e.id)}')"
-                    class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold cursor-pointer"
-                  >ลบ</button>
-                </div>
-              </td>
-            </tr>
-          `;
-        })
-        .join("");
+        return `
+          <tr class="hover:bg-slate-50">
+            <td class="py-2.5 px-4 font-semibold text-slate-800"><div>${formatThaiDate(e.date)}</div><span class="inline-block mt-0.5 text-[10px] font-bold px-2 py-0.5 rounded-full ${isFinal ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-800"}">${isFinal ? "บันทึกสมบูรณ์" : "ฉบับร่าง / รอปิดรอบ"}</span></td>
+            <td class="py-2.5 px-2.5 text-xs font-bold text-slate-700">${escapeHtml(e.shift)}</td>
+            <td class="py-2.5 px-3 text-xs"><div class="font-bold text-slate-900">${escapeHtml(e.operatorName || "ไม่ระบุพนักงานอบ")}</div><div class="text-[11px] text-slate-500">${escapeHtml(e.machineRange || "-")}</div></td>
+            <td class="py-2.5 px-4 font-bold text-slate-900">${escapeHtml(e.size)}</td>
+            <td class="py-2.5 px-3 text-right font-semibold">${formatNumber(prod)}</td>
+            <td class="py-2.5 px-3 text-right font-bold text-rose-700">${formatNumber(ng)} <span class="text-xs font-normal text-slate-600">(${formatNumber(repair)}/${formatNumber(scrap)})</span></td>
+            <td class="py-2.5 px-3 text-right font-semibold">${formatPercent(ng, prod)}</td>
+            <td class="py-2.5 px-4 text-center">
+              <div class="inline-flex items-center gap-1.5">
+                <button type="button" onclick="inspectHistoryEntry('${escapeJs(e.id)}')" class="px-2.5 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-semibold cursor-pointer">ดูรายละเอียด</button>
+                <button type="button" onclick="continueEntryFromHistory('${escapeJs(e.id)}')" class="px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs font-semibold cursor-pointer">แก้ไข / รอบถัดไป</button>
+                <button type="button" onclick="deleteHistoryEntry('${escapeJs(e.id)}')" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold cursor-pointer">ลบ</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join("");
     }
 
     function continueEntryFromHistory(entryId) {
@@ -3093,19 +2544,14 @@
       document.getElementById("entry-date").value = target.date;
       document.getElementById("entry-shift").value = target.shift;
       populateOperatorSelects();
-      if (target.operatorId) {
-        document.getElementById("entry-operator").value = target.operatorId;
-      }
-      document.getElementById("entry-category").value = target.category;
+      if (target.operatorId) document.getElementById("entry-operator").value = target.operatorId;
+      const fixedCat = resolveCategoryBySize(target.size, target.category);
+      document.getElementById("entry-category").value = fixedCat;
       populateSizeSelect(false);
       document.getElementById("entry-size").value = target.size;
-      if (target.lastRound === "16:00") {
-        selectedRound = "19:00";
-      } else if (target.lastRound === "19:00") {
-        selectedRound = "08:00";
-      } else if (target.lastRound && ["16:00", "19:00", "08:00"].includes(target.lastRound)) {
-        selectedRound = target.lastRound;
-      }
+      if (target.lastRound === "16:00") selectedRound = "19:00";
+      else if (target.lastRound === "19:00") selectedRound = "08:00";
+      else if (target.lastRound && ["16:00", "19:00", "08:00"].includes(target.lastRound)) selectedRound = target.lastRound;
       onEntryMetaChange();
       switchTab("entry");
       showToast(`เปิด ${target.operatorName || target.size} (${formatThaiDate(target.date)} • ${target.shift}) สำหรับรอบ ${selectedRound} แล้ว`, "info");
@@ -3114,45 +2560,29 @@
     function inspectHistoryEntry(entryId) {
       const target = entries.find((e) => e.id === entryId);
       const panel = document.getElementById("history-detail-panel");
-      if (!target) {
-        panel.classList.add("hidden");
-        return;
-      }
+      if (!target) { panel.classList.add("hidden"); return; }
 
-      let repair = 0;
-      let scrap = 0;
+      let repair = 0, scrap = 0;
       const items = [];
       for (const [dName, dCounts] of Object.entries(target.defects || {})) {
         const r = Math.max(0, parseInt(dCounts.repair, 10) || 0);
         const s = Math.max(0, parseInt(dCounts.scrap, 10) || 0);
-        repair += r;
-        scrap += s;
-        if (r + s > 0) {
-          items.push(`<span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-800 text-xs font-semibold">${escapeHtml(dName)}: ซ่อม ${r}, ทิ้ง ${s} (รวม ${r + s})</span>`);
-        }
+        repair += r; scrap += s;
+        if (r + s > 0) items.push(`<span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-800 text-xs font-semibold">${escapeHtml(dName)}: ซ่อม ${r}, ทิ้ง ${s} (รวม ${r + s})</span>`);
       }
 
+      const fixedCat = resolveCategoryBySize(target.size, target.category);
       panel.classList.remove("hidden");
       panel.innerHTML = `
         <div class="flex items-start justify-between gap-3">
           <div>
-            <h3 class="text-sm sm:text-base font-bold text-slate-900">
-              รายละเอียดบันทึก: ${formatThaiDate(target.date)} • ${escapeHtml(target.shift)} • พนักงานอบ: ${escapeHtml(target.operatorName || "ไม่ระบุพนักงานอบ")} (${escapeHtml(target.machineRange || "-")}) • ขนาด ${escapeHtml(target.size)}
-            </h3>
-            <p class="text-xs text-slate-600 mt-0.5 tabular-nums">
-              กลุ่มงาน: ${escapeHtml(target.category)} | ยอดผลิต: <strong>${formatNumber(target.produced)}</strong> เส้น | ของเสียรวม (NG): <strong class="text-rose-700">${formatNumber(repair + scrap)}</strong> เส้น (ซ่อม ${repair} / ทิ้ง ${scrap})
-            </p>
+            <h3 class="text-sm sm:text-base font-bold text-slate-900">รายละเอียดบันทึก: ${formatThaiDate(target.date)} • ${escapeHtml(target.shift)} • พนักงานอบ: ${escapeHtml(target.operatorName || "ไม่ระบุพนักงานอบ")} (${escapeHtml(target.machineRange || "-")}) • ขนาด ${escapeHtml(target.size)}</h3>
+            <p class="text-xs text-slate-600 mt-0.5 tabular-nums">กลุ่มงาน: ${escapeHtml(fixedCat)} | ยอดผลิต: <strong>${formatNumber(target.produced)}</strong> เส้น | ของเสียรวม (NG): <strong class="text-rose-700">${formatNumber(repair + scrap)}</strong> เส้น (ซ่อม ${repair} / ทิ้ง ${scrap})</p>
           </div>
-          <button
-            type="button"
-            onclick="document.getElementById('history-detail-panel').classList.add('hidden')"
-            class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold cursor-pointer"
-          >ปิด</button>
+          <button type="button" onclick="document.getElementById('history-detail-panel').classList.add('hidden')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold cursor-pointer">ปิด</button>
         </div>
         ${target.otherNote ? `<div class="text-xs bg-amber-50 border border-amber-200 text-amber-900 px-3 py-2 rounded-xl"><strong>หมายเหตุ (อื่นๆ):</strong> ${escapeHtml(target.otherNote)}</div>` : ""}
-        <div class="flex flex-wrap gap-2">
-          ${items.length > 0 ? items.join("") : `<span class="text-xs text-slate-500">ไม่มีรายการของเสียในรายการนี้</span>`}
-        </div>
+        <div class="flex flex-wrap gap-2">${items.length > 0 ? items.join("") : `<span class="text-xs text-slate-500">ไม่มีรายการของเสียในรายการนี้</span>`}</div>
       `;
       panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
@@ -3160,13 +2590,9 @@
     async function deleteHistoryEntry(entryId) {
       entries = entries.filter((e) => e.id !== entryId);
       persistEntries();
-      if (CLOUD_API_URL) {
-        await pushEntryToCloud("delete", { id: entryId });
-      }
+      if (CLOUD_API_URL) await pushEntryToCloud("delete", { id: entryId });
       const panel = document.getElementById("history-detail-panel");
-      if (panel && panel.innerHTML.includes(entryId)) {
-        panel.classList.add("hidden");
-      }
+      if (panel && panel.innerHTML.includes(entryId)) panel.classList.add("hidden");
       renderTQMReport();
       renderHistoryList();
       showToast("ลบรายการบันทึกเรียบร้อยแล้ว", "info");
@@ -3175,44 +2601,11 @@
     function exportTQMCSV() {
       try {
         const report = computeTQMReport();
-        const rows = [
-          [
-            "ชื่อพนักงานอบ",
-            "รหัสพนักงาน",
-            "กะทำงาน",
-            "เครื่องที่รับผิดชอบ",
-            "ยอดผลิต (เส้น)",
-            "ยอดของดี (OK)",
-            "ของเสียรวม (NG)",
-            "ซ่อม",
-            "ทิ้ง",
-            "% เสีย",
-            "Top 3 อาการเสียหลัก"
-          ]
-        ];
-
+        const rows = [["ชื่อพนักงานอบ", "รหัสพนักงาน", "กะทำงาน", "เครื่องที่รับผิดชอบ", "ยอดผลิต (เส้น)", "ยอดของดี (OK)", "ของเสียรวม (NG)", "ซ่อม", "ทิ้ง", "% เสีย", "Top 3 อาการเสียหลัก"]];
         for (const op of report.operatorRows) {
-          rows.push([
-            op.operatorName,
-            op.operatorId || "-",
-            op.shift,
-            op.machineRange,
-            op.produced,
-            op.ok,
-            op.ng,
-            op.repair,
-            op.scrap,
-            formatPercent(op.ng, op.produced),
-            op.top3.map((x) => `${x.name} (${x.total})`).join(" | ") || "-"
-          ]);
+          rows.push([op.operatorName, op.operatorId || "-", op.shift, op.machineRange, op.produced, op.ok, op.ng, op.repair, op.scrap, formatPercent(op.ng, op.produced), op.top3.map((x) => `${x.name} (${x.total})`).join(" | ") || "-"]);
         }
-
-        const csvText =
-          "\uFEFF" +
-          rows
-            .map((r) => r.map((cell) => `"${String(cell ?? "").replace(/"/g, '""')}"`).join(","))
-            .join("\n");
-
+        const csvText = "\uFEFF" + rows.map((r) => r.map((cell) => `"${String(cell ?? "").replace(/"/g, '""')}"`).join(",")).join("\n");
         const blob = new Blob([csvText], { type: "text/csv;charset=utf-8;" });
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
@@ -3222,7 +2615,6 @@
         a.click();
         document.body.removeChild(a);
         URL.revokeObjectURL(url);
-
         showToast("ส่งออกไฟล์ CSV รายพนักงานอบเรียบร้อยแล้ว", "success");
       } catch (err) {
         console.error(err);
@@ -3231,17 +2623,8 @@
     }
 
     function switchTab(tab) {
-      const views = {
-        entry: document.getElementById("view-entry"),
-        report: document.getElementById("view-report"),
-        history: document.getElementById("view-history")
-      };
-      const btns = {
-        entry: document.getElementById("tab-entry"),
-        report: document.getElementById("tab-report"),
-        history: document.getElementById("tab-history")
-      };
-
+      const views = { entry: document.getElementById("view-entry"), report: document.getElementById("view-report"), history: document.getElementById("view-history") };
+      const btns = { entry: document.getElementById("tab-entry"), report: document.getElementById("tab-report"), history: document.getElementById("tab-history") };
       for (const k of Object.keys(views)) {
         const active = k === tab;
         views[k].classList.toggle("hidden", !active);
@@ -3249,43 +2632,23 @@
           ? "flex items-center justify-center gap-1.5 sm:gap-2 px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer bg-blue-600 text-white shadow"
           : "flex items-center justify-center gap-1.5 sm:gap-2 px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer text-slate-300 hover:text-white hover:bg-slate-700/70";
       }
-
       if (tab === "entry") renderEntryForm();
-      if (tab === "report") {
-        renderTQMReport();
-        goToChartSlide(currentChartSlide, false, true);
-      }
+      if (tab === "report") { renderTQMReport(); goToChartSlide(currentChartSlide, false, true); }
       if (tab === "history") renderHistoryList();
     }
 
     function showToast(msg, type = "info") {
       const container = document.getElementById("toast-container");
       const el = document.createElement("div");
-      const cls =
-        type === "success"
-          ? "bg-emerald-900 text-white border-emerald-400"
-          : type === "error"
-          ? "bg-rose-900 text-white border-rose-400"
-          : "bg-slate-900 text-white border-sky-400";
+      const cls = type === "success" ? "bg-emerald-900 text-white border-emerald-400" : type === "error" ? "bg-rose-900 text-white border-rose-400" : "bg-slate-900 text-white border-sky-400";
       el.className = `pointer-events-auto border-l-4 rounded-xl px-4 py-3 text-xs sm:text-sm font-medium shadow-lg transition-all ${cls}`;
       el.textContent = msg;
       container.appendChild(el);
-
-      setTimeout(() => {
-        el.style.opacity = "0";
-        setTimeout(() => el.remove(), 220);
-      }, 3000);
+      setTimeout(() => { el.style.opacity = "0"; setTimeout(() => el.remove(), 220); }, 3000);
     }
 
-    function formatNumber(n) {
-      return Number(n || 0).toLocaleString("en-US");
-    }
-
-    function formatPercent(part, whole) {
-      if (!whole || whole <= 0) return "0.00%";
-      return ((Number(part || 0) / Number(whole)) * 100).toFixed(2) + "%";
-    }
-
+    function formatNumber(n) { return Number(n || 0).toLocaleString("en-US"); }
+    function formatPercent(part, whole) { if (!whole || whole <= 0) return "0.00%"; return ((Number(part || 0) / Number(whole)) * 100).toFixed(2) + "%"; }
     function formatThaiDate(iso) {
       if (!iso) return "-";
       const p = iso.split("-");
@@ -3293,26 +2656,12 @@
       const months = ["ม.ค.", "ก.พ.", "มี.ค.", "เม.ย.", "พ.ค.", "มิ.ย.", "ก.ค.", "ส.ค.", "ก.ย.", "ต.ค.", "พ.ย.", "ธ.ค."];
       return `${parseInt(p[2], 10)} ${months[Math.max(0, Math.min(11, parseInt(p[1], 10) - 1))]} ${parseInt(p[0], 10) + 543}`;
     }
-
-    function escapeHtml(s) {
-      return String(s ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    function escapeJs(s) {
-      return String(s ?? "")
-        .replace(/\\/g, "\\\\")
-        .replace(/'/g, "\\'");
-    }
+    function escapeHtml(s) { return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+    function escapeJs(s) { return String(s ?? "").replace(/\\/g, "\\\\").replace(/'/g, "\\'"); }
 
     window.addEventListener("resize", () => {
       applySlideTransform(currentChartSlide, false);
-      if (isReportTabVisible()) {
-        resizeAllCharts();
-      }
+      if (isReportTabVisible()) resizeAllCharts();
     });
 
     window.addEventListener("DOMContentLoaded", () => {
